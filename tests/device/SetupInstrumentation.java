@@ -43,7 +43,7 @@ public final class SetupInstrumentation extends Instrumentation {
     void fill(String name,String value){main(()->((EditText)view(name)).setText(value));}
     void visible(String name,boolean expected){main(()->check(view(name).isShown()==expected,name+" visibility "+expected));}
     void enabled(String name,boolean expected){main(()->check(view(name).isEnabled()==expected,name+" enabled "+expected));}
-    void launch(boolean providers){Intent intent=new Intent().setClassName(getTargetContext(),"de.sascha.voice.SetupActivity").putExtra("providers",providers).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);activity=startActivitySync(intent);waitForIdleSync();}
+    void launch(boolean providers){Intent intent=new Intent().setClassName(getTargetContext(),"de.sascha.voice.SetupActivity").putExtra("providers",providers).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK);activity=startActivitySync(intent);waitForIdleSync();}
     void shell(String command)throws Exception{try(InputStream in=new ParcelFileDescriptor.AutoCloseInputStream(getUiAutomation().executeShellCommand(command))){byte[] b=new byte[4096];while(in.read(b)!=-1){}}}
     void shot(String name)throws Exception{
         main(()->{activity.getCurrentFocus();getTargetContext().getSystemService(InputMethodManager.class).hideSoftInputFromWindow(activity.getWindow().getDecorView().getWindowToken(),0);});waitForIdleSync();Thread.sleep(200);
@@ -86,7 +86,7 @@ public final class SetupInstrumentation extends Instrumentation {
     void awaitText(String value)throws Exception{for(int i=0;i<80;i++){final boolean[] ready={false};main(()->ready[0]=containsText(activity.getWindow().getDecorView(),value));if(ready[0]){check(true,"automatic state: "+value);return;}Thread.sleep(100);}throw new AssertionError("Missing automatic state "+value);}
     void config(String speech,String text,String audioKey,String textKey)throws Exception{
         Method get=vault.getClass().getDeclaredMethod("get",String.class);get.setAccessible(true);
-        org.json.JSONObject c=new org.json.JSONObject((String)get.invoke(vault,"providers")),a=c.getJSONObject("speech"),t=c.getJSONObject("format");
+        String saved=(String)get.invoke(vault,"providers");org.json.JSONObject a=SavedProviderConfig.selected(saved,true),t=SavedProviderConfig.selected(saved,false);
         check(a.getString("provider").equals(speech)&&t.getString("provider").equals(text),"saved independent provider routing");
         check(a.getString("key").equals(audioKey)&&t.getString("key").equals(textKey),"saved credentials stay with selected providers");
     }

@@ -524,6 +524,7 @@ public final class MainActivity extends androidx.activity.ComponentActivity {
     }
     /** The setup button names one open point and opens exactly its step. Without accounts and consent the setup runs from where it stopped. */
     private void resumeSetup(){
+        if(app.prefs().getBoolean("setup_keyboard_only",false)){openSetup(true);return;}
         boolean mic=checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED,key=app.vault.hasKey(),cloud=app.prefs().getBoolean("cloud_consent",false);
         openSetup(false,!mic?(key&&cloud?3:-1):!key?1:!cloud?2:3);
     }
@@ -783,10 +784,11 @@ public final class MainActivity extends androidx.activity.ComponentActivity {
             dictate.setVisibility(trialExpanded&&selected&&!busy?View.GONE:View.VISIBLE);
 
             cancel.setVisibility(busy?View.VISIBLE:View.GONE);cancel.setEnabled(busy);abortDiscard.setVisibility(busy?View.VISIBLE:View.GONE);abortDiscard.setEnabled(true);
-            String next=!mic?"Einrichtung: Mikrofon freigeben":!key?"Einrichtung: Zugang hinzufügen":!cloud?"Audioübertragung freigeben":!app.prefs().getBoolean("setup_complete",false)?"Einrichtung abschließen":"";
+            boolean keyboardOnly=app.prefs().getBoolean("setup_keyboard_only",false);
+            String next=keyboardOnly?"Diktieren & Übersetzen einrichten":!mic?"Einrichtung: Mikrofon freigeben":!key?"Einrichtung: Zugang hinzufügen":!cloud?"Audioübertragung freigeben":!app.prefs().getBoolean("setup_complete",false)?"Einrichtung abschließen":"";
             setup.setText(next);setup.setVisibility(busy||next.isEmpty()?View.GONE:View.VISIBLE);
             // "Bereit" only when dictation could really start; otherwise name the open step honestly.
-            if(!busy&&!notice&&(!selected||!next.isEmpty()))phase.setText("Einrichtung offen");
+            if(!busy&&!notice&&(!selected||!next.isEmpty()))phase.setText(keyboardOnly&&selected?"Tastatur bereit · KI optional":"Einrichtung offen");
 
             previewCard.setVisibility(app.result.isEmpty()&&app.original.isEmpty()?View.GONE:View.VISIBLE);
             preview.setText(app.result.isEmpty()?"Dein Diktat erscheint hier.\nKopieren oder gezielt einfügen – du entscheidest.":app.result);

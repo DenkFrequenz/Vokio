@@ -20,19 +20,34 @@ public final class PublicSetupInstrumentation extends Instrumentation {
     void check(boolean value,String label){if(!value)throw new AssertionError(label);checks++;passed.add(label);}
     Object field(Object o,String name)throws Exception{Field f=o.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(o);}
     Object call(Object o,String name)throws Exception{Method m=o.getClass().getDeclaredMethod(name);m.setAccessible(true);return m.invoke(o);}
-    void select(Object o,String name)throws Exception{Class<?> type=field(o,"provider").getClass();Object p=Enum.valueOf((Class)type,name);Method m=o.getClass().getDeclaredMethod("select",type);m.setAccessible(true);m.invoke(o,p);}
-    Intent intent(String cls){return new Intent().setClassName(getTargetContext().getPackageName(),"de.sascha.voice."+cls).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);}
+    View description(View v,String label){if(label.contentEquals(v.getContentDescription()==null?"":v.getContentDescription()))return v;if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++){View found=description(g.getChildAt(i),label);if(found!=null)return found;}}return null;}
+    void fields(View v,List<EditText> out){if(v instanceof EditText)out.add((EditText)v);if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)fields(g.getChildAt(i),out);}}
+    List<EditText> fields(boolean audio){List<EditText> out=new ArrayList<>();fields((View)description(activity.getWindow().getDecorView(),audio?"Sprachanbieter wählen":"Textanbieter wählen").getParent(),out);return out;}
+    void select(boolean audio,String label)throws Exception{
+        main(()->description(activity.getWindow().getDecorView(),audio?"Sprachanbieter wählen":"Textanbieter wählen").performClick());settle();
+        for(int i=0;i<50;i++){android.view.accessibility.AccessibilityNodeInfo root=getUiAutomation().getRootInActiveWindow();if(root!=null)for(android.view.accessibility.AccessibilityNodeInfo n:root.findAccessibilityNodeInfosByText(label))if(label.contentEquals(n.getText()==null?"":n.getText())){android.graphics.Rect r=new android.graphics.Rect();n.getBoundsInScreen(r);long t=SystemClock.uptimeMillis();MotionEvent down=MotionEvent.obtain(t,t,0,r.centerX(),r.centerY(),0),up=MotionEvent.obtain(t,t+50,1,r.centerX(),r.centerY(),0);getUiAutomation().injectInputEvent(down,true);getUiAutomation().injectInputEvent(up,true);down.recycle();up.recycle();settle();return;}Thread.sleep(100);}throw new AssertionError("Provider choice missing: "+label);
+    }
+    Intent intent(String cls){return new Intent().setClassName(getTargetContext().getPackageName(),"de.sascha.voice."+cls).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK);}
     void settle()throws Exception{Thread.sleep(350);waitForIdleSync();}
     void tapId(String name)throws Exception{main(()->{int id=getTargetContext().getResources().getIdentifier(name,"id",getTargetContext().getPackageName());View v=activity.findViewById(id);check(v!=null&&v.isEnabled(),name+" enabled");v.performClick();});settle();}
     View text(View root,String label){if(root instanceof TextView&&label.contentEquals(((TextView)root).getText()))return root;if(root instanceof ViewGroup){ViewGroup g=(ViewGroup)root;for(int i=0;i<g.getChildCount();i++){View v=text(g.getChildAt(i),label);if(v!=null)return v;}}return null;}
     void tapText(String value)throws Exception{main(()->{View v=text(activity.getWindow().getDecorView(),value);check(v!=null&&v.isEnabled(),value+" available");v.performClick();});settle();}
     void shell(String command)throws Exception{try(ParcelFileDescriptor p=getUiAutomation().executeShellCommand(command);InputStream in=new ParcelFileDescriptor.AutoCloseInputStream(p)){byte[] b=new byte[4096];while(in.read(b)!=-1){}}settle();}
-    void shot(String name)throws Exception{File dir=new File(getContext().getExternalFilesDir(null),"public-setup");dir.mkdirs();try(FileOutputStream out=new FileOutputStream(new File(dir,name+".png"))){Bitmap b=getUiAutomation().takeScreenshot();b.compress(Bitmap.CompressFormat.PNG,100,out);b.recycle();}}
+    void shot(String name)throws Exception{File dir=getTargetContext().getExternalFilesDir("public-setup");if(dir==null)throw new IOException("Screenshot directory unavailable");dir.mkdirs();try(FileOutputStream out=new FileOutputStream(new File(dir,name+".png"))){Bitmap b=getUiAutomation().takeScreenshot();b.compress(Bitmap.CompressFormat.PNG,100,out);b.recycle();}}
     void state(int expected)throws Exception{main(()->check((Integer)field(activity,"step")==expected,"stays on step "+expected));}
+    void allowMicrophone()throws Exception{
+        for(int i=0;i<50;i++){android.view.accessibility.AccessibilityNodeInfo root=getUiAutomation().getRootInActiveWindow();if(root!=null)for(String pkg:new String[]{"com.android.permissioncontroller","com.google.android.permissioncontroller"})for(android.view.accessibility.AccessibilityNodeInfo n:root.findAccessibilityNodeInfosByViewId(pkg+":id/permission_allow_foreground_only_button")){if(n.isVisibleToUser()){check(n.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK),"microphone granted through Android dialog");settle();return;}}Thread.sleep(100);}throw new AssertionError("Microphone permission dialog missing");
+    }
+    void selectedActionsHidden()throws Exception{
+        for(int i=0;i<60;i++){boolean[] ready={true};main(()->{for(String name:new String[]{"setup_input_permission","ime_choose"}){View v=activity.findViewById(getTargetContext().getResources().getIdentifier(name,"id",getTargetContext().getPackageName()));ready[0]&=!v.isShown()&&!v.isEnabled();}});if(ready[0]){check(true,"activation actions hidden and disabled after Android selection");return;}Thread.sleep(100);}
+        throw new AssertionError("activation actions did not update after Android selection");
+    }
     public void onCreate(Bundle args){super.onCreate(args);start();}
     public void onStart(){Bundle result=new Bundle();Object vault=null;SharedPreferences prefs=getTargetContext().getSharedPreferences("settings",0);
         try{
             URL.setURLStreamHandlerFactory(p->"https".equals(p)||"http".equals(p)?new URLStreamHandler(){protected URLConnection openConnection(URL u)throws IOException{throw new IOException("Network forbidden in public setup fixture");}}:null);
+            String fallback=android.provider.Settings.Secure.getString(getTargetContext().getContentResolver(),android.provider.Settings.Secure.DEFAULT_INPUT_METHOD);
+            check(fallback!=null&&!fallback.startsWith(getTargetContext().getPackageName()+"/"),"fixture starts with a different keyboard selected");
             ActivityMonitor setup=addMonitor("de.sascha.voice.SetupActivity",null,false);
             startActivitySync(intent("MainActivity").setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER));
             activity=waitForMonitorWithTimeout(setup,6000);removeMonitor(setup);check(activity!=null,"first launcher start opens setup");settle();
@@ -41,25 +56,27 @@ public final class PublicSetupInstrumentation extends Instrumentation {
             tapId("setup_next");tapText("KI später einrichten");state(3);
             check(getTargetContext().checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED,"offline setup does not require microphone");
             shell("ime enable de.denkfrequenz.vokio/de.sascha.voice.SparkyInputMethodService");shell("ime set de.denkfrequenz.vokio/de.sascha.voice.SparkyInputMethodService");
-            main(()->{for(String name:new String[]{"setup_input_permission","ime_choose"}){View v=activity.findViewById(getTargetContext().getResources().getIdentifier(name,"id",getTargetContext().getPackageName()));check(!v.isShown()&&!v.isEnabled(),name+" hidden after selection");}});
+            selectedActionsHidden();
             shot("02-offline-ready");tapId("setup_next");state(4);
-            shell("ime set com.android.inputmethod.latin/.LatinIME");tapId("setup_finish");state(4);check(!prefs.getBoolean("setup_complete",false),"missing selection never completes or jumps backwards");
+            shell("ime set "+fallback);tapId("setup_finish");state(4);check(!prefs.getBoolean("setup_complete",false),"missing selection never completes or jumps backwards");
             shell("ime set de.denkfrequenz.vokio/de.sascha.voice.SparkyInputMethodService");tapId("setup_finish");check(prefs.getBoolean("setup_complete",false),"offline setup completes");
-            setup=addMonitor("de.sascha.voice.SetupActivity",null,false);activity=startActivitySync(intent("MainActivity"));settle();check(waitForMonitorWithTimeout(setup,600)==null,"completed launcher does not restart setup");removeMonitor(setup);
-            main(()->check(text(activity.getWindow().getDecorView(),"Einstellungen")!=null,"completion opens settings"));shot("03-settings");main(()->activity.finish());
+            setup=addMonitor("de.sascha.voice.SetupActivity",null,false);activity=startActivitySync(intent("MainActivity").setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER));settle();check(waitForMonitorWithTimeout(setup,600)==null,"completed launcher does not restart setup");removeMonitor(setup);
+            main(()->check(activity.findViewById(getTargetContext().getResources().getIdentifier("nav_settings","id",getTargetContext().getPackageName())).isSelected(),"completed launcher opens selected settings tab"));shot("03-settings");
+            tapId("nav_dictate");main(()->check(text(activity.getWindow().getDecorView(),"Tastatur bereit · KI optional")!=null,"offline keyboard is ready without suggesting incomplete setup"));shot("03-offline-keyboard");main(()->activity.finish());
             activity=startActivitySync(intent("SetupActivity").putExtra("providers",true));settle();tapText("Weitere Anbieter & eigene Modelle");
-            main(()->{Object form=field(activity,"manualSetup"),audio=field(form,"speech"),txt=field(form,"text");select(audio,"AZURE");select(txt,"OPENROUTER");
-                ((EditText)field(audio,"key")).setText("fixture-azure-key");((EditText)field(audio,"base")).setText("https://fixture.openai.azure.com");((EditText)field(audio,"model")).setText("speech-deployment");
-                ((EditText)field(txt,"key")).setText("fixture-router-key");((EditText)field(txt,"model")).setText("openai/gpt-4.1");
-                check(!((EditText)field(txt,"key")).isSaveEnabled(),"credential field excluded from saved view state");
+            select(true,"Azure");select(false,"OpenRouter");shot("04-manual-empty");
+            main(()->{List<EditText> audio=fields(true),txt=fields(false);
+                audio.get(0).setText("fixture-azure-key");audio.get(1).setText("https://fixture.openai.azure.com");audio.get(2).setText("speech-deployment");
+                txt.get(0).setText("fixture-router-key");txt.get(2).setText("openai/gpt-4.1");
+                check(!txt.get(0).isSaveEnabled(),"credential field excluded from saved view state");
             });
             setup=addMonitor("de.sascha.voice.SetupActivity",null,false);main(()->activity.recreate());activity=waitForMonitorWithTimeout(setup,6000);removeMonitor(setup);check(activity!=null,"setup recreates");settle();
-            main(()->{Object form=field(activity,"manualSetup");check("fixture-router-key".contentEquals(((EditText)field(field(form,"text"),"key")).getText()),"manual credential draft survives recreation in memory");
-                check("AZURE".equals(field(field(form,"speech"),"provider").toString()),"provider selection survives recreation");});
+            main(()->{check("fixture-router-key".contentEquals(fields(false).get(0).getText()),"manual credential draft survives recreation in memory");
+                check(((TextView)description(activity.getWindow().getDecorView(),"Sprachanbieter wählen")).getText().toString().startsWith("Azure"),"provider selection survives recreation");});
             // Screenshots deliberately omit populated credential fields.
             tapId("setup_next");state(2);check(!prefs.getBoolean("cloud_consent",false)&&!prefs.getBoolean("setup_keyboard_only",true),"adding AI requires separate cloud consent");
-            Object config=call(vault,"providers");check("AZURE".equals(field(field(config,"speech"),"provider").toString()),"Azure speech route saved");check("OPENROUTER".equals(field(field(config,"format"),"provider").toString()),"OpenRouter text route saved");
-            shot("04-consent");tapId("cloud_consent");tapId("setup_next");shell("pm grant de.denkfrequenz.vokio android.permission.RECORD_AUDIO");tapId("setup_next");state(4);shot("05-finish");tapId("setup_finish");
+            Method get=vault.getClass().getDeclaredMethod("get",String.class);get.setAccessible(true);String saved=(String)get.invoke(vault,"providers");check("AZURE".equals(SavedProviderConfig.selected(saved,true).getString("provider")),"Azure speech route saved");check("OPENROUTER".equals(SavedProviderConfig.selected(saved,false).getString("provider")),"OpenRouter text route saved");
+            shot("04-consent");tapId("cloud_consent");tapId("setup_next");tapId("permission_microphone");allowMicrophone();tapId("setup_next");state(4);shot("05-finish");tapId("setup_finish");
             check(prefs.getBoolean("setup_complete",false)&&prefs.getBoolean("cloud_consent",false),"AI setup completes after explicit permission and consent");
             result.putString("status","passed");
         }catch(Throwable failure){result.putString("status","failed");result.putString("failure",failure.toString());try{shot("failure");}catch(Exception ignored){}}
