@@ -1,5 +1,12 @@
 # Änderungen
 
+## 0.20.50-test.1 · lokale Testausgabe
+
+* Eigener Name „Vokio Test“ im App-Menü, Einrichtungsassistenten, in Benachrichtigungen und in der Tastaturauswahl.
+* Eigene App-Kennung für eine parallele Installation mit getrennten App-Daten; die private Vokio wird nicht ersetzt.
+* Einrichtung mit eigenen KI-Zugängen wie in der vorbereiteten öffentlichen Ausgabe. Keine privaten Schlüssel enthalten.
+* Keine GitHub-Veröffentlichung; diese Testausgabe dient der Prüfung auf dem Handy.
+
 ## 0.20.50
 
 Erste öffentliche Ausgabe dieses überarbeiteten Vokio-Stands.

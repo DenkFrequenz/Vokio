@@ -1,5 +1,7 @@
 package de.sascha.voice;
 
+import dev.patrickgold.florisboard.R;
+
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.*;
@@ -33,7 +35,7 @@ final class SetupUi {
     }
     /** Lowercase wordmark with the metrics of the app masthead. */
     TextView brand(){
-        TextView mark=text("Vokio",22,ink,true);mark.setTypeface(AppUi.font(context,700));mark.setLetterSpacing(-.03f);mark.setContentDescription("Vokio");return mark;
+        TextView mark=text(context.getString(R.string.vokio_brand_name),22,ink,true);mark.setTypeface(AppUi.font(context,700));mark.setLetterSpacing(-.03f);mark.setContentDescription(context.getString(R.string.vokio_brand_name));return mark;
     }
     /** Calm first line; an optional second line becomes the italic accent line. */
     void title(LinearLayout parent,String title,String subtitle){

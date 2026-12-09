@@ -382,7 +382,7 @@ public final class VoiceApp extends dev.patrickgold.florisboard.FlorisApplicatio
     Intent home(){return new Intent(this,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_SINGLE_TOP);}
     PendingIntent homePending(){return PendingIntent.getActivity(this,0,home(),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);}
     void notifyResult(String text){
-        Notification n=new Notification.Builder(this,"results").setSmallIcon(R.drawable.ic_notification).setContentTitle("Vokio KI Keyboard")
+        Notification n=new Notification.Builder(this,"results").setSmallIcon(R.drawable.ic_notification).setContentTitle(getString(R.string.vokio_display_name))
             .setContentText(text).setContentIntent(homePending()).setAutoCancel(true).setVisibility(Notification.VISIBILITY_PRIVATE).build();
         try{getSystemService(NotificationManager.class).notify(2,n);}catch(SecurityException ignored){}
     }

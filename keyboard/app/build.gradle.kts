@@ -30,11 +30,16 @@ val projectTargetSdk: String by project
 val projectCompileSdk: String by project
 val projectVersionCode: String by project
 val projectVersionName: String by project
+// An explicitly requested phone preview must coexist with private and public apps.
+val isVokioTestBuild = providers.gradleProperty("vokioTestBuild").map { it.toBooleanStrict() }.getOrElse(false)
+val vokioTestRevision = providers.gradleProperty("vokioTestRevision").map { it.toInt() }.getOrElse(1)
+require(!isVokioTestBuild || vokioTestRevision in 1..99) { "vokioTestRevision must be between 1 and 99" }
+val appVersionName = if (isVokioTestBuild) "$projectVersionName-test.$vokioTestRevision" else projectVersionName
 // A public build must never consume a personal provider profile.
 require(!providers.environmentVariable("VOKIO_PRIVATE_CONFIG").isPresent) {
     "Remove VOKIO_PRIVATE_CONFIG before building the public app"
 }
-val projectVersionNameSuffix = projectVersionName.substringAfter("-", "").let { suffix ->
+val projectVersionNameSuffix = appVersionName.substringAfter("-", "").let { suffix ->
     if (suffix.isNotEmpty()) {
         "-$suffix"
     } else {
@@ -70,12 +75,14 @@ android {
     }
 
     defaultConfig {
-        applicationId = "de.denkfrequenz.vokio"
+        applicationId = if (isVokioTestBuild) "de.denkfrequenz.vokio.preview" else "de.denkfrequenz.vokio"
         buildConfigField("boolean", "PRIVATE_BUILD", "false")
+        resValue("string", "vokio_display_name", if (isVokioTestBuild) "Vokio Test" else "Vokio KI Keyboard")
+        resValue("string", "vokio_brand_name", if (isVokioTestBuild) "Vokio Test" else "Vokio")
         minSdk = projectMinSdk.toInt()
         targetSdk = projectTargetSdk.toInt()
-        versionCode = projectVersionCode.toInt()
-        versionName = projectVersionName.substringBefore("-")
+        versionCode = if (isVokioTestBuild) projectVersionCode.toInt() * 100 + vokioTestRevision else projectVersionCode.toInt()
+        versionName = appVersionName.substringBefore("-")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

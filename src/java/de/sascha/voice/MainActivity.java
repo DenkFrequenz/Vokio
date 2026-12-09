@@ -128,7 +128,7 @@ public final class MainActivity extends androidx.activity.ComponentActivity {
         boolean lowHeight=compactHeight();
         FrameLayout toolbar=new FrameLayout(this);
         toolbar.setPadding(dp(24),dp(8),dp(24),dp(8));toolbar.setMinimumHeight(dp(56));
-        TextView brand=label("Vokio",22,INK,true);brand.setTypeface(AppUi.font(this,700));brand.setLetterSpacing(-.03f);brand.setContentDescription("Vokio");
+        TextView brand=label(getString(R.string.vokio_brand_name),22,INK,true);brand.setTypeface(AppUi.font(this,700));brand.setLetterSpacing(-.03f);brand.setContentDescription(getString(R.string.vokio_brand_name));
         toolbar.addView(brand,new FrameLayout.LayoutParams(-2,-2,Gravity.START|Gravity.CENTER_VERTICAL));
         TextView version=label(dev.patrickgold.florisboard.BuildConfig.VERSION_NAME,12,MUTED,false);toolbar.addView(version,new FrameLayout.LayoutParams(-2,-2,Gravity.END|Gravity.CENTER_VERTICAL));
         shell.addView(toolbar,new LinearLayout.LayoutParams(-1,-2));

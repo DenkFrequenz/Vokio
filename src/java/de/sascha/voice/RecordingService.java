@@ -75,7 +75,7 @@ public final class RecordingService extends Service {
     }
     private Notification notification(String text,boolean recording){
         Notification.Builder b=new Notification.Builder(this,"recording").setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("Vokio KI Keyboard").setContentText(text).setContentIntent(app.homePending())
+            .setContentTitle(getString(R.string.vokio_display_name)).setContentText(text).setContentIntent(app.homePending())
             .setOngoing(true).setVisibility(Notification.VISIBILITY_PRIVATE).setOnlyAlertOnce(true);
         if(recording)b.addAction(new Notification.Action.Builder(null,"Stoppen",action("STOP",10)).build());
         b.addAction(new Notification.Action.Builder(null,"Abbrechen",action("CANCEL",11)).build());return b.build();
@@ -92,7 +92,7 @@ public final class RecordingService extends Service {
         if(foreground)return;
         try{
             Notification notice=new Notification.Builder(this,"recording").setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle("Vokio KI Keyboard").setContentText("Aufnahme nicht gestartet").setContentIntent(app.homePending())
+                .setContentTitle(getString(R.string.vokio_display_name)).setContentText("Aufnahme nicht gestartet").setContentIntent(app.homePending())
                 .setVisibility(Notification.VISIBILITY_PRIVATE).setOnlyAlertOnce(true)
                 .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_DEFERRED).build();
             startForeground(1,notice,Build.VERSION.SDK_INT>=34?ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE:0);
