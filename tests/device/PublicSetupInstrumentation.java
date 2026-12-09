@@ -42,6 +42,18 @@ public final class PublicSetupInstrumentation extends Instrumentation {
         for(int i=0;i<60;i++){boolean[] ready={true};main(()->{for(String name:new String[]{"setup_input_permission","ime_choose"}){View v=activity.findViewById(getTargetContext().getResources().getIdentifier(name,"id",getTargetContext().getPackageName()));ready[0]&=!v.isShown()&&!v.isEnabled();}});if(ready[0]){check(true,"activation actions hidden and disabled after Android selection");return;}Thread.sleep(100);}
         throw new AssertionError("activation actions did not update after Android selection");
     }
+    void awaitSelection(boolean selected)throws Exception{
+        // Android applies `ime set` asynchronously. Wait for the state the app
+        // actually observes before testing the completion guard.
+        String own=getTargetContext().getPackageName()+"/de.sascha.voice.SparkyInputMethodService";
+        for(int i=0;i<80;i++){boolean[] matches={false};main(()->{
+            android.view.inputmethod.InputMethodManager manager=activity.getSystemService(android.view.inputmethod.InputMethodManager.class);
+            boolean enabled=false;for(android.view.inputmethod.InputMethodInfo info:manager.getEnabledInputMethodList())if(own.equals(info.getId()))enabled=true;
+            String current=android.provider.Settings.Secure.getString(activity.getContentResolver(),android.provider.Settings.Secure.DEFAULT_INPUT_METHOD);
+            matches[0]=(enabled&&own.equals(current))==selected;
+        });if(matches[0]){check(true,"Android selection observed: "+selected);return;}Thread.sleep(100);}
+        throw new AssertionError("Android keyboard selection did not settle: "+selected);
+    }
     public void onCreate(Bundle args){super.onCreate(args);start();}
     public void onStart(){Bundle result=new Bundle();Object vault=null;SharedPreferences prefs=getTargetContext().getSharedPreferences("settings",0);
         try{
@@ -58,8 +70,8 @@ public final class PublicSetupInstrumentation extends Instrumentation {
             shell("ime enable de.denkfrequenz.vokio/de.sascha.voice.SparkyInputMethodService");shell("ime set de.denkfrequenz.vokio/de.sascha.voice.SparkyInputMethodService");
             selectedActionsHidden();
             shot("02-offline-ready");tapId("setup_next");state(4);
-            shell("ime set "+fallback);tapId("setup_finish");state(4);check(!prefs.getBoolean("setup_complete",false),"missing selection never completes or jumps backwards");
-            shell("ime set de.denkfrequenz.vokio/de.sascha.voice.SparkyInputMethodService");tapId("setup_finish");check(prefs.getBoolean("setup_complete",false),"offline setup completes");
+            shell("ime set "+fallback);awaitSelection(false);tapId("setup_finish");state(4);check(!prefs.getBoolean("setup_complete",false),"missing selection never completes or jumps backwards");
+            shell("ime set de.denkfrequenz.vokio/de.sascha.voice.SparkyInputMethodService");awaitSelection(true);tapId("setup_finish");check(prefs.getBoolean("setup_complete",false),"offline setup completes");
             setup=addMonitor("de.sascha.voice.SetupActivity",null,false);activity=startActivitySync(intent("MainActivity").setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER));settle();check(waitForMonitorWithTimeout(setup,600)==null,"completed launcher does not restart setup");removeMonitor(setup);
             main(()->check(activity.findViewById(getTargetContext().getResources().getIdentifier("nav_settings","id",getTargetContext().getPackageName())).isSelected(),"completed launcher opens selected settings tab"));shot("03-settings");
             tapId("nav_dictate");main(()->check(text(activity.getWindow().getDecorView(),"Tastatur bereit · KI optional")!=null,"offline keyboard is ready without suggesting incomplete setup"));shot("03-offline-keyboard");main(()->activity.finish());
