@@ -58,7 +58,7 @@ public final class LayoutAssetsInstrumentation extends TypingInstrumentation {
         return true;
     }
 
-    private void shot(String name) throws Exception {
+    @Override void shot(String name) throws Exception {
         File output = new File(getTargetContext().getExternalFilesDir(null), name + ".png");
         Bitmap bitmap = getUiAutomation().takeScreenshot();
         try (FileOutputStream stream = new FileOutputStream(output)) {
