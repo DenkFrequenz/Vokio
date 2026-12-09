@@ -1,0 +1,100 @@
+{
+  "$": "ime.extension.theme",
+  "meta": {
+    "id": "org.florisboard.themes",
+    "version": "0.3.0",
+    "title": "Vokio & klassische Designs",
+    "description": "Default themes (both day and night) for the keyboard UI",
+    "maintainers": [
+      "patrickgold <patrick@patrickgold.dev>",
+      "lm41 <lm41@lm41.xyz>"
+    ],
+    "license": "apache-2.0"
+  },
+  "themes": [
+    {
+      "id": "vokio_day",
+      "label": "Vokio · Hell",
+      "authors": [
+        "DENK FREQUENZ",
+        "FlorisBoard Contributors"
+      ],
+      "isNight": false
+    },
+    {
+      "id": "vokio_night",
+      "label": "Vokio · Dunkel",
+      "authors": [
+        "DENK FREQUENZ",
+        "FlorisBoard Contributors"
+      ],
+      "isNight": true
+    },
+    {
+      "id": "vokio_warm_day",
+      "label": "Vokio · Warm hell",
+      "authors": [
+        "DENK FREQUENZ",
+        "FlorisBoard Contributors"
+      ],
+      "isNight": false
+    },
+    {
+      "id": "vokio_warm_night",
+      "label": "Vokio · Warm dunkel",
+      "authors": [
+        "DENK FREQUENZ",
+        "FlorisBoard Contributors"
+      ],
+      "isNight": true
+    },
+    {
+      "id": "floris_day",
+      "label": "Klassisch · Hell",
+      "authors": [
+        "patrickgold"
+      ],
+      "isNight": false
+    },
+    {
+      "id": "floris_day_borderless",
+      "label": "Klassisch · Hell · flach",
+      "authors": [
+        "patrickgold"
+      ],
+      "isNight": false
+    },
+    {
+      "id": "floris_night",
+      "label": "Klassisch · Dunkel",
+      "authors": [
+        "patrickgold"
+      ],
+      "isNight": true
+    },
+    {
+      "id": "floris_night_borderless",
+      "label": "Klassisch · Dunkel · flach",
+      "authors": [
+        "patrickgold"
+      ],
+      "isNight": true
+    },
+    {
+      "id": "floris_pure_night",
+      "label": "Klassisch · Schwarz",
+      "authors": [
+        "serebit"
+      ],
+      "isNight": true
+    },
+    {
+      "id": "floris_pure_night_borderless",
+      "label": "Klassisch · Schwarz · flach",
+      "authors": [
+        "serebit"
+      ],
+      "isNight": true
+    }
+  ]
+}

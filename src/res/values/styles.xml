@@ -1,0 +1,27 @@
+<resources>
+    <style name="VokioSetupTheme" parent="AppTheme"><item name="android:windowAnimationStyle">@style/VokioSettingsMotion</item></style>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowSplashScreenBackground">#101B20</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+        <item name="android:fontFamily">@font/vokio_roboto</item>
+        <item name="android:textColorSecondary">#A6B6B7</item>
+        <item name="android:statusBarColor">#101B20</item>
+        <item name="android:colorControlNormal">#A6B6B7</item>
+        <item name="android:colorAccent">#D8F499</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:navigationBarColor">#101B20</item>
+        <item name="android:textColorPrimary">#EEF0EB</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#101B20</item>
+    </style>
+    <style name="VokioSettingsMotion">
+        <item name="android:activityOpenEnterAnimation">@anim/settings_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/settings_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/settings_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/settings_close_exit</item>
+    </style>
+    <string name="input_service_label">Vokio KI Keyboard</string>
+    <string name="input_service_description">Deutsche Tastatur mit Spracheingabe und automatischem Einfügen deiner Diktate.</string>
+</resources>

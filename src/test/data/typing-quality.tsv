@@ -1,0 +1,162 @@
+# kind<TAB>before<TAB>typed<TAB>expected; inputs collected before tuning 0.20.14
+# Ambiguous inflections accept alternatives; baseline remeasured with these same annotations.
+fix		tasatur	tastatur
+fix		funktioneirt	funktioniert
+fix		nachrihct	nachricht
+fix		morgrn	morgen
+fix		überstzung	übersetzung
+fix		udn	und
+fix		nciht	nicht
+fix		dsa	das
+fix		dei	die
+fix		bitet	bitte
+fix		shcön	schön
+fix		dnake	danke
+fix		vielleciht	vielleicht
+fix		warscheinlich	wahrscheinlich
+fix		eigentlichh	eigentlich
+fix		entchuldigung	entschuldigung
+fix		entschuldignug	entschuldigung
+fix		hoffentlcih	hoffentlich
+fix		vergesen	vergessen
+fix		gestren	gestern
+fix		heuet	heute
+fix		jetz	jetzt
+fix		immmer	immer
+fix		wiedre	wieder
+fix		zusamen	zusammen
+fix		vile	viel|viele
+keep		leide	leide
+fix		wirklihc	wirklich
+fix		garnicht	gar nicht
+fix		bekomemn	bekommen
+fix		genommne	genommen
+fix		brauhce	brauche
+fix		habne	haben
+fix		könenn	können
+fix		müssne	müssen
+fix		wollne	wollen
+fix		machne	machen
+keep		scheiben	scheiben
+fix		schreibne	schreiben
+fix		lesenb	lesen
+fix		arbeietn	arbeiten
+fix		problemeb	probleme|problemen
+fix		problme	problem
+fix		wihctig	wichtig
+fix		einfachh	einfach
+fix		rihctig	richtig
+fix		falschh	falsch
+fix		schnelll	schnell
+fix		langasm	langsam
+fix		besserb	besser
+fix		wunderabr	wunderbar
+fix		freunldich	freundlich
+fix		freundn	freund|freunde|freundin|freunden
+fix		famile	familie
+fix		kindre	kinder
+fix		schuel	schule
+fix		arbeitspltz	arbeitsplatz
+fix		termni	termin
+fix		besprechnug	besprechung
+fix		besprechug	besprechung
+fix		wochende	wochenende
+fix		wochneende	wochenende
+fix		geburstag	geburtstag
+fix		glückwunshc	glückwunsch
+fix		telefoniern	telefonieren
+fix		teleofn	telefon
+fix		anrufne	anrufen
+fix		gesrpäch	gespräch
+fix		verbindnug	verbindung
+fix		einstellugnen	einstellungen
+fix		berechtigugn	berechtigung
+fix		rechtschreibugn	rechtschreibung
+fix		korrekturr	korrektur
+fix		deutch	deutsch
+fix		französich	französisch
+fix		sprahce	sprache
+fix		verständlcih	verständlich
+fix		informatoin	information
+fix		nachrichtne	nachrichten
+fix		abschikcen	abschicken
+fix		speichren	speichern
+fix		löshcen	löschen
+fix		installierne	installieren
+fix		aktualisierne	aktualisieren
+fix		automatsich	automatisch
+fix		persönlcih	persönlich
+fix		möglichkti	möglichkeit
+fix		zuverlässgi	zuverlässig
+fix		unterschieldich	unterschiedlich
+fix		verantwortugn	verantwortung
+fix		entscheidungn	entscheidung|entscheidungen
+fix		bestätigugn	bestätigung
+fix		entsprechendd	entsprechend
+fix		fehlre	fehler
+fix		beispeil	beispiel
+fix		bedeuetet	bedeutet
+fix	ich 	habr	habe
+fix	wir 	snid	sind
+fix	guten 	morgne	morgen
+fix	vielen 	danl	dank
+fix	bis 	morgn	morgen
+fix	ich 	kan	kann
+fix	du 	has	hast
+fix	wir 	habn	haben
+fix	ich 	wei	weiß
+keep		hallo	hallo
+keep		welt	welt
+keep		morgen	morgen
+keep		essen	essen
+keep		leben	leben
+keep		liebe	liebe
+keep		recht	recht
+keep		sie	sie
+keep		ihnen	ihnen
+keep		seit	seit
+keep		seid	seid
+keep		das	das
+keep		dass	dass
+keep		den	den
+keep		denn	denn
+keep		wen	wen
+keep		wenn	wenn
+keep		ist	ist
+keep		isst	isst
+keep		war	war
+keep		wahr	wahr
+keep		leise	leise
+keep		leiden	leiden
+keep		Scheiben	Scheiben
+keep		Meyer	Meyer
+keep		Maier	Maier
+keep		Sascha	Sascha
+keep		Birk	Birk
+keep		Jonathan	Jonathan
+keep		Xylovara	Xylovara
+keep		Vokio	Vokio
+keep		OpenAI	OpenAI
+keep		HTTP	HTTP
+keep		API	API
+keep		UDN	UDN
+keep		Dsa	Dsa
+keep		xqzvokio	xqzvokio
+keep		Datenschutzeinstellungen	Datenschutzeinstellungen
+keep		Rechtschreibkorrektur	Rechtschreibkorrektur
+keep		Tastatureingabe	Tastatureingabe
+keep		Krankenversicherung	Krankenversicherung
+keep		Geburtstagsüberraschung	Geburtstagsüberraschung
+keep	ich 	habe	habe
+keep	wir 	sind	sind
+keep	guten 	abend	abend
+keep	guten 	tag	tag
+keep	guten 	ruf	ruf
+keep	vielen 	menschen	menschen
+keep	bis 	gestern	gestern
+keep	ich 	mag	mag
+keep	ich 	war	war
+keep	du 	his	his
+keep		groß	groß
+keep		Straße	Straße
+keep		weiß	weiß

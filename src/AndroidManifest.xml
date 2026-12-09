@@ -1,0 +1,25 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="de.sascha.voice" android:versionCode="54" android:versionName="0.20.34">
+    <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="35" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-feature android:name="android.hardware.microphone" android:required="true" />
+    <application android:name=".VoiceApp" android:label="Vokio KI Keyboard" android:icon="@drawable/ic_dot" android:theme="@style/AppTheme" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules" android:usesCleartextTraffic="false" android:supportsRtl="true">
+        <activity android:name=".SplashActivity" android:exported="true" android:theme="@style/DeveloperIntroTheme" android:enableOnBackInvokedCallback="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+            <activity android:name="de.sascha.voice.SettingsEntryActivity" android:exported="true" android:excludeFromRecents="true" />
+<activity android:name=".MainActivity" android:exported="true" android:enableOnBackInvokedCallback="true" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".TextShortcutsActivity" android:theme="@style/VokioSetupTheme" android:exported="false" android:enableOnBackInvokedCallback="true" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".DiagnosticsActivity" android:theme="@style/VokioSetupTheme" android:exported="false" android:enableOnBackInvokedCallback="true" />
+        <activity android:name=".SetupActivity" android:theme="@style/VokioSetupTheme" android:exported="false" android:enableOnBackInvokedCallback="true" android:windowSoftInputMode="adjustResize" />
+        <service android:name=".SparkyInputMethodService" android:exported="true" android:permission="android.permission.BIND_INPUT_METHOD" android:label="@string/input_service_label">
+            <intent-filter><action android:name="android.view.InputMethod" /></intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/sparky_keyboard" />
+        </service>
+        <activity android:name="de.sascha.voice.MicrophonePermissionActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Material.Light.Dialog.Alert" />
+        <service android:name=".RecordingService" android:exported="false" android:foregroundServiceType="microphone|shortService" />
+    </application>
+</manifest>

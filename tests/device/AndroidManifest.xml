@@ -1,0 +1,34 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="de.vokio.fixture" android:versionCode="1" android:versionName="0.20.28-test">
+<uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36"/>
+<application android:label="Vokio Synthetic Editor" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false">
+<activity android:name=".EditorActivity" android:exported="true" android:windowSoftInputMode="adjustResize" />
+<activity android:name=".ShareSinkActivity" android:exported="true" android:label="Pruefziel Teilen"><intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="text/plain"/></intent-filter></activity></application>
+<instrumentation android:name=".KeyboardInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".SetupInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".DropdownInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".TypingInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".OverhaulInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".ProviderAccountsInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".LargeFontLayoutInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".KeyboardReadinessInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".ImeCrashInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".EditorGestureInstrumentation" android:targetPackage="de.vokio.fixture" android:functionalTest="true"/>
+<instrumentation android:name=".ShortcutInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".SettingsInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".HomeLayoutInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".FeedbackCaptureInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".FocusInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".LiveDictationInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".GlideGeometryInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".GlideTouchInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".TrialDictationInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".RepeatLifecycleInstrumentation" android:targetPackage="de.vokio.fixture" android:functionalTest="true"/>
+<instrumentation android:name=".EarlyCancelInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".ImeSwitchButtonInstrumentation" android:targetPackage="de.vokio.fixture" android:functionalTest="true"/>
+<instrumentation android:name=".StressInstrumentation" android:targetPackage="de.vokio.fixture" android:functionalTest="true"/>
+<instrumentation android:name=".HistorySeedInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".PersonalizationInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".ShortcutDragInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".OverflowStressInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".PublicSetupInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+</manifest>

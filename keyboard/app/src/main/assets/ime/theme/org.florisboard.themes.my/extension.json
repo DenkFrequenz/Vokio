@@ -1,0 +1,64 @@
+{
+  "$": "ime.extension.theme",
+  "meta": {
+    "id": "org.florisboard.themes.my",
+    "version": "0.2.0",
+    "title": "Dynamische Tastaturfarben",
+    "description": "Default Material You themes (both day and night) for the keyboard UI",
+    "maintainers": [
+      "patrickgold <patrick@patrickgold.dev>",
+      "lm41 <lm41@lm41.xyz>"
+    ],
+    "license": "apache-2.0"
+  },
+  "themes": [
+    {
+      "id": "floris_day_my",
+      "label": "Dynamisch · Hell",
+      "authors": [
+        "lm41"
+      ],
+      "isNight": false
+    },
+    {
+      "id": "floris_day_my_borderless",
+      "label": "Dynamisch · Hell · flach",
+      "authors": [
+        "lm41"
+      ],
+      "isNight": false
+    },
+    {
+      "id": "floris_night_my",
+      "label": "Dynamisch · Dunkel",
+      "authors": [
+        "lm41"
+      ],
+      "isNight": true
+    },
+    {
+      "id": "floris_night_my_borderless",
+      "label": "Dynamisch · Dunkel · flach",
+      "authors": [
+        "lm41"
+      ],
+      "isNight": true
+    },
+    {
+      "id": "floris_pure_night_my",
+      "label": "Dynamisch · Schwarz",
+      "authors": [
+        "lm41"
+      ],
+      "isNight": true
+    },
+    {
+      "id": "floris_pure_night_my_borderless",
+      "label": "Dynamisch · Schwarz · flach",
+      "authors": [
+        "lm41"
+      ],
+      "isNight": true
+    }
+  ]
+}

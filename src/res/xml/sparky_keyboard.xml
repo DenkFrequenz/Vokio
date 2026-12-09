@@ -1,0 +1,5 @@
+<input-method android:supportsInlineSuggestions="true" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="de.sascha.voice.SettingsEntryActivity"
+    android:supportsSwitchingToNextInputMethod="true">
+    <subtype android:imeSubtypeLocale="de_DE" android:languageTag="de-DE" android:imeSubtypeMode="keyboard" android:label="@string/input_service_label" />
+</input-method>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vokio_crash_once_title">Vokio wurde unerwartet beendet</string>
+    <string name="vokio_crash_multiple_title">Vokio wurde wiederholt beendet</string>
+    <string name="vokio_crash_multiple_body">Deine Tastaturauswahl wurde nicht geändert. Tippen, um Fehlerdetails anzuzeigen.</string>
+</resources>
