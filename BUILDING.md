@@ -9,6 +9,8 @@ cd keyboard
 
 Unter Windows `gradlew.bat` verwenden. Ergebnis: `keyboard/app/build/outputs/apk/release/app-release-unsigned.apk`.
 
+Das Quellpaket beim GitHub-Release lässt sich direkt entpacken und bauen. `SOURCE_COMMIT.txt` enthält darin den zugehörigen Quellstand; ein Git-Checkout ist nicht erforderlich. In einem Checkout wird der aktuelle Git-Commit verwendet.
+
 `VOKIO_PRIVATE_CONFIG` darf nicht gesetzt sein; der öffentliche Build bricht andernfalls ab. Er enthält keinen Import privater Anbieterprofile. Schlüssel werden ausschließlich durch den Nutzer in der App eingegeben.
 
 ## Prüfungen

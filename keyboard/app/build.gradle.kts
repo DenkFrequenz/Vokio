@@ -233,8 +233,15 @@ dependencies {
     androidTestImplementation(libs.androidx.test.espresso.core)
 }
 
-// The application is built from this project's clean, committed source tree.
-fun getGitCommitHash(short: Boolean = false): Provider<String> = providers.exec {
-    workingDir(rootProject.projectDir.parentFile)
-    commandLine(if (short) listOf("git", "rev-parse", "--short=12", "HEAD") else listOf("git", "rev-parse", "HEAD"))
-}.standardOutput.asText.map { it.trim() }
+// git archive expands this marker so published source ZIPs also build without .git.
+fun getGitCommitHash(short: Boolean = false): Provider<String> {
+    val marker = rootProject.projectDir.parentFile.resolve("SOURCE_COMMIT.txt")
+    val archived = if (marker.isFile) marker.readText().trim() else ""
+    if (archived.matches(Regex("[0-9a-f]{40}"))) {
+        return providers.provider { if (short) archived.take(12) else archived }
+    }
+    return providers.exec {
+        workingDir(rootProject.projectDir.parentFile)
+        commandLine(if (short) listOf("git", "rev-parse", "--short=12", "HEAD") else listOf("git", "rev-parse", "HEAD"))
+    }.standardOutput.asText.map { it.trim() }
+}
