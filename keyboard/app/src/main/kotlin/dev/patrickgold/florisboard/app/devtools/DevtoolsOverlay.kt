@@ -21,6 +21,7 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LocalContentColor
@@ -65,7 +66,11 @@ private val DateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH-mm-ss", FlorisLocale.
 @Composable
 fun DevtoolsOverlay(modifier: Modifier = Modifier) {
     // Internal diagnostics must never cover the user's editor in a release build.
-    if (!BuildConfig.DEBUG) return
+    if (!BuildConfig.DEBUG) {
+        // The parent gives this area weight to keep the IME at the screen bottom.
+        Spacer(modifier = modifier)
+        return
+    }
 
     val context = LocalContext.current
     val prefs by FlorisPreferenceStore

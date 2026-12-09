@@ -77,6 +77,8 @@ public final class LayoutAssetsInstrumentation extends TypingInstrumentation {
             shell("am start -n de.vokio.fixture/.EditorActivity"); Thread.sleep(1200);
             reset(131073);
             require(noOverlay(), "Alphabet keyboard has no diagnostic overlay");
+            require(keys.get('.').bottom > getTargetContext().getResources().getDisplayMetrics().heightPixels * .8f,
+                    "Keyboard remains anchored at the bottom of the screen");
             int width = getTargetContext().getResources().getDisplayMetrics().widthPixels;
             Rect bottomLeft = new Rect(0, keys.get('.').top, (int)(width * .14f), keys.get('.').bottom);
             Rect secondPage = new Rect(0, keys.get('m').top, (int)(width * .14f), keys.get('m').bottom);
