@@ -181,7 +181,8 @@ class LayoutManager(context: Context) {
         val extendedPopupsDefault = loadPopupMappingAsync()
         val extendedPopups = loadPopupMappingAsync(subtype)
 
-        val mainLayoutResult = loadLayoutAsync(main, allowNullLTN = false).await()
+        // Standalone number/cursor rows consist only of an extension layout.
+        val mainLayoutResult = loadLayoutAsync(main, allowNullLTN = main == null && extension != null).await()
         val mainLayout = mainLayoutResult.onFailure {
             flogWarning { "$keyboardMode - main - $it" }
         }.getOrNull()

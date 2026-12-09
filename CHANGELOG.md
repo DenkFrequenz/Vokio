@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.20.50-test.2 · lokale Testausgabe
+
+* Die fehlende zweite Sonderzeichenseite ist wieder vollständig enthalten. Weitere fehlende Dateien des mitgelieferten Layoutkatalogs wurden ergänzt.
+* Interne Diagnoseanzeigen erscheinen nicht mehr über anderen Apps. Sie sind ausschließlich in Debug-Builds mit eingeschalteten Entwicklerwerkzeugen verfügbar.
+* Jeder Build prüft jetzt automatisch, ob alle eingetragenen Tastaturlayouts und Zeichen-Popups vorhanden und lesbar sind.
+
 ## 0.20.50-test.1 · lokale Testausgabe
 
 * Eigener Name „Vokio Test“ im App-Menü, Einrichtungsassistenten, in Benachrichtigungen und in der Tastaturauswahl.

@@ -31,4 +31,5 @@
 <instrumentation android:name=".ShortcutDragInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
 <instrumentation android:name=".OverflowStressInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
 <instrumentation android:name=".PublicSetupInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".LayoutAssetsInstrumentation" android:targetPackage="de.vokio.fixture" android:functionalTest="true"/>
 </manifest>

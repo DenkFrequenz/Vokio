@@ -32,7 +32,7 @@ val projectVersionCode: String by project
 val projectVersionName: String by project
 // An explicitly requested phone preview must coexist with private and public apps.
 val isVokioTestBuild = providers.gradleProperty("vokioTestBuild").map { it.toBooleanStrict() }.getOrElse(false)
-val vokioTestRevision = providers.gradleProperty("vokioTestRevision").map { it.toInt() }.getOrElse(1)
+val vokioTestRevision = providers.gradleProperty("vokioTestRevision").map { it.toInt() }.getOrElse(2)
 require(!isVokioTestBuild || vokioTestRevision in 1..99) { "vokioTestRevision must be between 1 and 99" }
 val appVersionName = if (isVokioTestBuild) "$projectVersionName-test.$vokioTestRevision" else projectVersionName
 // A public build must never consume a personal provider profile.
@@ -239,6 +239,8 @@ dependencies {
     androidTestImplementation(libs.androidx.test.ext)
     androidTestImplementation(libs.androidx.test.espresso.core)
 }
+
+apply(from = rootProject.file("gradle/verify-keyboard-assets.gradle.kts"))
 
 // git archive expands this marker so published source ZIPs also build without .git.
 fun getGitCommitHash(short: Boolean = false): Provider<String> {
