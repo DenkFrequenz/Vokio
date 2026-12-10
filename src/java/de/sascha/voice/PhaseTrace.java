@@ -23,7 +23,7 @@ final class PhaseTrace {
         case UPLOAD:return "Audio wird übertragen · Mikrofon aus";
         case TRANSCRIPTION:return "Deutscher Text wird erkannt · Mikrofon aus";
         case SAVE_ORIGINAL:return "Original wird im Verlauf gesichert";
-        case RECHECK:return "Ganze Aufnahme wird noch einmal genau gelesen";
+        case RECHECK:return "Namen und Begriffe werden im Kontext geprüft";
         case FORMATTING:return "Absätze, Listen und Satzzeichen werden formatiert";
         case TRANSLATION:return "Diktat wird in die gewählte Sprache übersetzt";
         case COMPLETE:return "Ergebnis wird gesichert und bereitgestellt";

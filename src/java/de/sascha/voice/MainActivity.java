@@ -713,11 +713,12 @@ public final class MainActivity extends androidx.activity.ComponentActivity {
         LinearLayout text=paddedSettingGroup("Aufnahme & Text");
         cleanup=option(text,"Text formatieren","Satzzeichen, Absätze und gesprochene Korrekturen übernehmen.","cleanup",true);cleanup.setId(R.id.cleanup);
         divider(text);option(text,"Direkt übertragen","Während du sprichst verarbeiten, damit der Text schneller bereitsteht.","background_audio",true);
-        divider(text);option(text,"App-Namen nachschlagen","Kurze Produktbegriffe mit OpenAI im Web prüfen. Kann einige Sekunden länger dauern.","name_lookup",dev.patrickgold.florisboard.BuildConfig.PRIVATE_BUILD);
+        divider(text);option(text,"Namen & Begriffe prüfen","Kontext mit OpenAI prüfen und mögliche öffentliche Namen gezielt nachschlagen. Kann einige Sekunden länger dauern.","name_lookup",dev.patrickgold.florisboard.BuildConfig.PRIVATE_BUILD);
         addAction(text,quietAction("Letzte Namensprüfung",()->{
             String sources=app.prefs().getString("name_sources","");
             SettingsDialog review=new SettingsDialog(this,"Letzte Namensprüfung",null);
-            TextView detail=copy(sources.isEmpty()?"Noch keine belegte Namenskorrektur. Bei unklaren Treffern bleibt die erkannte Schreibweise erhalten. Die Online-Prüfung arbeitet mit OpenAI als aktivem Textanbieter.":sources,14,MUTED);
+            String lookupStatus=app.prefs().getString("name_lookup_status","Noch keine Namensprüfung durchgeführt.");
+            TextView detail=copy(lookupStatus+(sources.isEmpty()?"\n\nBei unklaren Treffern bleibt die erkannte Schreibweise erhalten. Die Online-Prüfung arbeitet mit OpenAI als aktivem Textanbieter.":"\n\n"+sources),14,MUTED);
             android.text.util.Linkify.addLinks(detail,android.text.util.Linkify.WEB_URLS);detail.setLinkTextColor(VIOLET);detail.setMovementMethod(android.text.method.LinkMovementMethod.getInstance());review.content.addView(detail);review.addAction("Schließen",false,false,review::dismiss);review.show();
         }));
         addAction(text,quietAction("So funktioniert das Diktieren",()->sheet("Natürlich diktieren","Sprich frei und korrigiere dich während der Aufnahme. Vokio übernimmt die zuletzt gemeinte Aussage, setzt Satzzeichen und gliedert Aufzählungen. Nach dem Stoppen wird der fertige Text eingefügt. Falls die Verarbeitung fehlschlägt, bleiben Original und Aufnahme erhalten.",new String[]{"Schließen"},new Runnable[]{()->{}})));

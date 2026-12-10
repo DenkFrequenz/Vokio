@@ -9,7 +9,7 @@ An Android keyboard for offline typing, German voice dictation and translation u
 - Local word suggestions, autocorrection and swipe typing without an API key or internet connection.
 - German dictation with optional cleanup: spoken corrections, punctuation, paragraphs, lists and numeric formatting.
 - A separate translation action with 31 target languages.
-- Personal vocabulary for names and specialist terms.
+- Personal vocabulary for names and specialist terms, plus optional contextual public-name verification with sources.
 - A compact toolbar with drag-and-drop ordering, selectable actions and custom labels.
 - Keyboard colors, key shapes and sizing with a preview.
 - Local dictation history and configurable clipboard tools.
@@ -42,7 +42,7 @@ The public app contains **no bundled API keys**. Its package ID is `de.denkfrequ
 
 ## Privacy and support
 
-Typed input and local suggestions stay on the device. AI dictation sends audio and text to configured providers after you enable transmission. Optional product-name web lookup is off by default. See [PRIVACY.md](PRIVACY.md).
+Typed input and local suggestions stay on the device. AI dictation sends audio and text to configured providers after you enable transmission. Optional contextual name and term checking is off by default and uses OpenAI. See [PRIVACY.md](PRIVACY.md).
 
 [Report a problem](https://github.com/DenkFrequenz/Vokio/issues) with your Vokio version, Android version and reproduction steps. Do not include API keys, private dictations or credentials.
 

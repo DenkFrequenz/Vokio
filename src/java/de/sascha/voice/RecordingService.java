@@ -283,7 +283,7 @@ public final class RecordingService extends Service {
                 };
                 OpenAiClient.Result result=realtime==null?client.process(input,providers,clean,outputLanguage,saveRaw,events):client.processRealtime(realtime,input,providers,clean,outputLanguage,saveRaw,events);
                 if(!current()||Thread.currentThread().isInterrupted())return;
-                if(result.formatted)app.prefs().edit().putString("name_sources",client.nameSources).apply();
+                app.prefs().edit().putString("name_sources",result.formatted?client.nameSources:"").putString("name_lookup_status",client.nameLookupStatus+(result.formatted?"":" Textformatierung nicht abgeschlossen; Original gespeichert.")).apply();
                 if(stopRequestedAt>=0)android.util.Log.i("SparkyTiming","STOP_TO_PROCESSED duration_ms="+(SystemClock.elapsedRealtime()-stopRequestedAt));
                 try{app.history.complete(historyId,result.original,result.text,result.formatted,System.currentTimeMillis(),historyAttempt);app.historyChanged();}
                 catch(HistoryStore.Problem storage){

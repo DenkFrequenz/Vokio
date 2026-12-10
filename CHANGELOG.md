@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.55 — 2026-12-10
+
+- Analyze the full dictation context for possible public names and specialist terms before verifying short candidates with OpenAI web search. This includes joined or split person names.
+- Require a source returned by the search and a close spelling or pronunciation match. Preserve ambiguous names and explicit personal vocabulary.
+- Carry verified spellings into text cleanup and translation, with a guard against later replacement. Keep the original transcript in history.
+- Show the last name-check result, including unavailable or inconclusive checks, in **Namen & Begriffe prüfen**. The optional public feature remains off by default and requires OpenAI as the text provider.
+
 ## 0.20.54 — 2026-12-10
 
 - Distribute suggestions across three equal-width slots with centered, larger labels and clear separators. Scrollable mode keeps additional matches available.

@@ -25,6 +25,8 @@ final class OpenAiClient {
     private java.util.List<String> vocabulary=java.util.Collections.emptyList();
     boolean nameLookup;
     String nameSources="";
+    String nameLookupStatus="";
+    private java.util.List<String> verifiedNames=java.util.Collections.emptyList();
     private boolean mayFallback(Exception e){return !cancelled&&!Thread.currentThread().isInterrupted()&&(e instanceof Failure?((Failure)e).retryable:e instanceof IOException||e instanceof Json.Invalid||e instanceof java.util.concurrent.TimeoutException);}
     private String completedNotice(){return (fallbackUsed.isEmpty()?"Diktat fertig.":"Diktat fertig. Ersatzzugang: "+String.join(", ",fallbackUsed)+".")+(nameSources.isEmpty()?"":" Namenskorrektur: Quelle unter Sprache & KI.");}
     private int connectTimeout=15000,readTimeout=60000;
@@ -175,8 +177,9 @@ final class OpenAiClient {
     private String formatCandidates(ProviderConfig config,String instructions,String original,boolean guard)throws Exception{
         java.util.List<ProviderConfig.Account> accounts=config.chain(false);Exception last=null;
         for(int i=0;i<accounts.size();i++){check();ProviderConfig.Account account=accounts.get(i);
-            try{String text=FormattingGuard.plainText(formatWithinBudget(account.endpoint(false),instructions+DictationVocabulary.formatting(config.vocabulary),original,original.length()));
+            try{String text=FormattingGuard.plainText(formatWithinBudget(account.endpoint(false),instructions+DictationVocabulary.formatting(config.vocabulary)+DictationVocabulary.formatting(verifiedNames),original,original.length()));
                 if(guard){text=SpokenNumbers.normalize(text);if(FormattingGuard.grosslyShortened(original,text)||FormattingGuard.executedInstruction(original,text)||FormattingGuard.unsafeRewrite(original,text)||DictationVocabulary.changedTerm(original,text,config.vocabulary))throw new Failure(GUARD,true);}
+                if(DictationVocabulary.changedTerm(original,text,verifiedNames))throw new Failure(GUARD,true);
                 if(i>0)fallbackUsed.add(account.name);return guard?DictationStyle.apply(text):text;
             }catch(Exception e){Throwable cause=e instanceof java.util.concurrent.ExecutionException&&e.getCause()!=null?e.getCause():e;last=cause instanceof Exception?(Exception)cause:e;if(!mayFallback(last))throw last;}
         }
@@ -187,28 +190,36 @@ final class OpenAiClient {
     }
     /** One original, one formatting request, one final editor commit. */
     private Result finishText(String first,ProviderConfig config,boolean clean,String language,PhaseTrace trace)throws Failure{
+        String prepared=prepareNames(first,config,trace);
         if(!"Deutsch".equals(language)){
             String original=first;
             trace.next(PhaseTrace.Phase.TRANSLATION);
-            try{return new Result(original,formatCandidates(config,TranslationPolicy.dictationPrompt(language,clean),original,false),"Diktat auf "+language+". "+(fallbackUsed.isEmpty()?"":"Ersatzzugang: "+String.join(", ",fallbackUsed)));}
+            try{return new Result(original,formatCandidates(config,TranslationPolicy.dictationPrompt(language,clean),prepared,false),"Diktat auf "+language+". "+(nameSources.isEmpty()?"":"Namenskorrektur: Quelle unter Sprache & KI. ")+(fallbackUsed.isEmpty()?"":"Ersatzzugang: "+String.join(", ",fallbackUsed)));}
             catch(Exception failure){check();throw new Failure("Übersetzung nach "+language+" fehlgeschlagen. Nichts eingefügt. Original und Aufnahme bleiben für eine Wiederholung erhalten.");}
         }
-        if(!clean){String original=first;return new Result(original,original,"Strukturierte Textformatierung ausgeschaltet.");}
+        if(!clean){return new Result(first,prepared,"Strukturierte Textformatierung ausgeschaltet."+(nameSources.isEmpty()?"":" Namenskorrektur: Quelle unter Sprache & KI."));}
         final String original=first;
         try {
             check();
             trace.next(PhaseTrace.Phase.FORMATTING);
-            String prepared=original;
-            if(nameLookup&&config.format.provider==ProviderConfig.Provider.OPENAI){
-                java.util.Map<String,String> names=NameLookup.candidates(original,config.vocabulary);
-                if(!names.isEmpty())try{NameLookup.Result lookup=lookupNames(config.format,original,names);prepared=lookup.text;nameSources=lookup.sources;}catch(Exception unavailable){check();}
-            }
             String text=formatCandidates(config,DictationPrompts.FORMATTING,prepared,true);
             return new Result(original,text,completedNotice());
         }catch(Exception e){
             check();
             // Retain the original for review or retry; do not silently insert unfinished text.
             return Result.unformatted(original,formattingNotice(e));
+        }
+    }
+    private String prepareNames(String original,ProviderConfig config,PhaseTrace trace)throws Failure{
+        nameSources="";verifiedNames=java.util.Collections.emptyList();
+        if(!nameLookup){nameLookupStatus="Namensprüfung ausgeschaltet.";return original;}
+        if(config.format.provider!=ProviderConfig.Provider.OPENAI){nameLookupStatus="Online-Namensprüfung benötigt OpenAI als Textanbieter. Keine Webprüfung durchgeführt.";return original;}
+        trace.next(PhaseTrace.Phase.RECHECK);
+        try{
+            NameLookup.Result lookup=lookupNames(config.format,original,config.vocabulary);
+            nameSources=lookup.sources;nameLookupStatus=lookup.status;verifiedNames=lookup.spellings;return lookup.text;
+        }catch(Exception unavailable){
+            check();nameLookupStatus="Namensprüfung nicht abgeschlossen. Erkannte Namen beibehalten.";return original;
         }
     }
     /** Why the original stands in for the formatted text: a rejected key must not look like a slow network. */
@@ -223,15 +234,25 @@ final class OpenAiClient {
         return why+" Original gespeichert. Nichts eingefügt.";
     }
     private static final String GUARD="Formatierung hat den Diktatinhalt verändert.";
-    /** Best effort, at most 12 seconds; a failed lookup never prevents ordinary formatting. */
-    private NameLookup.Result lookupNames(ProviderConfig.Endpoint endpoint,String original,java.util.Map<String,String> names)throws Exception{
-        OpenAiClient child=new OpenAiClient();child.connectTimeout=2000;child.readTimeout=12000;formatter=child;
+    /** One bounded analysis and lookup. A failure never drops the original dictation. */
+    private NameLookup.Result lookupNames(ProviderConfig.Endpoint endpoint,String original,java.util.List<String> terms)throws Exception{
+        OpenAiClient child=new OpenAiClient();child.connectTimeout=5000;child.readTimeout=25000;formatter=child;
         java.util.concurrent.FutureTask<NameLookup.Result> task=new java.util.concurrent.FutureTask<>(()->{
-            byte[] body=NameLookup.body(endpoint,names).getBytes(StandardCharsets.UTF_8);HttpsURLConnection c=child.open(endpoint,false,"application/json; charset=utf-8");boolean consumed=false;
-            try{c.setFixedLengthStreamingMode(body.length);try(OutputStream out=c.getOutputStream()){out.write(body);}String response=child.read(c);consumed=true;child.check();return NameLookup.parse(original,names,response);}finally{child.release(c,consumed);}
+            java.util.Map<String,String> names=NameLookup.analyzedCandidates(original,terms,child.nameRequest(endpoint,NameLookup.analysisBody(endpoint,original,terms)));
+            for(java.util.Map.Entry<String,String> entry:NameLookup.candidates(original,terms).entrySet()){
+                if(names.containsKey(entry.getKey()))names.put(entry.getKey(),names.get(entry.getKey())+"; "+entry.getValue());
+                else if(names.size()<NameLookup.LIMIT)names.put(entry.getKey(),entry.getValue());
+            }
+            if(names.isEmpty())return new NameLookup.Result(original,"","Keine eindeutigen Kandidaten für eine Webprüfung gefunden.",java.util.Collections.emptyList());
+            return NameLookup.parse(original,names,child.nameRequest(endpoint,NameLookup.body(endpoint,names)));
         });
-        try{check();if(!BoundedWork.formatting(task))throw new java.util.concurrent.TimeoutException();NameLookup.Result result=task.get(12000,java.util.concurrent.TimeUnit.MILLISECONDS);check();return result;}
+        try{check();if(!BoundedWork.formatting(task))throw new java.util.concurrent.TimeoutException();NameLookup.Result result=task.get(25000,java.util.concurrent.TimeUnit.MILLISECONDS);check();return result;}
         finally{formatter=null;if(!task.isDone()){child.cancel();task.cancel(true);}}
+    }
+    private String nameRequest(ProviderConfig.Endpoint endpoint,String json)throws Exception{
+        byte[] body=json.getBytes(StandardCharsets.UTF_8);HttpsURLConnection c=open(endpoint,false,"application/json; charset=utf-8");boolean consumed=false;
+        try{c.setFixedLengthStreamingMode(body.length);try(OutputStream out=c.getOutputStream()){out.write(body);}String response=read(c);consumed=true;check();return response;}
+        finally{release(c,consumed);}
     }
     /** A total wall-clock budget, including connect/write and slow streamed reads. No late overwrite. */
     private String formatWithinBudget(ProviderConfig.Endpoint endpoint,String instructions,String input,int length)throws Exception {
