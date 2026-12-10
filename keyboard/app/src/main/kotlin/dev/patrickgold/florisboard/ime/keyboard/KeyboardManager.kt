@@ -17,6 +17,7 @@
 package dev.patrickgold.florisboard.ime.keyboard
 
 import dev.patrickgold.florisboard.ime.nlp.WordSuggestionCandidate
+import dev.patrickgold.florisboard.ime.nlp.EmojiSuggestionCandidate
 
 import android.content.Context
 import android.icu.lang.UCharacter
@@ -306,6 +307,7 @@ class KeyboardManager(context: Context) : InputKeyEventReceiver {
     fun commitCandidate(candidate: SuggestionCandidate, learn: Boolean = true) {
         de.sascha.voice.SparkyInputMethodService.invalidateGlide()
         if (candidate is WordSuggestionCandidate && candidate.sourceText != null && candidate.sourceText != editorInstance.activeContent.composingText) return
+        if (candidate is EmojiSuggestionCandidate && candidate.sourceText != null && candidate.sourceText != editorInstance.activeContent.composingText) return
         if (learn && candidate is WordSuggestionCandidate) learnWord(candidate.text.toString())
         scope.launch {
             candidate.sourceProvider?.notifySuggestionAccepted(subtypeManager.activeSubtype, candidate)

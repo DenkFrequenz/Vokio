@@ -20,18 +20,20 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
@@ -76,34 +78,21 @@ fun CandidatesRow(modifier: Modifier = Modifier) {
     val longPressDelay by prefs.keyboard.longPressDelay.observeAsState()
     val candidates by nlpManager.activeCandidatesFlow.collectAsState()
 
-    SnyggRow(
-        elementName = FlorisImeUi.SmartbarCandidatesRow.elementName,
-        modifier = modifier
-            .fillMaxSize()
-            .conditional(displayMode == CandidatesDisplayMode.DYNAMIC_SCROLLABLE && candidates.size > 1) {
-                florisHorizontalScroll(scrollbarHeight = CandidatesRowScrollbarHeight)
+    val scrollState = rememberScrollState()
+    // Each new set starts with its best matches, even if the previous set was scrolled.
+    LaunchedEffect(candidates) { scrollState.scrollTo(0) }
+    BoxWithConstraints(modifier.fillMaxSize().semantics { contentDescription = "Wortvorschläge" }) {
+        val scrollable = displayMode == CandidatesDisplayMode.DYNAMIC_SCROLLABLE
+        val list = if (scrollable) candidates else candidates.take(3)
+        val visibleCount = list.size.coerceIn(1, 3)
+        val cellWidth = ((maxWidth - 1.dp * (visibleCount - 1)) / visibleCount).coerceAtLeast(0.dp)
+        SnyggRow(
+            elementName = FlorisImeUi.SmartbarCandidatesRow.elementName,
+            modifier = Modifier.fillMaxSize().conditional(scrollable && list.size > 3) {
+                florisHorizontalScroll(state = scrollState, scrollbarHeight = CandidatesRowScrollbarHeight)
             },
-        horizontalArrangement = if (candidates.size > 1) Arrangement.Start else Arrangement.Center,
-    ) {
-        if (candidates.isNotEmpty()) {
-            val candidateModifier = if (candidates.size == 1) {
-                Modifier
-                    .fillMaxHeight()
-                    .weight(1f, fill = false)
-            } else {
-                Modifier
-                    .fillMaxHeight()
-                    .conditional(displayMode == CandidatesDisplayMode.CLASSIC) {
-                        weight(1f)
-                    }
-                    .conditional(displayMode != CandidatesDisplayMode.CLASSIC) {
-                        wrapContentWidth().widthIn(max = 160.dp)
-                    }
-            }
-            val list = when (displayMode) {
-                CandidatesDisplayMode.CLASSIC -> candidates.subList(0, 3.coerceAtMost(candidates.size))
-                else -> candidates
-            }
+            horizontalArrangement = Arrangement.Center,
+        ) {
             for ((n, candidate) in list.withIndex()) {
                 if (n > 0) {
                     SnyggSpacer(
@@ -115,9 +104,10 @@ fun CandidatesRow(modifier: Modifier = Modifier) {
                     )
                 }
                 CandidateItem(
-                    modifier = candidateModifier,
+                    // Three evenly sized, centered slots across the entire keyboard. Additional
+                    // matches keep the same width when the scrollable mode is selected.
+                    modifier = Modifier.fillMaxHeight().width(cellWidth),
                     candidate = candidate,
-                    displayMode = displayMode,
                     // Der Callback erhält genau den beim Touch-Down angezeigten Vorschlag, keinen Index.
                     onCommit = { target -> keyboardManager.commitCandidate(target) },
                     onRemove = { target ->
@@ -137,7 +127,6 @@ fun CandidatesRow(modifier: Modifier = Modifier) {
 @Composable
 internal fun CandidateItem(
     candidate: SuggestionCandidate,
-    displayMode: CandidatesDisplayMode,
     modifier: Modifier = Modifier,
     onCommit: (SuggestionCandidate) -> Unit = { },
     onRemove: (SuggestionCandidate) -> Boolean = { false },
@@ -204,6 +193,7 @@ internal fun CandidateItem(
                 }
             },
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
     ) {
         val icon = candidate.icon
         if (icon != null) {
@@ -216,7 +206,7 @@ internal fun CandidateItem(
             }
         }
         SnyggColumn(
-            modifier = if (displayMode == CandidatesDisplayMode.CLASSIC) Modifier.weight(1f) else Modifier,
+            modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

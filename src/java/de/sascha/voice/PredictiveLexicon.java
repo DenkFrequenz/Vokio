@@ -120,7 +120,8 @@ public final class PredictiveLexicon {
     }
 
     public List<Candidate> suggest(String typed,int limit){
-        if(limit<=0||typed.length()>28)return Collections.emptyList();
+        // The root node contains corpus frequencies, not predictions for an empty editor.
+        if(limit<=0||typed.trim().isEmpty()||typed.length()>28)return Collections.emptyList();
         String input=normalize(typed);int prefix=find(input);boolean known=prefix>=0&&terminal[prefix]!=0;
         HashMap<Integer,Candidate> found=new HashMap<>();
         if(prefix>=0)for(int i=0;i<4;i++){int id=best[prefix*4+i]-1;if(id>=0)add(found,id,0,input,true);}

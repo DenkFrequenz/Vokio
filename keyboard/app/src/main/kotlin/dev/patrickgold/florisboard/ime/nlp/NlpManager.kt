@@ -201,7 +201,8 @@ class NlpManager(context: Context) {
     fun suggest(subtype: Subtype, content: EditorContent) {
         // Second lock behind KeyboardManager.resetSuggestions: nothing typed into a password, PIN or
         // no-suggestions field is looked up or shown.
-        if (!de.sascha.voice.KeyboardPolicy.suggestionsAllowed(editorInstance.activeInfo.inputAttributes.raw)) {
+        if (!de.sascha.voice.KeyboardPolicy.suggestionsAllowed(editorInstance.activeInfo.inputAttributes.raw)
+            || (content.composingText.isBlank() && content.textBeforeSelection.isBlank())) {
             suggestionJob?.cancel()
             clearSuggestions()
             return
@@ -240,8 +241,20 @@ class NlpManager(context: Context) {
             internalSuggestionsGuard.withLock {
                 if (suggestionSequence.get() == reqTime && internalSuggestions.first < reqTime) {
                     internalSuggestions = reqTime to buildList {
-                        addAll(emojiSuggestions)
-                        addAll(suggestions)
+                        if (emojiSuggestions.isNotEmpty() && prefs.emoji.suggestionType.get().prefix.isEmpty()
+                            && prefs.suggestion.enabled.get() && content.composingText.isNotBlank()) {
+                            // Keep the literal word and matching emojis visible together in the first
+                            // three slots. Emoji suggestions never replace a word automatically.
+                            val literal = suggestions.firstOrNull { it.text.toString().equals(content.composingText, ignoreCase = true) }
+                                ?: WordSuggestionCandidate(content.composingText, sourceText = content.composingText)
+                            add(literal)
+                            addAll(emojiSuggestions.take(2))
+                            addAll(suggestions.filterNot { it.text == literal.text })
+                            addAll(emojiSuggestions.drop(2))
+                        } else {
+                            addAll(emojiSuggestions)
+                            addAll(suggestions)
+                        }
                     }
                 }
             }

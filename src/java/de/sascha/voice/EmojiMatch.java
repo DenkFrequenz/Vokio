@@ -84,6 +84,31 @@ public final class EmojiMatch {
         return Math.max(best,0);
     }
 
+    private static int exact(String typed,Texts t){
+        if(t.name.equals(typed))return 100;
+        for(String k:t.keywords)if(k.equals(typed))return 95;
+        for(String w:t.nameWords)if(w.equals(typed))return 90;
+        return 0;
+    }
+
+    /** Inline typing is more conservative than emoji search: a complete name or keyword
+     * must match. "Hut" must not offer "Schutzschild" just because it contains those letters. */
+    public static List<String> suggest(List<Entry> entries,String query,int limit){
+        List<String> out=new ArrayList<>();String typed=fold(query);
+        if(typed.isEmpty()||typed.length()>MAX_QUERY||limit<=0)return out;
+        int[] scores=new int[entries.size()];List<Integer> hits=new ArrayList<>();
+        for(int i=0;i<entries.size();i++){
+            Entry e=entries.get(i);int best=exact(typed,e.own);
+            // A word in the keyboard language takes priority over a homograph in another
+            // language (German "Hut" is a hat, not the English hut/cabin).
+            for(Texts t:e.others)best=Math.max(best,exact(typed,t)-20);
+            scores[i]=best;if(best>0)hits.add(i);
+        }
+        hits.sort((a,b)->scores[a]!=scores[b]?Integer.compare(scores[b],scores[a]):Integer.compare(entries.get(a).own.nameWords.length,entries.get(b).own.nameWords.length));
+        for(int index:hits){String value=entries.get(index).value;if(!out.contains(value))out.add(value);if(out.size()>=limit)break;}
+        return out;
+    }
+
     /** The best hits first. Empty search: no hits. */
     public static List<String> search(List<Entry> entries,String query,int limit){
         List<String> out=new ArrayList<>();
