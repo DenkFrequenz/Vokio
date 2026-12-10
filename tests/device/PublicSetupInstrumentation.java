@@ -75,19 +75,19 @@ public final class PublicSetupInstrumentation extends Instrumentation {
             setup=addMonitor("de.sascha.voice.SetupActivity",null,false);activity=startActivitySync(intent("MainActivity").setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER));settle();check(waitForMonitorWithTimeout(setup,600)==null,"completed launcher does not restart setup");removeMonitor(setup);
             main(()->check(activity.findViewById(getTargetContext().getResources().getIdentifier("nav_settings","id",getTargetContext().getPackageName())).isSelected(),"completed launcher opens selected settings tab"));shot("03-settings");
             tapId("nav_dictate");main(()->check(text(activity.getWindow().getDecorView(),"Tastatur bereit · KI optional")!=null,"offline keyboard is ready without suggesting incomplete setup"));shot("03-offline-keyboard");main(()->activity.finish());
-            activity=startActivitySync(intent("SetupActivity").putExtra("providers",true));settle();tapText("Weitere Anbieter & eigene Modelle");
-            select(true,"Azure");select(false,"OpenRouter");shot("04-manual-empty");
+            activity=startActivitySync(intent("SetupActivity").putExtra("providers",true));settle();tapText("Modelle selbst auswählen");
+            select(true,"Deepgram");select(false,"OpenRouter");shot("04-manual-empty");
             main(()->{List<EditText> audio=fields(true),txt=fields(false);
-                audio.get(0).setText("fixture-azure-key");audio.get(1).setText("https://fixture.openai.azure.com");audio.get(2).setText("speech-deployment");
+                audio.get(0).setText("fixture-deepgram-key");audio.get(2).setText("nova-3");
                 txt.get(0).setText("fixture-router-key");txt.get(2).setText("openai/gpt-4.1");
                 check(!txt.get(0).isSaveEnabled(),"credential field excluded from saved view state");
             });
             setup=addMonitor("de.sascha.voice.SetupActivity",null,false);main(()->activity.recreate());activity=waitForMonitorWithTimeout(setup,6000);removeMonitor(setup);check(activity!=null,"setup recreates");settle();
             main(()->{check("fixture-router-key".contentEquals(fields(false).get(0).getText()),"manual credential draft survives recreation in memory");
-                check(((TextView)description(activity.getWindow().getDecorView(),"Sprachanbieter wählen")).getText().toString().startsWith("Azure"),"provider selection survives recreation");});
+                check(((TextView)description(activity.getWindow().getDecorView(),"Sprachanbieter wählen")).getText().toString().startsWith("Deepgram"),"provider selection survives recreation");});
             // Screenshots deliberately omit populated credential fields.
             tapId("setup_next");state(2);check(!prefs.getBoolean("cloud_consent",false)&&!prefs.getBoolean("setup_keyboard_only",true),"adding AI requires separate cloud consent");
-            Method get=vault.getClass().getDeclaredMethod("get",String.class);get.setAccessible(true);String saved=(String)get.invoke(vault,"providers");check("AZURE".equals(SavedProviderConfig.selected(saved,true).getString("provider")),"Azure speech route saved");check("OPENROUTER".equals(SavedProviderConfig.selected(saved,false).getString("provider")),"OpenRouter text route saved");
+            Method get=vault.getClass().getDeclaredMethod("get",String.class);get.setAccessible(true);String saved=(String)get.invoke(vault,"providers");check("DEEPGRAM".equals(SavedProviderConfig.selected(saved,true).getString("provider")),"Deepgram speech route saved");check("OPENROUTER".equals(SavedProviderConfig.selected(saved,false).getString("provider")),"OpenRouter text route saved");
             shot("04-consent");tapId("cloud_consent");tapId("setup_next");tapId("permission_microphone");allowMicrophone();tapId("setup_next");state(4);shot("05-finish");tapId("setup_finish");
             check(prefs.getBoolean("setup_complete",false)&&prefs.getBoolean("cloud_consent",false),"AI setup completes after explicit permission and consent");
             result.putString("status","passed");

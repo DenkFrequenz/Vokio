@@ -22,7 +22,7 @@ Zum normalen Tippen ist kein API-Schlüssel erforderlich. Diktieren, Textaufbere
 * **Sprache & KI:** eigene Zugänge, getrennte Haupt- und Ersatzzugänge für Sprache und Text sowie eine Wörterliste für Eigennamen.
 * **Verlauf:** Diktate auf dem Gerät wiederfinden und löschen.
 
-Die einfache KI-Einrichtung unterstützt OpenAI sowie Anthropic mit zusätzlicher Spracherkennung von OpenAI oder Deepgram. „Weitere Anbieter & eigene Modelle“ ermöglicht außerdem Azure, OpenRouter und Snowflake. Audio unterstützen OpenAI, Azure und Deepgram; reine Textanbieter benötigen einen zusätzlichen Audiozugang. Modelle und Azure-Deployments müssen im eigenen Konto verfügbar sein.
+Die Anbieterwahl bietet **OpenAI, Anthropic, Deepgram und OpenRouter**. Ein OpenAI-API-Zugang kann beide Aufgaben übernehmen: deine Stimme erkennen und das Diktat aufbereiten. Alternativ erkennt Deepgram deine Stimme; OpenAI, Anthropic oder OpenRouter übernehmen anschließend Korrekturen, Formatierung und Übersetzung. Die beiden Schritte werden direkt in der Einrichtung erklärt. OpenRouter ist dort direkt erreichbar; unter „Modelle selbst auswählen“ lassen sich die Modellnamen anpassen. Die gewählten Modelle müssen im eigenen Konto verfügbar sein.
 
 Die öffentliche App enthält keine vorgegebenen privaten Schlüssel. Sie hat die App-Kennung `de.denkfrequenz.vokio` und eine eigene Signatur. Einstellungen und Konten anderer Vokio-Varianten werden nicht übernommen.
 

@@ -32,9 +32,11 @@ public final class PredictiveLexicon {
     private char[] letter=new char[262144];
     private int nodes=1;
     public final String language;
+    private final byte[][] substitutionCosts;
 
     public PredictiveLexicon(InputStream stream,String language)throws IOException{
         this.language=language;
+        substitutionCosts=keyboardCosts(language);
         try(DataInputStream in=new DataInputStream(new BufferedInputStream(stream))){
             byte[] magic=new byte[8];in.readFully(magic);if(!Arrays.equals(magic,"SPARKYL1".getBytes(StandardCharsets.US_ASCII)))throw new IOException("Lexicon format");
             int header=in.readInt();if(header<1||header>65536)throw new IOException("Lexicon attribution");
@@ -176,38 +178,14 @@ public final class PredictiveLexicon {
         for(int i=0;i<pairs.length;i+=2)DE_COMMON.put(pairs[i],pairs[i+1]);
     }
     public Candidate correction(String typed,String before,PredictiveContext context){
-        return correction(typed,before,context,false);
+        return findCorrection(typed,before,context);
     }
-    /** Bounded word-boundary path: direct edits, never a full trie traversal. */
+    /** Same bounded search at the word boundary and in the suggestion bar. A fast
+     * typist must not lose multi-error corrections when the bar has not caught up. */
     public Candidate fastCorrection(String typed,String before,PredictiveContext context){
-        return correction(typed,before,context,true);
+        return findCorrection(typed,before,context);
     }
-    private SearchResult directEdits(String input){
-        SearchResult cached=lastSearch;
-        if(cached!=null&&!cached.truncated&&cached.input.equals(input))return cached;
-        Map<Integer,Candidate> found=new HashMap<>();
-        String alphabet="en".equals(language)?EN_LETTERS:DE_LETTERS;
-        for(int i=0;i<input.length();i++){
-            int deletion=(i>0&&input.charAt(i)==input.charAt(i-1))||(i+1<input.length()&&input.charAt(i)==input.charAt(i+1))?45:100;
-            directCandidate(found,input.substring(0,i)+input.substring(i+1),deletion,input);
-            if(i+1<input.length())directCandidate(found,input.substring(0,i)+input.charAt(i+1)+input.charAt(i)+input.substring(i+2),65,input);
-            for(int j=0;j<alphabet.length();j++)if(alphabet.charAt(j)!=input.charAt(i))
-                directCandidate(found,input.substring(0,i)+alphabet.charAt(j)+input.substring(i+1),substitution(input.charAt(i),alphabet.charAt(j)),input);
-        }
-        for(int i=0;i<=input.length();i++)for(int j=0;j<alphabet.length();j++){
-            char c=alphabet.charAt(j);
-            int insertion=(i>0&&input.charAt(i-1)==c)||(i<input.length()&&input.charAt(i)==c)?45:100;
-            directCandidate(found,input.substring(0,i)+c+input.substring(i),insertion,input);
-            // German sharp s is normalized to ss; keep its candidates in the fast path.
-            if(c=='s'&&"de".equals(language))directCandidate(found,input.substring(0,i)+"ss"+input.substring(i),145,input);
-        }
-        return new SearchResult(input,found,false);
-    }
-    private void directCandidate(Map<Integer,Candidate> found,String word,int distance,String input){
-        int node=find(word);
-        if(node>=0&&terminal[node]>0)add(found,terminal[node]-1,distance,input,false);
-    }
-    private Candidate correction(String typed,String before,PredictiveContext context,boolean fast){
+    private Candidate findCorrection(String typed,String before,PredictiveContext context){
         if(typed.length()<3||typed.length()>28)return null;
         for(int i=1;i<typed.length();i++)if(Character.isUpperCase(typed.charAt(i)))return null;
         String input=normalize(typed);
@@ -225,14 +203,15 @@ public final class PredictiveLexicon {
         // repair into a far more frequent word, never a substitution.
         boolean rareOmission=known&&!capital&&originalFrequency<RARE_KNOWN&&input.length()>=4;
         if(known&&swap==null&&!contextualRare&&!rareOmission)return null;
-        SearchResult searched=fast?directEdits(input):search(input);
+        SearchResult searched=search(input);
         if(searched.truncated)return null;
         HashMap<Integer,Candidate> found=new HashMap<>(searched.found);
         if(!known||rareOmission)addRepeatedSyllables(input,found);
         ArrayList<Candidate> ranked=new ArrayList<>();
+        Map<String,Double> priors=context==null?Collections.emptyMap():context.correctionBonuses(before);
         for(Candidate c:found.values()){
             if(c.text.equals(input))continue;
-            double bonus=context==null?0:context.correctionBonus(before,c.text);
+            double bonus=priors.getOrDefault(c.text,0.0);
             if(known&&!c.text.equals(swap)){
                 // Rare dictionary entries are not automatically errors: require either
                 // observed sentence context or an overwhelming missing-letter repair.
@@ -250,15 +229,18 @@ public final class PredictiveLexicon {
         // key solely because that other word is more frequent (tsich/sich/Tisch).
         if(!isSingleTransposition(input,top.text))for(Candidate alternative:ranked)
             if(isSingleTransposition(input,alternative.text)&&top.score-alternative.score<1.0
-                &&(context==null||context.correctionBonus(before,top.text)<=context.correctionBonus(before,alternative.text)))return null;
+                &&priors.getOrDefault(top.text,0.0)<=priors.getOrDefault(alternative.text,0.0))return null;
         boolean trustedSwap=top.text.equals(swap);
         // German nouns are normally capitalized. Preserve the stricter name
         // threshold except for an exact adjacent swap into a known noun form.
         boolean nounSwap=capital&&"de".equals(language)&&input.length()>=7&&context!=null
             &&isSingleTransposition(input,top.text)&&gap>=.6
             &&Character.isUpperCase(context.display(top.text,"").charAt(0));
-        int maxDistance=input.length()>=8?165:(known&&context!=null&&context.correctionBonus(before,top.text)>0?145:100);
+        int maxDistance=input.length()>=8?200:(input.length()>=6?130:(known&&priors.getOrDefault(top.text,0.0)>0?145:100));
         double neededGap=capital&&!nounSwap?1.2:(top.distance<=65||known||input.length()>=8||isSubsequence(input,top.text)?.25:.55);
+        // More than one slip needs substantially stronger evidence. Otherwise a
+        // plausible long word or an inflected form could become a different word.
+        if(top.distance>100&&!known)neededGap=Math.max(neededGap,1.4);
         if(!trustedSwap&&(top.distance>maxDistance||frequency(top.text)<(capital&&!nounSwap?.60:.38)||gap<neededGap))return null;
         // What was typed can itself be a legitimate form the dictionary does not list. Replacing
         // it with a different, merely more frequent word is exactly the arbitrary substitution
@@ -363,13 +345,16 @@ public final class PredictiveLexicon {
     }
     private void add(Map<Integer,Candidate> out,int id,int distance,String input,boolean completion){
         String word=words[id];double score=freq(id)/100.0-distance/100.0*2.8;
+        // The source corpus contains misspellings too. Never suggest one as the
+        // repair of another typo (e.g. warscheinlih -> warscheinlich).
+        if("de".equals(language)&&DE_COMMON.containsKey(word))return;
         if(word.equals(input))score+=20;
         else if(completion)score-=Math.max(0,word.length()-input.length())*.12;
         Candidate old=out.get(id);if(old==null||score>old.score)out.put(id,new Candidate(word,score,distance,false));
     }
     private final class Search {
         final String input;final Map<Integer,Candidate> found;final int[][] rows;final int maximum;int visits;boolean truncated,interrupted;
-        Search(String word,Map<Integer,Candidate> result){input=word;found=result;rows=new int[31][word.length()+1];for(int i=0;i<=word.length();i++)rows[0][i]=i*100;maximum=word.length()>=3?180:100;}
+        Search(String word,Map<Integer,Candidate> result){input=word;found=result;rows=new int[31][word.length()+1];for(int i=0;i<=word.length();i++)rows[0][i]=i*100;maximum=word.length()>=8?200:(word.length()>=3?180:100);}
         private boolean preferred(char c,int position){
             for(int k=Math.max(0,position-1);k<=position+1&&k<input.length();k++)if(input.charAt(k)==c)return true;
             return false;
@@ -400,9 +385,26 @@ public final class PredictiveLexicon {
     private static final String[] EN_ROWS={"qwertyuiop","asdfghjkl","zxcvbnm"};
     private static final String[] KEY_ROWS={"qwertzuiopü","asdfghjklöä","yxcvbnm"};
     private int substitution(char a,char b){
+        return a<256&&b<256?substitutionCosts[a][b]:(a==b?0:100);
+    }
+    private static byte[][] keyboardCosts(String language){
+        byte[][] costs=new byte[256][256];
+        for(int i=0;i<256;i++){Arrays.fill(costs[i],(byte)100);costs[i][i]=0;}
+        for(char a:DE_LETTERS.toCharArray())for(char b:DE_LETTERS.toCharArray())costs[a][b]=(byte)keyboardCost(language,a,b);
+        return costs;
+    }
+    private static int keyboardCost(String language,char a,char b){
         if(a==b)return 0;
         if((a=='ä'&&b=='a')||(b=='ä'&&a=='a')||(a=='ö'&&b=='o')||(b=='ö'&&a=='o')||(a=='ü'&&b=='u')||(b=='ü'&&a=='u'))return 35;
         for(String row:"en".equals(language)?EN_ROWS:KEY_ROWS){int x=row.indexOf(a),y=row.indexOf(b);if(x>=0&&y>=0&&Math.abs(x-y)==1)return 65;}
+        // Adjacent keys above and below are also common thumb misses. Keep them
+        // slightly less likely than a horizontal neighbour or an adjacent swap.
+        String[] keyboard="en".equals(language)?EN_ROWS:KEY_ROWS;
+        double[] offset={0,.25,.75};
+        for(int r=0;r<keyboard.length;r++)for(int s=Math.max(0,r-1);s<=Math.min(keyboard.length-1,r+1);s++){
+            if(r==s)continue;int x=keyboard[r].indexOf(a),y=keyboard[s].indexOf(b);
+            if(x>=0&&y>=0&&Math.abs(x+offset[r]-y-offset[s])<=.85)return 75;
+        }
         return 100;
     }
 }

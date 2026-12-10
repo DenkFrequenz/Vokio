@@ -21,10 +21,10 @@ Für die ausdrücklich vereinbarte Prüfung vor einer Veröffentlichung:
 
 ```sh
 cd keyboard
-./gradlew --no-daemon -PvokioTestBuild=true -PvokioTestRevision=2 :app:assembleRelease verifyComposeUiLinkage
+./gradlew --no-daemon -PvokioTestBuild=true -PvokioTestRevision=3 :app:assembleRelease verifyComposeUiLinkage
 ```
 
-Diese Ausgabe heißt im App-Menü, in der Einrichtung und in der Android-Tastaturauswahl **Vokio Test**. Sie verwendet `de.denkfrequenz.vokio.preview` und die Version `0.20.50-test.2`. Sie kann neben der privaten Vokio und der späteren öffentlichen Ausgabe installiert werden; Android trennt die App-Daten. Der Teststand enthält keine privaten Zugangsdaten. Die Testrevision (1 bis 99) erhöht den VersionCode innerhalb desselben Basisstands.
+Diese Ausgabe heißt im App-Menü, in der Einrichtung und in der Android-Tastaturauswahl **Vokio Test**. Sie verwendet `de.denkfrequenz.vokio.preview` und die Version `0.20.50-test.3`. Sie kann neben der privaten Vokio und der späteren öffentlichen Ausgabe installiert werden; Android trennt die App-Daten. Der Teststand enthält keine privaten Zugangsdaten. Die Testrevision (1 bis 99) erhöht den VersionCode innerhalb desselben Basisstands.
 
 Ohne diese Parameter bleiben Name, App-Kennung und Version der öffentlichen Ausgabe unverändert. Eine lokale Vorbereitung oder Testfreigabe erlaubt weder das Anlegen eines GitHub-Repositorys noch Uploads oder Veröffentlichungen. Dafür ist eine ausdrückliche Freigabe erforderlich.
 

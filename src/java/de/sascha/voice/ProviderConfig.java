@@ -12,7 +12,7 @@ final class ProviderConfig {
         final String key,base,model;
         Endpoint(Provider provider,String key,String base,String model){this.provider=provider;this.key=key.trim();this.base=base.trim().replaceAll("/+$","");this.model=model.trim();}
         void validate(boolean speech) throws Exception {
-            if(speech&&provider!=Provider.OPENAI&&provider!=Provider.AZURE&&provider!=Provider.DEEPGRAM)throw new IllegalArgumentException("Für Audio bitte OpenAI, Azure oder Deepgram wählen.");
+            if(speech&&provider!=Provider.OPENAI&&provider!=Provider.AZURE&&provider!=Provider.DEEPGRAM)throw new IllegalArgumentException("Zum Erkennen deiner Stimme wähle OpenAI oder Deepgram.");
             if(!speech&&provider==Provider.DEEPGRAM)throw new IllegalArgumentException("Deepgram ist nur für Spracherkennung verfügbar.");
             if(key.length()<10||key.length()>8192)throw new IllegalArgumentException("Zugangsdaten fehlen oder sind zu lang.");
             for(char c:key.toCharArray())if(c<=32||c>=127)throw new IllegalArgumentException("Zugangsdaten enthalten ungültige Zeichen.");

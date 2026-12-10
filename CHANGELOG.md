@@ -1,5 +1,15 @@
 # Änderungen
 
+## 0.20.50-test.3 · lokale Testausgabe
+
+* Die lokale Wortkorrektur erkennt mehrere Tippfehler pro Wort auch bei schnellem Tippen. Sie berücksichtigt benachbarte Tasten in allen Reihen und setzt bei mehrdeutigen Treffern strengere Grenzen.
+* Vorschlagsleiste und Korrektur beim Leerzeichen verwenden dieselbe Suche. Bekannte Fehlschreibungen werden nicht als Ersatzwort angeboten.
+
+* Die Anbieterwahl konzentriert sich auf OpenAI, Anthropic, Deepgram und OpenRouter. Azure und Snowflake werden für neue Einrichtungen und Zugänge nicht mehr angeboten.
+* Direkt auf der Einrichtungsseite wird erklärt: erst die Stimme erkennen, dann das Diktat aufbereiten. Ein OpenAI-Zugang kann beide Schritte übernehmen.
+* OpenRouter ist direkt auf der Einrichtungsseite erreichbar. Bestehende Eingaben bleiben beim Wechsel zur Modellauswahl erhalten.
+* Die Zugangsverwaltung benennt die Aufgaben verständlich als „Stimme erkennen“ und „Diktat aufbereiten“.
+
 ## 0.20.50-test.2 · lokale Testausgabe
 
 * Die fehlende zweite Sonderzeichenseite ist wieder vollständig enthalten. Weitere fehlende Dateien des mitgelieferten Layoutkatalogs wurden ergänzt.

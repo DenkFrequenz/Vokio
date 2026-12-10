@@ -36,7 +36,7 @@ public final class ProviderAccountsActivity extends Activity {
     }
     private void fail(String message){error.setText(message);error.setVisibility(View.VISIBLE);error.requestFocus();}
     private void overview(){
-        editor=false;editing=null;page("Zugänge & Modelle","Wähle für Sprache und Text deinen Hauptzugang. Ersatzzugänge werden nur bei einem Fehler in der eingestellten Reihenfolge verwendet.");
+        editor=false;editing=null;page("Zugänge & Modelle","Erst wird deine Stimme erkannt. Danach bereitet die KI das Diktat auf. Ein OpenAI-Zugang kann beides übernehmen. Ersatzzugänge kommen nur bei einem Fehler zum Einsatz.");
         try{config=app.vault.providers();}catch(Exception e){fail("Die Zugänge sind noch nicht bereit. Bitte öffne die Seite erneut.");return;}
         for(ProviderConfig.Account a:config.accounts){
             LinearLayout card=ui.card(body);card.addView(ui.text(a.name,18,ui.ink,true));ui.gap(card,6);
@@ -50,9 +50,9 @@ public final class ProviderAccountsActivity extends Activity {
         }
         Button add=ui.action("Zugang hinzufügen",View.generateViewId(),true,()->edit(null));add.setEnabled(config.accounts.size()<8);ui.addAction(body,add);
         ui.addAction(body,ui.action("Eigennamen & Fachwörter",View.generateViewId(),false,this::vocabulary));
-        ui.gap(body,24);body.addView(ui.text("Spracherkennung erhält deine Aufnahme. Textaufbereitung erhält den erkannten Text. Aktive Ersatzzugänge erhalten diese Daten ebenfalls, wenn der vorherige Zugang ausfällt. Schlüssel bleiben verborgen und lokal verschlüsselt gespeichert.",14,ui.muted,false));
+        ui.gap(body,24);body.addView(ui.text("Zum Erkennen der Stimme wird deine Aufnahme übertragen. Zum Aufbereiten wird nur der erkannte Text übertragen. Aktive Ersatzzugänge erhalten diese Daten ebenfalls, wenn der vorherige Zugang ausfällt. Schlüssel bleiben verborgen und lokal verschlüsselt gespeichert.",14,ui.muted,false));
     }
-    private String roleLabel(ProviderConfig.Account a,boolean audio){int index=config.order(audio).indexOf(a.id);return (audio?"Sprache: ":"Text: ")+(index==0?"Hauptzugang":index>0?"Ersatz "+index:a.supports(audio)?"Nicht aktiv":"Nicht unterstützt");}
+    private String roleLabel(ProviderConfig.Account a,boolean audio){int index=config.order(audio).indexOf(a.id);return (audio?"Stimme erkennen: ":"Diktat aufbereiten: ")+(index==0?"Hauptzugang":index>0?"Ersatz "+index:a.supports(audio)?"Nicht aktiv":"Nicht unterstützt");}
     private void vocabulary(){editor=true;page("Eigennamen & Fachwörter","Trage wichtige Namen und Begriffe in der gewünschten Schreibweise ein. Je Zeile ein Begriff, höchstens 40. Diese Liste hilft bei der deutschen Erkennung und wird mit dem Diktat an die gewählten Anbieter übertragen. Sie ist keine Garantie für fehlerfreie Erkennung.");EditText words=field("Deine Wörterliste",String.join("\n",config.vocabulary),false,"Je Zeile ein Name oder Begriff");words.setSingleLine(false);words.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_MULTI_LINE|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);words.setMinLines(6);words.setGravity(Gravity.TOP);ui.addAction(body,ui.action("Wörterliste speichern",View.generateViewId(),true,()->{try{persist(config.withVocabulary(words.getText().toString()));}catch(IllegalArgumentException e){fail(e.getMessage());}}));}
     private void summary(boolean audio){LinearLayout c=ui.card(body);c.addView(ui.text(audio?"Spracherkennung":"Textaufbereitung",17,ui.accent,true));ui.gap(c,16);List<ProviderConfig.Account> chain=config.chain(audio);for(int i=0;i<chain.size();i++){ProviderConfig.Account a=chain.get(i);c.addView(ui.text((i==0?"Hauptzugang: ":"Ersatz "+i+": ")+a.name,15,ui.ink,i==0));ui.gap(c,8);c.addView(ui.text(audio?a.speechModel:a.textModel,13,ui.muted,false));ui.gap(c,16);}if(chain.size()==1)c.addView(ui.text("Kein Ersatzzugang aktiviert",13,ui.muted,false));}
     private boolean audioSupported(){return provider==ProviderConfig.Provider.OPENAI||provider==ProviderConfig.Provider.AZURE||provider==ProviderConfig.Provider.DEEPGRAM;}
@@ -60,20 +60,20 @@ public final class ProviderAccountsActivity extends Activity {
     private void edit(ProviderConfig.Account a){edit(a,a==null?ProviderConfig.Provider.OPENAI:a.provider);}
     private void edit(ProviderConfig.Account a,ProviderConfig.Provider selected){
         editing=a;editor=true;provider=selected;
-        page(a==null?"Zugang hinzufügen":a.name,a!=null&&a.preset?"Dein fester OpenAI Zugang bleibt erhalten. Du kannst seine Modelle und seine Verwendung ändern.":"Ein Zugang kann Sprache, Text oder beide Aufgaben übernehmen.");
+        page(a==null?"Zugang hinzufügen":a.name,a!=null&&a.preset?"Dein fester OpenAI Zugang bleibt erhalten. Du kannst seine Modelle und seine Verwendung ändern.":ProviderChoices.purpose(provider));
         name=field("Name",a==null?"":a.name,false,"Zum Beispiel mein OpenAI");
         Button choice=ui.action("Anbieter: "+ProviderConfig.label(provider),View.generateViewId(),false,()->chooseProvider());choice.setEnabled(a==null);ui.addAction(body,choice);
         key=field(a!=null&&a.preset?"Schlüssel fest hinterlegt":"API Schlüssel","",true,a==null?"Schlüssel einfügen":"Leer lassen, um den gespeicherten Schlüssel zu behalten");key.setEnabled(a==null||!a.preset);
         base=field("Ressourcenadresse",a==null?"":a.base,false,"https://deine-ressource.openai.azure.com");base.setVisibility(provider==ProviderConfig.Provider.AZURE||provider==ProviderConfig.Provider.SNOWFLAKE?View.VISIBLE:View.GONE);((View)base.getParent()).setVisibility(base.getVisibility());
-        if(audioSupported()){speechModel=field(provider==ProviderConfig.Provider.AZURE?"Sprach Deployment":"Sprachmodell",a==null?provider==ProviderConfig.Provider.DEEPGRAM?"nova-3":provider==ProviderConfig.Provider.OPENAI?"gpt-transcribe":"":a.speechModel,false,"Modellname");speechRole=role("Verwendung für Sprache",a,true);}else{speechModel=null;speechRole=null;}
-        if(textSupported()){textModel=field(provider==ProviderConfig.Provider.AZURE?"Text Deployment":"Textmodell",a==null?provider==ProviderConfig.Provider.OPENAI?"gpt-6.2-sol":"":a.textModel,false,"Modellname");textRole=role("Verwendung für Text",a,false);}else{textModel=null;textRole=null;}
+        if(audioSupported()){speechModel=field(provider==ProviderConfig.Provider.AZURE?"Sprach Deployment":"Modell zum Erkennen deiner Stimme",a==null?provider==ProviderConfig.Provider.DEEPGRAM?"nova-3":provider==ProviderConfig.Provider.OPENAI?"gpt-transcribe":"":a.speechModel,false,"Modellname");speechRole=role("Stimme erkennen",a,true);}else{speechModel=null;speechRole=null;}
+        if(textSupported()){textModel=field(provider==ProviderConfig.Provider.AZURE?"Text Deployment":"Modell zum Aufbereiten deines Diktats",a==null?provider==ProviderConfig.Provider.OPENAI?"gpt-6.2-sol":"":a.textModel,false,"Modellname");textRole=role("Diktat aufbereiten",a,false);}else{textModel=null;textRole=null;}
         if(ModelCatalog.supported(provider)&&provider!=ProviderConfig.Provider.AZURE)ui.addAction(body,ui.action("Modelle laden",View.generateViewId(),false,this::loadModels));
         ui.gap(body,16);body.addView(ui.text("Bei „Hauptzugang“ rückt der bisherige Hauptzugang an die erste Ersatzposition. „Nicht aktiv“ speichert den Zugang ohne automatische Nutzung.",14,ui.muted,false));
         ui.addAction(body,ui.action("Zugang speichern",View.generateViewId(),true,this::save));
         if(a!=null){for(boolean audio:new boolean[]{true,false})if(config.order(audio).indexOf(a.id)>1){final boolean role=audio;ui.addAction(body,ui.action((audio?"Sprache":"Text")+": Ersatz früher verwenden",View.generateViewId(),false,()->persist(config.moveEarlier(a.id,role))));}if(!a.preset)ui.addAction(body,ui.action("Zugang entfernen",View.generateViewId(),false,()->new AlertDialog.Builder(this).setTitle("Zugang entfernen?").setMessage(a.name+" wird aus deinen gespeicherten Zugängen entfernt.").setNegativeButton("Behalten",null).setPositiveButton("Entfernen",(d,w)->persist(config.remove(a.id))).show()));}
     }
     private void chooseProvider(){
-        ProviderConfig.Provider[] list=ProviderConfig.Provider.values();String[] labels=new String[list.length];for(int i=0;i<list.length;i++)labels[i]=ProviderConfig.label(list[i]);
+        ProviderConfig.Provider[] list=ProviderChoices.all();String[] labels=new String[list.length];for(int i=0;i<list.length;i++)labels[i]=ProviderConfig.label(list[i]);
         new AlertDialog.Builder(this).setTitle("Anbieter wählen").setItems(labels,(d,which)->{
             // Rebuild only after an explicit provider choice; typed credentials never cross providers.
             edit(null,list[which]);

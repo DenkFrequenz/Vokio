@@ -6,7 +6,7 @@
 <instrumentation android:name=".KeyboardInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
 <instrumentation android:name=".SetupInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
 <instrumentation android:name=".DropdownInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
-<instrumentation android:name=".TypingInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".TypingInstrumentation" android:targetPackage="de.denkfrequenz.vokio.preview" android:functionalTest="true"/>
 <instrumentation android:name=".OverhaulInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
 <instrumentation android:name=".ProviderAccountsInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
 <instrumentation android:name=".LargeFontLayoutInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
@@ -32,4 +32,5 @@
 <instrumentation android:name=".OverflowStressInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
 <instrumentation android:name=".PublicSetupInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
 <instrumentation android:name=".LayoutAssetsInstrumentation" android:targetPackage="de.vokio.fixture" android:functionalTest="true"/>
+<instrumentation android:name=".ProviderChoicesInstrumentation" android:targetPackage="de.denkfrequenz.vokio.preview" android:functionalTest="true"/>
 </manifest>

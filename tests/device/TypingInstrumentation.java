@@ -131,10 +131,13 @@ public class TypingInstrumentation extends Instrumentation {
     public void onStart(){Bundle result=new Bundle();SharedPreferences prefs=getTargetContext().getSharedPreferences("settings",0);boolean had=prefs.contains("keyboard_autocorrect"),old=prefs.getBoolean("keyboard_autocorrect",true),hadLearning=prefs.contains("keyboard_learning"),oldLearning=prefs.getBoolean("keyboard_learning",true);
         try{
             android.accessibilityservice.AccessibilityServiceInfo info=getUiAutomation().getServiceInfo();info.flags|=android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;getUiAutomation().setServiceInfo(info);
-            prefs.edit().putBoolean("keyboard_autocorrect",true).putBoolean("keyboard_learning",false).commit();isolateLearning();toolbar("copy,cut,paste,tools");shell("ime disable de.denkfrequenz.vokio/de.sascha.voice.SparkyInputMethodService");shell("ime enable de.denkfrequenz.vokio/de.sascha.voice.SparkyInputMethodService");shell("ime set de.denkfrequenz.vokio/de.sascha.voice.SparkyInputMethodService");shell("am start -n de.vokio.fixture/.EditorActivity");Thread.sleep(2000);
+            prefs.edit().putBoolean("keyboard_autocorrect",true).putBoolean("keyboard_learning",false).commit();isolateLearning();toolbar("copy,cut,paste,tools");String ime=getTargetContext().getPackageName()+"/de.sascha.voice.SparkyInputMethodService";shell("ime enable "+ime);shell("ime set "+ime);shell("am start -n de.vokio.fixture/.EditorActivity");Thread.sleep(2000);
             correction("tasatur","Tastatur",' ');correction("funktioneirt","funktioniert",' ');correction("nachrihct","Nachricht",' ');
             shot("corrected");
             if(!baseline){
+                for(String[] pair:new String[][]{{"atnworetn","antworten"},{"abreietn","arbeiten"},{"afugaebn","Aufgaben"},{"bseteleln","bestellen"},{"etnschuldignug","Entschuldigung"}})correction(pair[0],pair[1],' ');
+                correction("bseteleln","bestellen",'.');press('\b');expect("Test bseteleln","two-slip correction can be undone");
+                reset(131073);type("bseteleln afugaebn atnworetn ");expect("Test bestellen Aufgaben antworten ","rapid consecutive words with two slips each");
                 reset(131073);type("nachrihct");Thread.sleep(500);check(node("Nachricht",true)!=null,"current spelling suggestion visible before committing");press(' ');expect("Test Nachricht ","suggestion and automatic commit agree");
                 reset(131073);type("nachr");Thread.sleep(400);type("ihct");Thread.sleep(500);
                 keys.put('$',bounds("Nachricht"));press('$');expect("Test Nachricht","touch commits visible updated correction, not stale prefix suggestion");

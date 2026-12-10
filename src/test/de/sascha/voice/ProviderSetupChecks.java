@@ -38,6 +38,10 @@ public final class ProviderSetupChecks {
         public String getCipherSuite(){return "SYNTHETIC";}public Certificate[] getLocalCertificates(){return null;}public Certificate[] getServerCertificates(){return null;}public Principal getPeerPrincipal(){return null;}public Principal getLocalPrincipal(){return null;}
     }
     public static void main(String[] args)throws Exception{
+        yes(Arrays.equals(ProviderChoices.all(),new ProviderConfig.Provider[]{ProviderConfig.Provider.OPENAI,ProviderConfig.Provider.ANTHROPIC,ProviderConfig.Provider.DEEPGRAM,ProviderConfig.Provider.OPENROUTER}),"only the four requested providers are offered");
+        yes(Arrays.equals(ProviderChoices.speech(),new ProviderConfig.Provider[]{ProviderConfig.Provider.OPENAI,ProviderConfig.Provider.DEEPGRAM}),"only configured transcription providers are offered for voice");
+        yes(Arrays.equals(ProviderChoices.text(),new ProviderConfig.Provider[]{ProviderConfig.Provider.OPENAI,ProviderConfig.Provider.ANTHROPIC,ProviderConfig.Provider.OPENROUTER}),"only configured text providers are offered for dictation cleanup");
+        yes(!ProviderChoices.offered(ProviderConfig.Provider.AZURE)&&!ProviderChoices.offered(ProviderConfig.Provider.SNOWFLAKE),"legacy providers remain excluded from new account choices");
         URL.setURLStreamHandlerFactory(protocol->"https".equals(protocol)?new URLStreamHandler(){protected URLConnection openConnection(URL url){return new Fake(url);}}:null);
         File audio=Files.createTempFile(Paths.get(args[0]),"provider-synthetic-",".m4a").toFile();Files.write(audio.toPath(),new byte[128]);
         for(ProviderConfig.Provider speech:new ProviderConfig.Provider[]{ProviderConfig.Provider.OPENAI,ProviderConfig.Provider.AZURE}){

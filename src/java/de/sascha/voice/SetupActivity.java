@@ -28,7 +28,7 @@ public final class SetupActivity extends Activity {
     private boolean manual;
     private ManualProviderSetup manualSetup;
     /** Typed key drafts cross a recreation in memory only (onRetainNonConfigurationInstance), never in the saved state. */
-    private static final class Drafts{EnumMap<ProviderConfig.Provider,String> main,speech;ManualProviderSetup.Draft manual;}
+    private static final class Drafts{EnumMap<ProviderConfig.Provider,String> main,speech;ManualProviderSetup.Draft manual;ProviderConfig.Provider automaticAi;Boolean automaticDeepgram;}
     private Drafts keptDrafts;
     private ProviderConfig.Provider restoredAi;private Boolean restoredDeepgram;
     private AccountFields mainAccount,speechAccount;
@@ -107,49 +107,73 @@ public final class SetupActivity extends Activity {
     private boolean keyboardOnly(){return app.prefs().getBoolean("setup_keyboard_only",false);}
     private void skipCloud(){app.prefs().edit().putBoolean("setup_keyboard_only",true).putBoolean("cloud_consent",false).apply();move(3);}
     private void buildProviders(){
-        ui.eyebrow(body,"VERBINDEN");ui.title(body,"Dein Zugang.\nVokio übernimmt.","API-Schlüssel einfügen. Du verwendest deinen eigenen API-Zugang. Wähle die automatische Einrichtung oder gib Anbieter und Modelle selbst an.");
+        ui.title(body,"Diktieren einrichten","Zwei Schritte machen aus deiner Stimme fertigen Text.");
+        ui.info(body,"mic","1. Stimme erkennen","Die Aufnahme wird zu Wörtern.");ui.gap(body,12);
+        ui.info(body,"text","2. Diktat aufbereiten","Korrekturen übernehmen, formatieren und übersetzen.");ui.gap(body,14);
+        body.addView(ui.text("Ein OpenAI-Zugang erledigt beides. Andere Anbieter lassen sich kombinieren.",14,ui.accent,false));
         ProviderConfig existing=null;try{if(app.vault.hasProviderConfig())existing=app.vault.providers();}catch(Exception e){fail("Gespeicherte Zugänge sind nicht lesbar. Bitte neu eingeben; dein Verlauf bleibt erhalten.");}
         storedProviders=existing;
         if(manual){
-            ui.addAction(body,ui.action("Zur automatischen Einrichtung",View.generateViewId(),false,()->{manual=false;show();}));
-            manualSetup=new ManualProviderSetup(this,ui,body,existing,keptDrafts==null?null:keptDrafts.manual);keptDrafts=null;
+            ui.addAction(body,ui.action("Zur einfachen Einrichtung",View.generateViewId(),false,()->{manual=false;show();}));
+            manualSetup=new ManualProviderSetup(this,ui,body,existing,keptDrafts==null?null:keptDrafts.manual);
             primary("Speichern & weiter",R.id.setup_next,this::saveProviders);
             ui.addAction(footer,ui.action("KI später einrichten",View.generateViewId(),false,this::skipCloud));
             footnote("Schlüssel werden nur auf diesem Gerät verschlüsselt gespeichert.");return;
         }
-        ui.addAction(body,ui.action("Weitere Anbieter & eigene Modelle",View.generateViewId(),false,()->{stopCatalogs();manual=true;show();}));
-        LinearLayout providerCard=ui.card(body);ui.eyebrow(providerCard,"DEINE KI");
+        LinearLayout providerCard=ui.card(body);ui.eyebrow(providerCard,"DEIN KI-ANBIETER");
         LinearLayout picker=new LinearLayout(this);picker.setId(R.id.format_provider);providerCard.addView(picker);
         ProviderConfig.Provider initial=existing!=null&&existing.format.provider==ProviderConfig.Provider.ANTHROPIC?ProviderConfig.Provider.ANTHROPIC:ProviderConfig.Provider.OPENAI;
+        if(keptDrafts!=null&&keptDrafts.automaticAi!=null)initial=keptDrafts.automaticAi;
         // After a recreation (rotation, font size) the chosen AI, the Deepgram choice and the typed drafts come back once.
         boolean deepgram=restoredDeepgram!=null?restoredDeepgram:existing!=null&&existing.speech.provider==ProviderConfig.Provider.DEEPGRAM;
+        if(restoredDeepgram==null&&keptDrafts!=null&&keptDrafts.automaticDeepgram!=null)deepgram=keptDrafts.automaticDeepgram;
         if(restoredAi==ProviderConfig.Provider.OPENAI||restoredAi==ProviderConfig.Provider.ANTHROPIC)initial=restoredAi;
         Drafts kept=keptDrafts;keptDrafts=null;restoredAi=null;restoredDeepgram=null;
-        mainAccount=new AccountFields(providerCard,R.id.format_key,initial,kept==null?null:kept.main);
         for(ProviderConfig.Provider p:new ProviderConfig.Provider[]{ProviderConfig.Provider.OPENAI,ProviderConfig.Provider.ANTHROPIC}){
             Button b=ui.action(display(p),View.generateViewId(),false,()->{mainAccount.select(p);refreshAccounts();});b.setContentDescription("KI: "+display(p));providerButtons.put(p,b);
             LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,-2,1);if(p==ProviderConfig.Provider.OPENAI)params.rightMargin=dp(8);picker.addView(b,params);
         }
-        LinearLayout option=ui.card(body);alternative=ui.check("Alternative Spracherkennung: Deepgram",R.id.provider_same,deepgram);option.addView(alternative);
-        option.addView(ui.text("Nur die Aufnahme geht dann an Deepgram. Formatierung und Übersetzung übernimmt weiterhin deine gewählte KI.",13,ui.muted,false));
+        ui.addAction(providerCard,ui.action("OpenRouter",View.generateViewId(),false,()->enterManual(ProviderConfig.Provider.OPENROUTER)));
+        ui.gap(providerCard,6);providerCard.addView(ui.text("Bei OpenRouter wählst du dein Textmodell selbst aus.",12,ui.muted,false));
+        mainAccount=new AccountFields(providerCard,R.id.format_key,initial,kept==null?null:kept.main);
+        LinearLayout option=ui.card(body);alternative=ui.check("Stimme mit Deepgram erkennen",R.id.provider_same,deepgram);option.addView(alternative);
+        option.addView(ui.text("Optional: Deepgram übernimmt Schritt 1. Deine gewählte KI übernimmt weiterhin Schritt 2.",13,ui.muted,false));
         speechCard=ui.card(body);speechExplanation=ui.text("",14,ui.ink,false);speechCard.addView(speechExplanation);
         speechAccount=new AccountFields(speechCard,R.id.speech_key,alternative.isChecked()?ProviderConfig.Provider.DEEPGRAM:ProviderConfig.Provider.OPENAI,kept==null?null:kept.speech);
         alternative.setOnCheckedChangeListener((v,on)->{speechAccount.select(on?ProviderConfig.Provider.DEEPGRAM:ProviderConfig.Provider.OPENAI);refreshAccounts();});
         if(existing!=null&&(existing.speech.provider==ProviderConfig.Provider.AZURE||existing.format.provider==ProviderConfig.Provider.AZURE||existing.format.provider==ProviderConfig.Provider.SNOWFLAKE)){
             body.addView(ui.text("Deine bisherige Einrichtung bleibt aktiv, bis du hier neue Zugänge speicherst.",13,ui.muted,false));
         }
+        ui.addAction(body,ui.action("Modelle selbst auswählen",View.generateViewId(),false,()->enterManual(null)));
         primary("Verbinden & weiter",R.id.setup_next,this::saveProviders);footnote("Qualität hat Vorrang. API-Kosten entstehen nach den Tarifen deiner Anbieter. Deine Schlüssel werden lokal verschlüsselt gespeichert.");ui.addAction(footer,ui.action("KI später einrichten",View.generateViewId(),false,this::skipCloud));refreshAccounts();
     }
     private void refreshAccounts(){
         if(mainAccount==null||speechAccount==null)return;
         boolean extra=alternative.isChecked()||mainAccount.provider==ProviderConfig.Provider.ANTHROPIC;
         speechCard.setVisibility(extra?View.VISIBLE:View.GONE);speechAccount.enabled=extra;
-        speechExplanation.setText(alternative.isChecked()?"Deepgram erkennt deine Stimme. Nova-3 wird automatisch verwendet.":"Anthropic übernimmt Texte. Für deine Stimme ist zusätzlich ein OpenAI-Schlüssel nötig. Alternativ kannst du oben Deepgram aktivieren.");
+        speechExplanation.setText(alternative.isChecked()?"Schritt 1: Deepgram erkennt deine Stimme. Dein KI-Anbieter bereitet anschließend den Text auf.":"Schritt 1: OpenAI erkennt deine Stimme. Anthropic bereitet anschließend den Text auf. Dafür brauchst du zusätzlich einen OpenAI-API-Schlüssel.");
         for(Map.Entry<ProviderConfig.Provider,Button> entry:providerButtons.entrySet()){
             boolean selected=entry.getKey()==mainAccount.provider;Button b=entry.getValue();b.setSelected(selected);b.setStateDescription(selected?"Ausgewählt":"Nicht ausgewählt");b.setBackground(ui.shape(selected?ui.tint:android.graphics.Color.TRANSPARENT,7,selected?ui.accent:SparkyDesign.CONTROL_BORDER));b.setTextColor(selected?ui.accent:ui.ink);
         }
         mainAccount.render();speechAccount.render();
         mainAccount.schedule();if(extra)speechAccount.schedule();else speechAccount.stop();
+    }
+    private void enterManual(ProviderConfig.Provider textProvider){
+        Drafts drafts=new Drafts();drafts.main=mainAccount.snapshot();drafts.speech=speechAccount.snapshot();
+        drafts.automaticAi=mainAccount.provider;drafts.automaticDeepgram=alternative.isChecked();
+        ManualProviderSetup.Draft manualDraft=new ManualProviderSetup.Draft();
+        AccountFields audio=speechAccount.enabled?speechAccount:mainAccount;
+        manualDraft.speech=audio.provider;manualDraft.text=textProvider==null?mainAccount.provider:textProvider;
+        manualDraft.speechValues=new EnumMap<>(ProviderConfig.Provider.class);manualDraft.textValues=new EnumMap<>(ProviderConfig.Provider.class);
+        manualDraft.speechValues.put(audio.provider,manualValues(audio,true));
+        manualDraft.textValues.put(mainAccount.provider,manualValues(mainAccount,false));
+        drafts.manual=manualDraft;keptDrafts=drafts;manual=true;show();
+    }
+    private String[] manualValues(AccountFields account,boolean audio){
+        String model=account.provider==ProviderConfig.Provider.DEEPGRAM?"nova-3":"";
+        if(storedProviders!=null){ProviderConfig.Endpoint saved=audio?storedProviders.speech:storedProviders.format;if(saved.provider==account.provider)model=saved.model;}
+        if(account.models!=null)try{model=AutomaticModels.choose(account.provider,audio,account.models);}catch(IllegalArgumentException ignored){}
+        return new String[]{account.secret(),"",model};
     }
     private final class AccountFields {
         final EditText key;final TextView hint,state;final Button retry;
@@ -189,8 +213,8 @@ public final class SetupActivity extends Activity {
             if(models==null){state.setText(request!=null?"Modelle werden automatisch geprüft …":"Automatische Auswahl wird vorbereitet …");return;}
             try{
                 boolean primary=this==mainAccount;
-                String text=primary?"Formatierung & Übersetzung: "+AutomaticModels.choose(provider,false,models):"";
-                if(!primary||provider==ProviderConfig.Provider.OPENAI&&!alternative.isChecked())text+=(text.isEmpty()?"":"\n")+"Spracherkennung: "+AutomaticModels.choose(provider,true,models);
+                String text=primary?"Diktat aufbereiten: "+AutomaticModels.choose(provider,false,models):"";
+                if(!primary||provider==ProviderConfig.Provider.OPENAI&&!alternative.isChecked())text+=(text.isEmpty()?"":"\n")+"Stimme erkennen: "+AutomaticModels.choose(provider,true,models);
                 state.setTextColor(ui.accent);state.setText("Automatisch ausgewählt\n"+text);
             }catch(IllegalArgumentException e){state.setTextColor(ui.danger);state.setText(e.getMessage());}
         }
@@ -336,7 +360,7 @@ public final class SetupActivity extends Activity {
         super.onSaveInstanceState(state);
     }
     @Override public Object onRetainNonConfigurationInstance(){
-        if(step==1&&manualSetup!=null){Drafts d=new Drafts();d.manual=manualSetup.snapshot();return d;}
+        if(step==1&&manualSetup!=null){Drafts d=keptDrafts==null?new Drafts():keptDrafts;d.manual=manualSetup.snapshot();return d;}
         if(step!=1||mainAccount==null||speechAccount==null)return null;
         Drafts kept=new Drafts();kept.main=mainAccount.snapshot();kept.speech=speechAccount.snapshot();return kept;
     }

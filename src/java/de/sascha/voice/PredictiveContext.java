@@ -3,12 +3,15 @@ import java.io.*;import java.nio.charset.StandardCharsets;import java.util.*;imp
 /** Read-only pretrained adjacent-word statistics and conservative orthography. */
 public final class PredictiveContext {
  private final Map<String,List<String>> followers=new HashMap<>();private final Map<String,String> forms=new HashMap<>();
+ private final Map<String,Map<String,Double>> correctionPriors=new HashMap<>();
  private static final Pattern LAST=Pattern.compile("([\\p{L}']+)$");
  public PredictiveContext(InputStream input)throws Exception{
   ByteArrayOutputStream bytes=new ByteArrayOutputStream();try(InputStream in=input){byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1){if(bytes.size()+n>8_000_000)throw new IOException("Context model size");bytes.write(b,0,n);}}
   Map<String,Object> data=Json.map(Json.parse(new String(bytes.toByteArray(),StandardCharsets.UTF_8)));if(!"sparky.context.1".equals(data.get("format")))throw new IOException("Context format");
   for(Map.Entry<String,Object> entry:Json.map(data.get("bigrams")).entrySet()){
    ArrayList<String> list=new ArrayList<>();for(Object pair:Json.list(entry.getValue()))list.add(Json.str(Json.list(pair).get(0)));followers.put(entry.getKey(),list);
+   Map<String,Double> priors=new HashMap<>();for(int i=0;i<list.size();i++)priors.putIfAbsent(PredictiveLexicon.normalize(list.get(i)),Math.max(.1,4.5-i*.08));
+   correctionPriors.put(entry.getKey(),Collections.unmodifiableMap(priors));
   }
   for(Map.Entry<String,Object> entry:Json.map(data.get("case")).entrySet())forms.put(entry.getKey(),Json.str(entry.getValue()));
  }
@@ -19,10 +22,12 @@ public final class PredictiveContext {
  }
  /** A bounded prior for an observed adjacent pair; never substitutes a word on its own. */
  public double correctionBonus(String before,String word){
-  Matcher matcher=LAST.matcher(before.trim());if(!matcher.find())return 0;
-  List<String> list=followers.get(PredictiveLexicon.normalize(matcher.group(1)));if(list==null)return 0;
-  for(int i=0;i<list.size();i++)if(PredictiveLexicon.normalize(list.get(i)).equals(PredictiveLexicon.normalize(word)))return Math.max(.1,4.5-i*.08);
-  return 0;
+  return correctionBonuses(before).getOrDefault(PredictiveLexicon.normalize(word),0.0);
+ }
+ /** Resolve the preceding word once per lookup, not once for every candidate. */
+ Map<String,Double> correctionBonuses(String before){
+  Matcher matcher=LAST.matcher(before.trim());if(!matcher.find())return Collections.emptyMap();
+  return correctionPriors.getOrDefault(PredictiveLexicon.normalize(matcher.group(1)),Collections.emptyMap());
  }
  /** Preserve the observed spelling of an adjacent pair (e.g. guten Morgen). */
  public String displayAfter(String before,String word){

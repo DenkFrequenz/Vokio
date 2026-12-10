@@ -32,7 +32,7 @@ val projectVersionCode: String by project
 val projectVersionName: String by project
 // An explicitly requested phone preview must coexist with private and public apps.
 val isVokioTestBuild = providers.gradleProperty("vokioTestBuild").map { it.toBooleanStrict() }.getOrElse(false)
-val vokioTestRevision = providers.gradleProperty("vokioTestRevision").map { it.toInt() }.getOrElse(2)
+val vokioTestRevision = providers.gradleProperty("vokioTestRevision").map { it.toInt() }.getOrElse(3)
 require(!isVokioTestBuild || vokioTestRevision in 1..99) { "vokioTestRevision must be between 1 and 99" }
 val appVersionName = if (isVokioTestBuild) "$projectVersionName-test.$vokioTestRevision" else projectVersionName
 // A public build must never consume a personal provider profile.
