@@ -42,7 +42,11 @@ cd keyboard
 ./gradlew --no-daemon -PvokioTestBuild=true -PvokioTestRevision=1 :app:assembleRelease verifyComposeUiLinkage
 ```
 
-This creates **Vokio Test**, package `de.denkfrequenz.vokio.preview`, with a version such as `0.20.52-test.1`. It can coexist with the public app and has separate Android data. Preview revision values range from 1 to 99.
+This creates **Vokio Test**, package `de.denkfrequenz.vokio.preview`, with a version such as `1.0.0-test.1`. It can coexist with the public app and has separate Android data. Preview revision values range from 1 to 99.
+
+## Public versioning
+
+Public releases begin at `1.0.0` and advance independently from internal builds. Set `projectVersionName` in `keyboard/gradle.properties` for the public release. The Android `projectVersionCode` is a separate, strictly increasing update counter; never reset it when changing the displayed version. Version `1.0.0` uses code `76` so it updates earlier public installations without uninstalling them.
 
 Without these options, the build produces `de.denkfrequenz.vokio`.
 

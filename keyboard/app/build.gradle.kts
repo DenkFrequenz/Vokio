@@ -30,6 +30,9 @@ val projectTargetSdk: String by project
 val projectCompileSdk: String by project
 val projectVersionCode: String by project
 val projectVersionName: String by project
+require(Regex("[1-9][0-9]*\\.[0-9]+\\.[0-9]+").matches(projectVersionName)) {
+    "Public releases start at 1.0.0 and use an independent version series."
+}
 // An explicitly requested phone preview must coexist with private and public apps.
 val isVokioTestBuild = providers.gradleProperty("vokioTestBuild").map { it.toBooleanStrict() }.getOrElse(false)
 val vokioTestRevision = providers.gradleProperty("vokioTestRevision").map { it.toInt() }.getOrElse(3)

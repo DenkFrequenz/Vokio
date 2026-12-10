@@ -19,6 +19,8 @@ The current app interface is in German. Documentation and release notes are in E
 
 ## Install
 
+The public release series starts at **1.0.0** and is versioned independently. Existing public installations can update in place; the Android package and signing certificate are unchanged.
+
 Requires **Android 13 or later**. Download the signed APK from the release page and open it on your device. If Android asks, allow installation from the app used to open the APK.
 
 The first-run assistant lets you connect an AI account or choose **KI später einrichten** to start with offline typing. Enable Vokio in Android, select it as your keyboard and finish setup. Later launches open the settings directly.

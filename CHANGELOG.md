@@ -1,29 +1,29 @@
 # Changelog
 
-## 0.20.55 — 2026-12-10
+## 1.0.0 — 2026-12-10
+
+First release in Vokio's independent public version series. Existing public installations can update without uninstalling; the package and signing certificate are unchanged and the Android update counter has increased.
+
+### Dictation and names
 
 - Analyze the full dictation context for possible public names and specialist terms before verifying short candidates with OpenAI web search. This includes joined or split person names.
 - Require a source returned by the search and a close spelling or pronunciation match. Preserve ambiguous names and explicit personal vocabulary.
 - Carry verified spellings into text cleanup and translation, with a guard against later replacement. Keep the original transcript in history.
 - Show the last name-check result, including unavailable or inconclusive checks, in **Namen & Begriffe prüfen**. The optional public feature remains off by default and requires OpenAI as the text provider.
 
-## 0.20.54 — 2026-12-10
+### Suggestions and recording
 
 - Distribute suggestions across three equal-width slots with centered, larger labels and clear separators. Scrollable mode keeps additional matches available.
 - Stop showing generic corpus words in empty text fields. Contextual next-word suggestions remain available after typing.
 - Suggest matching emojis alongside the typed word by default, without requiring a colon. Prefer the keyboard language and avoid substring-only matches.
 - Keep a fixed gap between recording duration and the finish button, including longer recording times.
 
-## 0.20.53 — 2026-12-10
+### Support
 
 - Added **Info & Kontakt** in public app settings with direct links to the Vokio repository and GitHub bug reports.
 - Bug reports open an English form with the app and Android versions filled in. Users review and submit their own report; no dictations or credentials are attached.
 - Updated the GitHub build workflow to use the current Android platform tools package.
 
-
-## 0.20.52 — 2026-12-10
-
-Public release preparation, incorporating fixes reviewed in the 0.20.50 test builds.
 
 ### Features
 
