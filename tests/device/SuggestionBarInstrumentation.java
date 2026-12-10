@@ -3,6 +3,7 @@ package de.vokio.fixture;
 import android.content.*;
 import android.graphics.Rect;
 import android.os.*;
+import android.view.*;
 import android.view.accessibility.*;
 import java.lang.reflect.*;
 import java.util.*;
@@ -34,6 +35,21 @@ public class SuggestionBarInstrumentation extends TypingInstrumentation {
         }
     }
     static Field field(Class<?> owner,String name)throws Exception{Field f=owner.getDeclaredField(name);f.setAccessible(true);return f;}
+    void holdAndScroll() throws Exception {
+        Rect row=bounds("Wortvorschläge");String before=text();long down=SystemClock.uptimeMillis();
+        float start=row.left+row.width()*.88f,end=row.left+row.width()*.12f,y=row.centerY();
+        MotionEvent event=MotionEvent.obtain(down,down,MotionEvent.ACTION_DOWN,start,y,0);event.setSource(InputDevice.SOURCE_TOUCHSCREEN);getUiAutomation().injectInputEvent(event,true);event.recycle();
+        Thread.sleep(800);
+        for(int i=1;i<=16;i++){
+            event=MotionEvent.obtain(down,SystemClock.uptimeMillis(),MotionEvent.ACTION_MOVE,start+(end-start)*i/16,y,0);
+            event.setSource(InputDevice.SOURCE_TOUCHSCREEN);getUiAutomation().injectInputEvent(event,true);event.recycle();Thread.sleep(24);
+        }
+        event=MotionEvent.obtain(down,SystemClock.uptimeMillis(),MotionEvent.ACTION_UP,end,y,0);event.setSource(InputDevice.SOURCE_TOUCHSCREEN);getUiAutomation().injectInputEvent(event,true);event.recycle();Thread.sleep(500);
+        expect(before,"holding and scrolling suggestions does not insert a candidate");
+        AccessibilityNodeInfo old=node("Hut",true);Rect now=new Rect();if(old!=null)old.getBoundsInScreen(now);
+        check(old==null||now.isEmpty()||now.right<=row.left,"holding and swiping reaches suggestions beyond the first three");
+        shot("54-more-suggestions");
+    }
     void recordingLayout() throws Exception {
         Object app=getTargetContext().getApplicationContext();Class<?> appClass=app.getClass();
         Field phase=field(appClass,"phase");Object oldPhase=phase.get(app);
@@ -69,8 +85,11 @@ public class SuggestionBarInstrumentation extends TypingInstrumentation {
             check(node("Hut",true)!=null,"typed word is offered");
             check(node("🎩",true)!=null&&node("👒",true)!=null,"matching hat emojis appear without a colon");
             equalSlots();shot("54-hut-suggestions");
+            holdAndScroll();blank();type("hut");Thread.sleep(700);
             tap("Hut");expect("Hut","word suggestion inserts the word");
             blank();type("hut");Thread.sleep(650);tap("🎩");expect("🎩","emoji suggestion replaces only the typed word");
+            blank();type("pizza");Thread.sleep(650);
+            check(node("Pizza",true)!=null&&node("🍕",true)!=null,"word and emoji suggestions also work for other vocabulary");
             blank();noStarters("new empty editor clears previous suggestions");
             type("hut");Thread.sleep(500);press('\b');press('\b');press('\b');Thread.sleep(600);
             noStarters("deleting the complete word does not restore corpus starter words");
