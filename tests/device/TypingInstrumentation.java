@@ -83,7 +83,7 @@ public class TypingInstrumentation extends Instrumentation {
         MotionEvent up=MotionEvent.obtain(t,SystemClock.uptimeMillis(),MotionEvent.ACTION_UP,r.centerX(),r.centerY(),0);up.setSource(InputDevice.SOURCE_TOUCHSCREEN);getUiAutomation().injectInputEvent(up,true);up.recycle();
     }
     void type(String word)throws Exception{for(char c:word.toCharArray())press(c);}
-    void reset(int type)throws Exception{shell("am broadcast -a de.vokio.fixture.COMMAND -p de.vokio.fixture --es op typing --ei type "+type);Thread.sleep(600);layout();}
+    void reset(int type)throws Exception{shell("am broadcast -a de.vokio.fixture.COMMAND -p de.vokio.fixture --es op typing --ei type "+type);if(!"Test ".equals(text()))throw new AssertionError("Fixture editor reset was not acknowledged");Thread.sleep(600);layout();}
     String label(String id){return getTargetContext().getString(getTargetContext().getResources().getIdentifier(id,"string",getTargetContext().getPackageName()));}
     String settingsLabel(String id){android.content.res.Configuration c=new android.content.res.Configuration(getTargetContext().getResources().getConfiguration());c.setLocale(java.util.Locale.GERMAN);android.content.Context localized=getTargetContext().createConfigurationContext(c);return localized.getString(localized.getResources().getIdentifier(id,"string",getTargetContext().getPackageName()));}
     void check(boolean ok,String label){(ok?passed:failed).add(label);}
@@ -131,7 +131,7 @@ public class TypingInstrumentation extends Instrumentation {
     public void onStart(){Bundle result=new Bundle();SharedPreferences prefs=getTargetContext().getSharedPreferences("settings",0);boolean had=prefs.contains("keyboard_autocorrect"),old=prefs.getBoolean("keyboard_autocorrect",true),hadLearning=prefs.contains("keyboard_learning"),oldLearning=prefs.getBoolean("keyboard_learning",true);
         try{
             android.accessibilityservice.AccessibilityServiceInfo info=getUiAutomation().getServiceInfo();info.flags|=android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;getUiAutomation().setServiceInfo(info);
-            prefs.edit().putBoolean("keyboard_autocorrect",true).putBoolean("keyboard_learning",false).commit();isolateLearning();toolbar("copy,cut,paste,tools");String ime=getTargetContext().getPackageName()+"/de.sascha.voice.SparkyInputMethodService";shell("ime enable "+ime);shell("ime set "+ime);shell("am start -n de.vokio.fixture/.EditorActivity");Thread.sleep(2000);
+            prefs.edit().putBoolean("keyboard_autocorrect",true).putBoolean("keyboard_learning",false).commit();isolateLearning();toolbar("copy,cut,paste,tools");String ime=getTargetContext().getPackageName()+"/de.sascha.voice.SparkyInputMethodService";shell("ime enable "+ime);shell("ime set "+ime);shell("am start -W -n de.vokio.fixture/.EditorActivity");Thread.sleep(2000);
             correction("tasatur","Tastatur",' ');correction("funktioneirt","funktioniert",' ');correction("nachrihct","Nachricht",' ');
             shot("corrected");
             if(!baseline){
