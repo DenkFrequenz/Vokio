@@ -46,7 +46,7 @@ public final class NamePipelineChecks {
         failSearch=true;OpenAiClient.Result unavailable=run(audio,true,true,"Deutsch");failSearch=false;
         yes(unavailable.text.equals(RAW)&&active.nameSources.isEmpty()&&active.nameLookupStatus.contains("nicht abgeschlossen"),"search failure preserves the name and reports a failed check");
         changeVerified=true;OpenAiClient.Result rejected=run(audio,true,true,"Deutsch");changeVerified=false;
-        yes(!rejected.autoInsert&&!rejected.formatted&&rejected.original.equals(RAW),"formatting cannot silently replace a verified public name");
+        yes(rejected.autoInsert&&!rejected.formatted&&rejected.original.equals(RAW)&&rejected.text.equals(FIXED)&&active.nameSources.contains(SOURCE),"fallback preserves the independently verified name and its source without accepting the rewrite");
         translate=true;OpenAiClient.Result translated=run(audio,true,true,"Englisch");translate=false;
         yes(translated.text.contains("Karl Dall")&&translated.original.equals(RAW),"speech translation receives the same verified name");
         cancelAnalysis=true;try{run(audio,true,true,"Deutsch");throw new AssertionError("cancel ignored");}catch(OpenAiClient.Failure expected){yes(searches==0,"cancelled analysis cannot start web search");}

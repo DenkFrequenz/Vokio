@@ -27,6 +27,8 @@ The first-run assistant lets you connect an AI account or choose **KI später ei
 
 Dictation requires microphone permission and consent to provider data transmission. Notifications are optional. Tap the microphone for German dictation, or select a target language with the separate translation shortcut and speak German.
 
+If optional cleanup fails or changes the recognized content, Vokio uses the recognized text instead, retaining independently verified name corrections. The original and recording remain available for review or retry. Insertion still requires the original text field; failed translations are kept for retry rather than replaced with German text.
+
 ## AI providers
 
 There are two steps: recognize your voice, then clean up or translate the text. One OpenAI account can do both.

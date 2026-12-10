@@ -35,6 +35,8 @@ public final class SinglePassDictationChecks {
         ProviderConfig cfg=new ProviderConfig(new ProviderConfig.Endpoint(ProviderConfig.Provider.OPENAI,"synthetic-test-key","","gpt-transcribe"),new ProviderConfig.Endpoint(ProviderConfig.Provider.OPENAI,"synthetic-test-key","","gpt-6-astra"));
         try {
             String[][] cases={
+                {"Hey du!  Ich habe eine Glatze.","Hey du! Ich habe eine Glatze."},
+                {"Hey du ich habe eine Glatze", "Hey du! Ich habe eine Glatze."},
                 {"Das Auto ist blau, ach nee, das Auto ist rot.","Das Auto ist rot."},
                 {"Wir treffen uns am Montag um 15 Uhr. Nein, am Dienstag um 16 Uhr.","Wir treffen uns am Dienstag um 16 Uhr."},
                 {"Ich ich wollte dir sagen, dass das das Auto fertig ist.","Ich wollte dir sagen, dass das Auto fertig ist."},
@@ -52,10 +54,16 @@ public final class SinglePassDictationChecks {
             }
             raw="Ich möchte keine Milch.";formatted="Ich möchte Milch.";
             OpenAiClient.Result rejected=new OpenAiClient().process(audio,cfg,true,"Deutsch",t->{},e->{});
-            check(!rejected.autoInsert&&!rejected.formatted&&raw.equals(rejected.original),"a changed negation must not be inserted");
+            check(rejected.autoInsert&&!rejected.formatted&&raw.equals(rejected.original)&&raw.equals(rejected.text),"discard changed negation, deliver the exact recognized original");
+            raw="Hey du! Ich habe eine Glatze.";formatted="Ich habe eine Glatze.";
+            List<String> saved=new ArrayList<>();
+            OpenAiClient.Result greeting=new OpenAiClient().process(audio,cfg,true,"Deutsch",saved::add,e->{});
+            check(greeting.autoInsert&&!greeting.formatted&&raw.equals(greeting.text),"reported greeting remains insertable when formatter drops the greeting");
+            check(saved.equals(Arrays.asList(raw)),"reported dictation retains one original");
+            check(!greeting.notice.contains("Nichts eingefügt")&&!greeting.notice.contains("Inhalt verändert hätte"),"fallback does not claim a blocked delivery or semantic certainty");
             failFormat=true;
             OpenAiClient.Result failed=new OpenAiClient().process(audio,cfg,true,"Deutsch",t->{},e->{});
-            check(!failed.autoInsert&&!failed.formatted&&raw.equals(failed.text),"format failure retains original without silent raw insertion");
+            check(failed.autoInsert&&!failed.formatted&&raw.equals(failed.text),"format failure uses the complete recognition without blocking delivery");
             failFormat=false;paths.clear();
             OpenAiClient.Result literal=new OpenAiClient().process(audio,cfg,false,"Deutsch",t->{},e->{});
             check(literal.autoInsert&&raw.equals(literal.text)&&paths.size()==1,"literal mode sends no formatting request");

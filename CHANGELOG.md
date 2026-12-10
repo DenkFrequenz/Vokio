@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 — 2026-12-10
+
+- Fix dictations being withheld when optional formatting is rejected, incomplete or unavailable. The recognized text now follows normal insertion, with any independently verified name spellings preserved.
+- Keep rejected rewrites out of the editor. Preserve the original transcript and retain the recording for an optional retry without marking a usable dictation as failed.
+- Keep the existing protections for changed text fields, cancellation, duplicate insertion and failed translations. A failed translation never inserts German text in place of the requested language.
+- Add regression coverage for short greetings, formatting failures and guarded delivery into an Android editor.
+
 ## 1.0.0 — 2026-12-10
 
 First release in Vokio's independent public version series. Existing public installations can update without uninstalling; the package and signing certificate are unchanged and the Android update counter has increased.

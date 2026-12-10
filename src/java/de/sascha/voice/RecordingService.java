@@ -283,7 +283,7 @@ public final class RecordingService extends Service {
                 };
                 OpenAiClient.Result result=realtime==null?client.process(input,providers,clean,outputLanguage,saveRaw,events):client.processRealtime(realtime,input,providers,clean,outputLanguage,saveRaw,events);
                 if(!current()||Thread.currentThread().isInterrupted())return;
-                app.prefs().edit().putString("name_sources",result.formatted?client.nameSources:"").putString("name_lookup_status",client.nameLookupStatus+(result.formatted?"":" Textformatierung nicht abgeschlossen; Original gespeichert.")).apply();
+                app.prefs().edit().putString("name_sources",client.nameSources).putString("name_lookup_status",client.nameLookupStatus+(result.formatted?"":" Ohne zusätzliche Textformatierung; Original gespeichert.")).apply();
                 if(stopRequestedAt>=0)android.util.Log.i("SparkyTiming","STOP_TO_PROCESSED duration_ms="+(SystemClock.elapsedRealtime()-stopRequestedAt));
                 try{app.history.complete(historyId,result.original,result.text,result.formatted,System.currentTimeMillis(),historyAttempt);app.historyChanged();}
                 catch(HistoryStore.Problem storage){
@@ -299,9 +299,10 @@ public final class RecordingService extends Service {
                 app.main.post(()->{
                     if(!current())return;
                     app.retain(result,historyId);
-                    // A failed formatting result stays available for explicit review and retry.
+                    // A formatting fallback is a usable dictation, not a blocking delivery error.
+                    // Keep its audio for optional retry without requiring that retry before insertion.
                     app.dictationFailed=!result.autoInsert;
-                    String recoveryEnd=!result.autoInsert?" Aufnahme für erneuten Versuch erhalten.":app.previewSaveFailed?" Aufnahme bleibt bis zur sicheren Vorschauablage erhalten.":app.finishRecovery(input);
+                    String recoveryEnd=!result.formatted?" Aufnahme für erneuten Versuch erhalten.":app.previewSaveFailed?" Aufnahme bleibt bis zur sicheren Vorschauablage erhalten.":app.finishRecovery(input);
                     app.finishDictation(result.text,result.autoInsert&&!app.previewOnly,app.target,delivery,progressive,outcome->{
                         if(!current())return;
                         // A retained or pending result is not an insertion measurement. Never auto-copy.

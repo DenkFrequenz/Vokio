@@ -64,7 +64,7 @@ public final class ProviderSetupChecks {
                 yes(DictationPrompts.FORMATTING.equals(instruction),"shared formatting rules reach every provider");
                 yes(new String(last.sent.toByteArray(),StandardCharsets.UTF_8).contains("Hallo Anna"),"raw dictated text sent for formatting");
                 incomplete=true;OpenAiClient.Result fallback=new OpenAiClient().process(audio,config,true,raw->{},event->{});
-                yes(!fallback.autoInsert&&fallback.text.equals(RAW),"truncated formatting rejected and original retained for review");
+                yes(fallback.autoInsert&&!fallback.formatted&&fallback.text.equals(RAW),"truncated formatting rejected and original available for guarded insertion");
             }
         }
         calls.clear();incomplete=false;formatter=endpoint(ProviderConfig.Provider.OPENAI,"synthetic-format-key");
@@ -77,7 +77,7 @@ public final class ProviderSetupChecks {
         OpenAiClient.Result claude=new OpenAiClient().process(audio,snowClaude,true,raw->{},event->{});
         yes(claude.autoInsert&&claude.text.equals(FINAL),"Snowflake Claude uses complete Messages response");
         yes(calls.get(1).url().endsWith("/messages")&&calls.get(1).headers.get("Authorization").endsWith("synthetic-snow-token")&&!calls.get(1).headers.containsKey("x-api-key"),"Snowflake Claude uses own bearer token and Messages route");
-        incomplete=true;OpenAiClient.Result truncated=new OpenAiClient().process(audio,snowClaude,true,raw->{},event->{});yes(!truncated.autoInsert&&truncated.text.equals(RAW),"Snowflake Claude truncation discarded; original retained for review");
+        incomplete=true;OpenAiClient.Result truncated=new OpenAiClient().process(audio,snowClaude,true,raw->{},event->{});yes(truncated.autoInsert&&!truncated.formatted&&truncated.text.equals(RAW),"Snowflake Claude truncation discarded; original available for guarded insertion");
         calls.clear();
         ProviderConfig invalidSpeech=new ProviderConfig(new ProviderConfig.Endpoint(ProviderConfig.Provider.OPENAI,"synthetic-speech-key","","gpt-6-astra"),formatter);
         ProviderConfig restored=ProviderConfig.parse(invalidSpeech.encode());

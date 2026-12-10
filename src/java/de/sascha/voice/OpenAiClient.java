@@ -10,12 +10,12 @@ final class OpenAiClient {
     static final class Result {
         final String original,text,notice;
         final boolean autoInsert;
-        /** False when the requested formatting did not happen and the original stands in for it. */
+        /** False when the recognized text (with any independently verified names) is the fallback. */
         final boolean formatted;
         Result(String a,String b,String n){this(a,b,n,true);}
         Result(String a,String b,String n,boolean insert){this(a,b,n,insert,true);}
         private Result(String a,String b,String n,boolean insert,boolean done){original=a;text=b;notice=n;autoInsert=insert;formatted=done;}
-        static Result unformatted(String original,String notice){return new Result(original,original,notice,false,false);}
+        static Result unformatted(String original,String recognized,String notice){return new Result(original,recognized,notice,true,false);}
     }
     private java.util.function.Consumer<String> preview=text->{};
     private volatile boolean cancelled;
@@ -206,8 +206,10 @@ final class OpenAiClient {
             return new Result(original,text,completedNotice());
         }catch(Exception e){
             check();
-            // Retain the original for review or retry; do not silently insert unfinished text.
-            return Result.unformatted(original,formattingNotice(e));
+            // Formatting is optional enrichment. Reject the rewrite, not the completed dictation.
+            // Use only recognition plus independently verified names; editor identity, cancellation,
+            // preview mode and at-most-once delivery are still checked by the delivery layer.
+            return Result.unformatted(original,prepared,formattingNotice(e));
         }
     }
     private String prepareNames(String original,ProviderConfig config,PhaseTrace trace)throws Failure{
@@ -226,12 +228,12 @@ final class OpenAiClient {
     static String formattingNotice(Exception e){
         Throwable cause=e instanceof java.util.concurrent.ExecutionException&&e.getCause()!=null?e.getCause():e;
         String why;
-        if(cause instanceof Failure&&GUARD.equals(cause.getMessage()))why="Formatierung verworfen, weil sie den Inhalt verändert hätte.";
+        if(cause instanceof Failure&&GUARD.equals(cause.getMessage()))why="Zusätzliche Formatierung verworfen.";
         else if(cause instanceof Failure||cause instanceof IllegalArgumentException)why="Formatierung fehlgeschlagen: "+cause.getMessage();
         else if(cause instanceof java.util.concurrent.TimeoutException||cause instanceof SocketTimeoutException)why="Formatierung nicht rechtzeitig abgeschlossen.";
         else if(cause instanceof Json.Invalid)why="Formatierung fehlgeschlagen: unvollständige Antwort des Anbieters.";
         else why="Formatierung nicht abgeschlossen.";
-        return why+" Original gespeichert. Nichts eingefügt.";
+        return why+" Erkannter Text wird ohne zusätzliche Formatierung verwendet.";
     }
     private static final String GUARD="Formatierung hat den Diktatinhalt verändert.";
     /** One bounded analysis and lookup. A failure never drops the original dictation. */
