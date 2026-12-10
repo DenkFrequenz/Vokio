@@ -44,8 +44,9 @@ public final class DictationFallbackInstrumentation extends Instrumentation {
     }
     Object finish(String language)throws Exception{
         Object client=make(type("OpenAiClient"),new Class<?>[]{});
-        Method legacy=type("ProviderConfig").getDeclaredMethod("legacy",String.class);legacy.setAccessible(true);
-        Object config=legacy.invoke(null,"synthetic-not-a-real-key");
+        Method parse=type("ProviderConfig").getDeclaredMethod("parse",String.class);parse.setAccessible(true);
+        String endpoint="{\"provider\":\"OPENAI\",\"key\":\"synthetic-not-a-real-key\",\"base\":\"\",\"model\":\"gpt-4.1-mini\"}";
+        Object config=parse.invoke(null,"{\"version\":1,\"speech\":"+endpoint.replace("gpt-4.1-mini","gpt-4o-transcribe")+",\"format\":"+endpoint+"}");
         Object trace=make(type("PhaseTrace"),new Class<?>[]{Consumer.class},(Consumer<Object>)e->{});
         return call(client,"finishText",new Class<?>[]{String.class,type("ProviderConfig"),boolean.class,String.class,type("PhaseTrace")},RAW,config,true,language,trace);
     }

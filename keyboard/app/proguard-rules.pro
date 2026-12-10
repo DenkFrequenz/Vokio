@@ -125,4 +125,17 @@
     java.lang.String original;
     java.lang.String text;
     boolean autoInsert;
+    boolean formatted;
+}
+
+# The separate signed fixture verifies fallback delivery with the production editor guards.
+# Preserve these existing methods, without adding test branches or endpoints to the application.
+-keepclassmembers class de.sascha.voice.VoiceApp {
+    void finishDictation(java.lang.String, boolean, de.sascha.voice.DeliveryTarget, de.sascha.voice.TextDelivery$Once, de.sascha.voice.ProgressiveDelivery, java.util.function.Consumer);
+}
+-keepclassmembers class de.sascha.voice.SparkyInputMethodService {
+    de.sascha.voice.DeliveryTarget captureDictation();
+}
+-keepclassmembers class de.sascha.voice.TextDelivery$Once {
+    <init>();
 }
