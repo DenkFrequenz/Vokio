@@ -18,5 +18,5 @@ jobs:
         with:
           packages: 'platform-tools'
       - run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
-      - run: node scripts/check-host.mjs ProviderSetupChecks ProviderFallbackChecks AutomaticProviderChecks TranslationChecks DictationTranslationChecks
+      - run: node scripts/check-host.mjs ProviderSetupChecks ProviderFallbackChecks AutomaticProviderChecks TranslationChecks DictationTranslationChecks PredictiveChecks EmojiMatchChecks
       - run: bash keyboard/gradlew -p keyboard --no-daemon :app:assembleRelease verifyComposeUiLinkage
