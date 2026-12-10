@@ -33,4 +33,5 @@
 <instrumentation android:name=".PublicSetupInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
 <instrumentation android:name=".LayoutAssetsInstrumentation" android:targetPackage="de.vokio.fixture" android:functionalTest="true"/>
 <instrumentation android:name=".ProviderChoicesInstrumentation" android:targetPackage="de.denkfrequenz.vokio.preview" android:functionalTest="true"/>
+<instrumentation android:name=".TypingPerformanceInstrumentation" android:targetPackage="de.denkfrequenz.vokio.preview" android:functionalTest="true"/>
 </manifest>

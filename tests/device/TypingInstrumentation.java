@@ -13,7 +13,7 @@ public class TypingInstrumentation extends Instrumentation {
     final List<String> passed=new ArrayList<>(),failed=new ArrayList<>();
     final Map<Character,Rect> keys=new HashMap<>();
     final List<Long> latencies=new ArrayList<>();
-    boolean baseline; Boolean originalAutoSpace, originalSuggestions;
+    boolean baseline,quick; Boolean originalAutoSpace, originalSuggestions;
     String savedToolbar;boolean toolbarSaved;
     /** Chooses the shortcuts next to the microphone exactly as the settings editor stores them. */
     void toolbar(String ids){SharedPreferences p=getTargetContext().getSharedPreferences("vokio_toolbar",0);if(!toolbarSaved){savedToolbar=p.getString("actions",null);toolbarSaved=true;}p.edit().putString("actions",ids).commit();}
@@ -127,7 +127,7 @@ public class TypingInstrumentation extends Instrumentation {
         reset(131073);type(typed);long t=SystemClock.uptimeMillis();press(separator);expect("Test "+expected+separator,typed+" correction on "+separator);latencies.add(SystemClock.uptimeMillis()-t-250);
     }
     void shot(String name)throws Exception{waitForIdleSync();Thread.sleep(350);File d=getTargetContext().getExternalFilesDir("typing-tests");d.mkdirs();android.graphics.Bitmap b=getUiAutomation().takeScreenshot();try(OutputStream out=new FileOutputStream(new File(d,name+".png"))){b.compress(android.graphics.Bitmap.CompressFormat.PNG,100,out);}b.recycle();}
-    public void onCreate(Bundle args){super.onCreate(args);baseline=args!=null&&"true".equals(args.getString("baseline"));start();}
+    public void onCreate(Bundle args){super.onCreate(args);baseline=args!=null&&"true".equals(args.getString("baseline"));quick=args!=null&&"true".equals(args.getString("quick"));start();}
     public void onStart(){Bundle result=new Bundle();SharedPreferences prefs=getTargetContext().getSharedPreferences("settings",0);boolean had=prefs.contains("keyboard_autocorrect"),old=prefs.getBoolean("keyboard_autocorrect",true),hadLearning=prefs.contains("keyboard_learning"),oldLearning=prefs.getBoolean("keyboard_learning",true);
         try{
             android.accessibilityservice.AccessibilityServiceInfo info=getUiAutomation().getServiceInfo();info.flags|=android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;getUiAutomation().setServiceInfo(info);
@@ -138,6 +138,7 @@ public class TypingInstrumentation extends Instrumentation {
                 for(String[] pair:new String[][]{{"atnworetn","antworten"},{"abreietn","arbeiten"},{"afugaebn","Aufgaben"},{"bseteleln","bestellen"},{"etnschuldignug","Entschuldigung"}})correction(pair[0],pair[1],' ');
                 correction("bseteleln","bestellen",'.');press('\b');expect("Test bseteleln","two-slip correction can be undone");
                 reset(131073);type("bseteleln afugaebn atnworetn ");expect("Test bestellen Aufgaben antworten ","rapid consecutive words with two slips each");
+                if(!quick){
                 reset(131073);type("nachrihct");Thread.sleep(500);check(node("Nachricht",true)!=null,"current spelling suggestion visible before committing");press(' ');expect("Test Nachricht ","suggestion and automatic commit agree");
                 reset(131073);type("nachr");Thread.sleep(400);type("ihct");Thread.sleep(500);
                 keys.put('$',bounds("Nachricht"));press('$');expect("Test Nachricht","touch commits visible updated correction, not stale prefix suggestion");
@@ -170,6 +171,7 @@ public class TypingInstrumentation extends Instrumentation {
                 editorSafety();
                 correction("bescheidgben","bescheidgben",' ');
                 personalLearning();
+                }
             }
             result.putString("status",failed.isEmpty()?"passed":"failed");
         }catch(Throwable e){result.putString("status","failed");result.putString("failure",e.toString());}

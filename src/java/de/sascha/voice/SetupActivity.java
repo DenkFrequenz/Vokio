@@ -107,9 +107,7 @@ public final class SetupActivity extends Activity {
     private boolean keyboardOnly(){return app.prefs().getBoolean("setup_keyboard_only",false);}
     private void skipCloud(){app.prefs().edit().putBoolean("setup_keyboard_only",true).putBoolean("cloud_consent",false).apply();move(3);}
     private void buildProviders(){
-        ui.title(body,"Diktieren einrichten","Zwei Schritte machen aus deiner Stimme fertigen Text.");
-        ui.info(body,"mic","1. Stimme erkennen","Die Aufnahme wird zu Wörtern.");ui.gap(body,12);
-        ui.info(body,"text","2. Diktat aufbereiten","Korrekturen übernehmen, formatieren und übersetzen.");ui.gap(body,14);
+        ui.title(body,"KI einrichten","Die Spracherkennung macht aus deiner Aufnahme Wörter. Die KI korrigiert, formatiert oder übersetzt den Text.");
         body.addView(ui.text("Ein OpenAI-Zugang erledigt beides. Andere Anbieter lassen sich kombinieren.",14,ui.accent,false));
         ProviderConfig existing=null;try{if(app.vault.hasProviderConfig())existing=app.vault.providers();}catch(Exception e){fail("Gespeicherte Zugänge sind nicht lesbar. Bitte neu eingeben; dein Verlauf bleibt erhalten.");}
         storedProviders=existing;
@@ -145,7 +143,7 @@ public final class SetupActivity extends Activity {
             body.addView(ui.text("Deine bisherige Einrichtung bleibt aktiv, bis du hier neue Zugänge speicherst.",13,ui.muted,false));
         }
         ui.addAction(body,ui.action("Modelle selbst auswählen",View.generateViewId(),false,()->enterManual(null)));
-        primary("Verbinden & weiter",R.id.setup_next,this::saveProviders);footnote("Qualität hat Vorrang. API-Kosten entstehen nach den Tarifen deiner Anbieter. Deine Schlüssel werden lokal verschlüsselt gespeichert.");ui.addAction(footer,ui.action("KI später einrichten",View.generateViewId(),false,this::skipCloud));refreshAccounts();
+        primary("Verbinden & weiter",R.id.setup_next,this::saveProviders);footnote("Schlüssel werden lokal verschlüsselt gespeichert. API-Kosten nach Anbietertarif.");ui.addAction(footer,ui.action("KI später einrichten",View.generateViewId(),false,this::skipCloud));refreshAccounts();
     }
     private void refreshAccounts(){
         if(mainAccount==null||speechAccount==null)return;

@@ -53,7 +53,7 @@ public final class ProviderChoicesInstrumentation extends Instrumentation {
             URL.setURLStreamHandlerFactory(p->"https".equals(p)||"http".equals(p)?new URLStreamHandler(){protected URLConnection openConnection(URL u)throws IOException{throw new IOException("Network disabled in provider chooser test");}}:null);
             activity=startActivitySync(intent("SetupActivity").putExtra("providers",true));settle();
             vault=field(activity.getApplication(),"vault");original=providers(vault);originalEncrypted=getTargetContext().getSharedPreferences("vault",0).getString("providers",null);
-            main(()->{view("1. Stimme erkennen",false);view("2. Diktat aufbereiten",false);view("Ein OpenAI-Zugang erledigt beides. Andere Anbieter lassen sich kombinieren.",false);view("OpenRouter",false);view("Stimme mit Deepgram erkennen",false);});shot("01-explanation");
+            main(()->{view("KI einrichten",false);view("Die Spracherkennung macht aus deiner Aufnahme Wörter. Die KI korrigiert, formatiert oder übersetzt den Text.",false);view("Ein OpenAI-Zugang erledigt beides. Andere Anbieter lassen sich kombinieren.",false);view("OpenRouter",false);view("Stimme mit Deepgram erkennen",false);});shot("01-explanation");
             // A typed OpenAI key must follow the voice task, never become an OpenRouter key.
             main(()->{int id=getTargetContext().getResources().getIdentifier("format_key","id",getTargetContext().getPackageName());((EditText)activity.findViewById(id)).setText("fixture-openai-draft");});
             tap("OpenRouter",false);
@@ -69,7 +69,7 @@ public final class ProviderChoicesInstrumentation extends Instrumentation {
             main(()->activity.finish());
             // The account manager requires a configured account. Isolate that page
             // with a synthetic one and restore the exact encrypted entry in finally.
-            String fixture="{\"speech\":{\"provider\":\"OPENAI\",\"key\":\"fixture-never-a-real-key\",\"base\":\"\",\"model\":\"gpt-4o-transcribe\"},\"format\":{\"provider\":\"OPENAI\",\"key\":\"fixture-never-a-real-key\",\"base\":\"\",\"model\":\"gpt-4.1\"}}";
+            String fixture="{\"version\":1,\"speech\":{\"provider\":\"OPENAI\",\"key\":\"fixture-never-a-real-key\",\"base\":\"\",\"model\":\"gpt-4o-transcribe\"},\"format\":{\"provider\":\"OPENAI\",\"key\":\"fixture-never-a-real-key\",\"base\":\"\",\"model\":\"gpt-4.1\"}}";
             Method put=vault.getClass().getDeclaredMethod("put",String.class,String.class);put.setAccessible(true);seeded=true;put.invoke(vault,"providers",fixture);
             activity=startActivitySync(intent("ProviderAccountsActivity"));settle();tap("Zugang hinzufügen",false);tap("Anbieter: OpenAI",false);
             menu(new String[]{"OpenAI","Anthropic","Deepgram","OpenRouter"},"Deepgram","04-account-providers");
