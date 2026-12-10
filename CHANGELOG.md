@@ -1,8 +1,15 @@
 # Changelog
 
+## 0.20.53 — 2026-12-10
+
+- Added **Info & Kontakt** in public app settings with direct links to the Vokio repository and GitHub bug reports.
+- Bug reports open an English form with the app and Android versions filled in. Users review and submit their own report; no dictations or credentials are attached.
+- Updated the GitHub build workflow to use the current Android platform tools package.
+
+
 ## 0.20.52 — 2026-12-10
 
-First public release of the revised Vokio keyboard, incorporating fixes reviewed in the 0.20.50 test builds.
+Public release preparation, incorporating fixes reviewed in the 0.20.50 test builds.
 
 ### Features
 
