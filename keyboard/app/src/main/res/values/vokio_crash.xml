@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vokio_crash_once_title">Vokio stopped unexpectedly</string>
+    <string name="vokio_crash_multiple_title">Vokio stopped repeatedly</string>
+    <string name="vokio_crash_multiple_body">Your keyboard selection has not been changed. Tap for error details.</string>
+</resources>

@@ -1,33 +1,53 @@
 # Vokio
 
-Android-Tastatur zum Tippen, Diktieren und Übersetzen. Mit anpassbarer Werkzeugleiste, eigenen Farben und Tastenformen sowie 31 Zielsprachen für deutsche Diktate.
+An Android keyboard for offline typing, German voice dictation and translation using your own AI provider accounts.
 
-## Download
+**[Download the latest release](https://github.com/DenkFrequenz/Vokio/releases/latest)** · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md) · [Build from source](BUILDING.md)
 
-[Öffentliche APK und vollständiges Quellpaket herunterladen](https://github.com/DenkFrequenz/Vokio/releases/latest)
+## Features
 
-Android 13 oder neuer. Die APK heißt **Vokio-0.20.50.apk**. Dieses Repository dient der Veröffentlichung: Der vollständige App-Quellcode mit Bauanleitung und Lizenzhinweisen ist als **Vokio-0.20.50-Source.zip** beim Release enthalten. Die von GitHub automatisch erzeugten Quellarchive enthalten nur diese Veröffentlichungsunterlagen.
+- Local word suggestions, autocorrection and swipe typing without an API key or internet connection.
+- German dictation with optional cleanup: spoken corrections, punctuation, paragraphs, lists and numeric formatting.
+- A separate translation action with 31 target languages.
+- Personal vocabulary for names and specialist terms.
+- A compact toolbar with drag-and-drop ordering, selectable actions and custom labels.
+- Keyboard colors, key shapes and sizing with a preview.
+- Local dictation history and configurable clipboard tools.
+- Primary and fallback provider accounts for voice recognition and text processing.
 
-## Einrichten
+The current app interface is in German. Documentation and release notes are in English. Speech recognition and AI can make mistakes; review names, numbers and meaning before sending text.
 
-1. Vokio öffnen und dem Einrichtungsassistenten folgen.
-2. Eigenen KI-Zugang hinzufügen oder **KI später einrichten** wählen.
-3. Vokio in Android aktivieren und auswählen. Für Diktate das Mikrofon freigeben; Benachrichtigungen sind optional.
-4. Einrichtung abschließen. Künftig öffnet sich die App direkt in den Einstellungen.
+## Install
 
-Normales Tippen benötigt keinen API-Schlüssel. Diktieren und Übersetzen verwenden eigene Konten bei unterstützten KI-Anbietern. Dabei können API-Kosten anfallen. Die öffentliche App enthält keine privaten Schlüssel oder vorgegebenen Anbieterkonten.
+Requires **Android 13 or later**. Download the signed APK from the release page and open it on your device. If Android asks, allow installation from the app used to open the APK.
 
-## Funktionen
+The first-run assistant lets you connect an AI account or choose **KI später einrichten** to start with offline typing. Enable Vokio in Android, select it as your keyboard and finish setup. Later launches open the settings directly.
 
-* Mikrofon für deutsche Diktate; separate Taste für Übersetzungen.
-* Bereinigung und Formatierung von Diktaten, einschließlich gesprochener Korrekturen und Aufzählungen.
-* Haupt- und Ersatzzugänge für Sprache und Text, eigene Wörterliste für Namen und Begriffe.
-* Werkzeugleiste durch Gedrückthalten und Ziehen sortieren; eigene Beschriftungen sind möglich.
-* Tastaturdesign, Farben und Tastenformen anpassen.
-* Diktatverlauf auf dem Gerät.
+Dictation requires microphone permission and consent to provider data transmission. Notifications are optional. Tap the microphone for German dictation, or select a target language with the separate translation shortcut and speak German.
 
-Spracherkennung und KI können Fehler machen. Prüfe deinen Text vor dem Senden.
+## AI providers
 
-[Änderungen](CHANGELOG.md) · [Datenverarbeitung](PRIVACY.md)
+There are two steps: recognize your voice, then clean up or translate the text. One OpenAI account can do both.
 
-Vokio basiert auf FlorisBoard und weiteren im Quellpaket dokumentierten Komponenten. Die enthaltenen Lizenz- und Urheberhinweise gelten unverändert.
+| Provider | Voice recognition | Text cleanup and translation |
+| --- | --- | --- |
+| OpenAI | Yes | Yes |
+| Deepgram | Yes | No |
+| Anthropic | No | Yes |
+| OpenRouter | No | Yes |
+
+For example, combine Deepgram for recognition with OpenRouter for text processing. Choose supported models available in your account. Fallback accounts receive data when the previous configured account fails. Provider API charges may apply; a ChatGPT subscription is not an API account.
+
+The public app contains **no bundled API keys**. Its package ID is `de.denkfrequenz.vokio`, with separate data from other Vokio editions.
+
+## Privacy and support
+
+Typed input and local suggestions stay on the device. AI dictation sends audio and text to configured providers after you enable transmission. Optional product-name web lookup is off by default. See [PRIVACY.md](PRIVACY.md).
+
+[Report a problem](https://github.com/DenkFrequenz/Vokio/issues) with your Vokio version, Android version and reproduction steps. Do not include API keys, private dictations or credentials.
+
+## Source and licenses
+
+This repository contains the public application's source, build scripts and tests. Release source archives also build without Git; see [BUILDING.md](BUILDING.md).
+
+Vokio builds on FlorisBoard and is distributed under [Apache-2.0](LICENSE), with separately licensed third-party resources. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). It is not an official product of FlorisBoard, CleverType, Typeless or Wispr Flow.

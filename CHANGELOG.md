@@ -1,14 +1,30 @@
-# Änderungen
+# Changelog
 
-## 0.20.50
+## 0.20.52 — 2026-12-10
 
-Erste öffentliche Ausgabe dieses überarbeiteten Vokio-Stands.
+First public release of the revised Vokio keyboard, incorporating fixes reviewed in the 0.20.50 test builds.
 
-* Einrichtungsassistent beim ersten Start mit eigenen KI-Zugängen, Datenfreigabe und Android-Tastaturaktivierung. Danach startet die App direkt in den Einstellungen.
-* Wahlweise nur die Tastatur einrichten und KI später ergänzen. Dafür werden weder Mikrofonfreigabe noch Cloud-Zustimmung verlangt.
-* Automatische Einrichtung für OpenAI sowie Anthropic mit OpenAI oder Deepgram. Weitere Anbieter und eigene Modelle einschließlich Azure, OpenRouter und Snowflake sind direkt im Assistenten erreichbar.
-* Fehlende Voraussetzungen werden im Abschluss angezeigt, ohne automatisch zum vorherigen Schritt zurückzuspringen.
-* Kleine, anpassbare Kurzbefehle mit optionalen eigenen Namen. Reihenfolge durch Gedrückthalten und Ziehen in Vorschau und Liste ändern.
-* Getrennte Tasten für deutsche Diktate und Übersetzung in 31 Zielsprachen.
-* Stabilisiertes Drei-Punkte-Menü und übersichtliche Sprach-, Design- und Tastatureinstellungen.
-* Eigene öffentliche App-Kennung und Signatur. Keine mitgelieferten privaten Zugangsdaten.
+### Features
+
+- First-run assistant with optional AI setup. Start typing offline and add your accounts later.
+- OpenAI, Anthropic, Deepgram and OpenRouter, with explanations of voice recognition and text processing.
+- Primary and fallback accounts, editable model choices and personal vocabulary.
+- German dictation, optional text cleanup and translation into 31 target languages.
+- Compact toolbar with drag-and-drop ordering and custom labels.
+- Keyboard colors, key shapes, sizing, local history and clipboard settings.
+
+### Fixes
+
+- Improved local autocorrection for fast typing, including multiple errors per word and neighboring keys across rows.
+- Suggestions and correction at word boundaries use the same search. Ambiguous corrections are handled more conservatively.
+- Restored missing layouts, including the second symbol page. Builds validate all bundled layouts and character popups.
+- Removed internal diagnostic overlays from release builds.
+- Stabilized repeated opening of the overflow menu.
+- Fixed setup completion: missing prerequisites are shown instead of repeatedly returning to the previous step.
+- Activation controls reflect the keyboard's current Android state.
+
+### Distribution
+
+- Separate public package and signing identity; no bundled private credentials.
+- English documentation, build instructions, privacy information and release notes.
+- Signed APK, buildable source and SHA-256 checksums.

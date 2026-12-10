@@ -1,0 +1,1042 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="app_name">Vokio KI Keyboard</string>
+    <string name="key__phone_pause" comment="Label for the Pause key in the telephone keyboard layout">Pause</string>
+    <string name="key__phone_wait" comment="Label for the Wait key in the telephone keyboard layout">Warten</string>
+    <string name="key_popup__threedots_alt" comment="Content description for the three-dots icon in a key popup">Drei-Punkte-Symbol. Zeigt an, dass du durch langes Drücken weitere Zeichen erreichst.</string>
+    <!-- One-handed strings -->
+    <string name="one_handed__close_btn_content_description" comment="Content description for the one-handed close button">Einhandmodus schließen.</string>
+    <string name="one_handed__move_start_btn_content_description" comment="Content description for the one-handed move to left button">Tastatur nach links verschieben.</string>
+    <string name="one_handed__move_end_btn_content_description" comment="Content description for the one-handed move to right button">Tastatur nach rechts verschieben.</string>
+    <!-- Media strings -->
+    <string name="settings__media__title">Emojis</string>
+    <string name="media__tab__emojis" comment="Tab description for emojis in the media UI">Emojis</string>
+    <string name="media__tab__emoticons" comment="Tab description for emoticons in the media UI">Emoticons</string>
+    <string name="media__tab__kaomoji" comment="Tab description for kaomoji in the media UI">Kaomoji</string>
+    <string name="prefs__media__emoji_preferred_skin_tone">Bevorzugte Emoji-Hautfarbe</string>
+    <string name="prefs__media__emoji_preferred_hair_style">Bevorzugte Emoji-Frisur</string>
+    <string name="prefs__media__emoji_history__title" comment="Preference group title">Emoji-Verlauf</string>
+    <string name="prefs__media__emoji_history_enabled" comment="Preference title">Zuletzt verwendete Emojis merken</string>
+    <string name="prefs__media__emoji_history_enabled__summary" comment="Preference summary">Für den schnellen Zugriff in der Emoji-Ansicht</string>
+    <string name="prefs__media__emoji_history_pinned_update_strategy" comment="Preference title">Sortierung (angeheftet)</string>
+    <string name="prefs__media__emoji_history_recent_update_strategy" comment="Preference title">Sortierung (zuletzt verwendet)</string>
+    <string name="prefs__media__emoji_history_max_size">Höchstzahl gemerkter Emojis</string>
+    <string name="prefs__media__emoji_history_pinned_reset">Angeheftete Emojis zurücksetzen</string>
+    <string name="prefs__media__emoji_history_reset">Zuletzt verwendete Emojis zurücksetzen</string>
+    <string name="prefs__media__emoji_suggestion__title" comment="Preference group title">Emoji-Vorschläge</string>
+    <string name="prefs__media__emoji_suggestion_enabled" comment="Preference title">Emoji-Vorschläge anzeigen</string>
+    <string name="prefs__media__emoji_suggestion_enabled__summary" comment="Preference summary">Schlägt beim Tippen passende Emojis vor</string>
+    <string name="prefs__media__emoji_suggestion_type" comment="Preference title">Auslöser</string>
+    <string name="prefs__media__emoji_suggestion_update_history" comment="Preference title">In den Verlauf übernehmen</string>
+    <string name="prefs__media__emoji_suggestion_update_history__summary" comment="Preference summary">Angenommene Emoji-Vorschläge werden in den Emoji-Verlauf aufgenommen</string>
+    <string name="prefs__media__emoji_suggestion_candidate_show_name" comment="Preference title">Emoji-Namen anzeigen</string>
+    <string name="prefs__media__emoji_suggestion_candidate_show_name__summary" comment="Preference summary">Emoji-Vorschläge zeigen den Namen neben dem Emoji</string>
+    <string name="prefs__media__emoji_suggestion_query_min_length" comment="Preference title">Mindestlänge des Suchbegriffs</string>
+    <string name="prefs__media__emoji_suggestion_candidate_max_count" comment="Preference title">Höchstzahl der Vorschläge</string>
+    <!-- Emoji strings -->
+    <string name="emoji__category__smileys_emotion" comment="Emoji category name">Smileys &amp; Emotionen</string>
+    <string name="emoji__category__people_body" comment="Emoji category name">Personen &amp; Körper</string>
+    <string name="emoji__category__animals_nature" comment="Emoji category name">Tiere &amp; Natur</string>
+    <string name="emoji__category__food_drink" comment="Emoji category name">Essen &amp; Trinken</string>
+    <string name="emoji__category__travel_places" comment="Emoji category name">Reisen &amp; Orte</string>
+    <string name="emoji__category__activities" comment="Emoji category name">Aktivitäten</string>
+    <string name="emoji__category__objects" comment="Emoji category name">Objekte</string>
+    <string name="emoji__category__symbols" comment="Emoji category name">Symbole</string>
+    <string name="emoji__category__flags" comment="Emoji category name">Flaggen</string>
+    <string name="emoji__history__empty_message" comment="Message if the emoji history is empty">Noch keine zuletzt verwendeten Emojis. Sobald du Emojis benutzt, erscheinen sie hier.</string>
+    <string name="emoji__history__phone_locked_message" comment="Message to show if phone is locked">Entsperre dein Gerät, um deine zuletzt verwendeten Emojis zu sehen.</string>
+    <string name="emoji__history__usage_tip" comment="Feature discoverability for actions of emoji history">Tipp: Halte ein Emoji im Verlauf gedrückt, um es anzuheften oder zu entfernen.</string>
+    <string name="emoji__history__removal_success_message" comment="Toast message if user has used the delete action on an emoji in the emoji history">{emoji} aus dem Verlauf entfernt</string>
+    <string name="emoji__history__pinned">Angeheftet</string>
+    <string name="emoji__history__recent">Zuletzt verwendet</string>
+    <!-- Quick action strings -->
+    <string name="quick_action__arrow_up" comment="Please mind the limited available space for the quick action strings">Nach oben</string>
+    <string name="quick_action__arrow_up__tooltip">Cursor nach oben</string>
+    <string name="quick_action__arrow_down" comment="Please mind the limited available space for the quick action strings">Nach unten</string>
+    <string name="quick_action__arrow_down__tooltip">Cursor nach unten</string>
+    <string name="quick_action__arrow_left" comment="Please mind the limited available space for the quick action strings">Nach links</string>
+    <string name="quick_action__arrow_left__tooltip">Cursor nach links</string>
+    <string name="quick_action__arrow_right" comment="Please mind the limited available space for the quick action strings">Nach rechts</string>
+    <string name="quick_action__arrow_right__tooltip">Cursor nach rechts</string>
+    <string name="quick_action__ime_hide_ui" comment="Please mind the limited available space for the quick action strings">Tastatur ausblenden</string>
+    <string name="quick_action__ime_hide_ui__tooltip">Tastatur ausblenden</string>
+    <string name="quick_action__clipboard_clear_primary_clip" comment="Please mind the limited available space for the quick action strings">Zwischenablage leeren</string>
+    <string name="quick_action__clipboard_clear_primary_clip__tooltip">Aktuellen Inhalt der Zwischenablage löschen</string>
+    <string name="quick_action__clipboard_copy" comment="Please mind the limited available space for the quick action strings">Kopieren</string>
+    <string name="quick_action__clipboard_copy__tooltip">In die Zwischenablage kopieren</string>
+    <string name="quick_action__clipboard_cut" comment="Please mind the limited available space for the quick action strings">Ausschneiden</string>
+    <string name="quick_action__clipboard_cut__tooltip">In die Zwischenablage ausschneiden</string>
+    <string name="quick_action__clipboard_paste" comment="Please mind the limited available space for the quick action strings">Einfügen</string>
+    <string name="quick_action__clipboard_paste__tooltip">Aus der Zwischenablage einfügen</string>
+    <string name="quick_action__clipboard_select_all" comment="Please mind the limited available space for the quick action strings">Alles auswählen</string>
+    <string name="quick_action__clipboard_select_all__tooltip">Gesamten Text auswählen</string>
+    <string name="quick_action__forward_delete" comment="Please mind the limited available space for the quick action strings">Vorwärts löschen</string>
+    <string name="quick_action__ime_ui_mode_clipboard" comment="Please mind the limited available space for the quick action strings">Zwischenablage</string>
+    <string name="quick_action__ime_ui_mode_clipboard__tooltip">Zwischenablage öffnen</string>
+    <string name="quick_action__ime_ui_mode_media" comment="Please mind the limited available space for the quick action strings">Emojis</string>
+    <string name="quick_action__ime_ui_mode_media__tooltip">Emojis öffnen</string>
+    <string name="quick_action__language_switch" comment="Please mind the limited available space for the quick action strings">Sprache wechseln</string>
+    <string name="quick_action__language_switch__tooltip">Zur nächsten Sprache wechseln</string>
+    <string name="quick_action__settings" comment="Please mind the limited available space for the quick action strings">Einstellungen</string>
+    <string name="quick_action__settings__tooltip">Einstellungen öffnen</string>
+    <string name="quick_action__undo" comment="Please mind the limited available space for the quick action strings">Rückgängig</string>
+    <string name="quick_action__undo__tooltip">Letzte Eingabe rückgängig machen</string>
+    <string name="quick_action__redo" comment="Please mind the limited available space for the quick action strings">Wiederholen</string>
+    <string name="quick_action__redo__tooltip">Rückgängig gemachte Eingabe wiederholen</string>
+    <string name="quick_action__toggle_actions_overflow" comment="Please mind the limited available space for the quick action strings">Mehr</string>
+    <string name="quick_action__toggle_actions_overflow__tooltip">Weitere Aktionen ein- oder ausblenden</string>
+    <string name="quick_action__toggle_incognito_mode" comment="Please mind the limited available space for the quick action strings">Inkognito</string>
+    <string name="quick_action__toggle_incognito_mode__tooltip">Inkognito-Modus ein- oder ausschalten</string>
+    <string name="quick_action__toggle_autocorrect" comment="Please mind the limited available space for the quick action strings">Korrektur</string>
+    <string name="quick_action__toggle_autocorrect__tooltip">Rechtschreibkorrektur ein- oder ausschalten</string>
+    <string name="quick_action__voice_input" comment="Please mind the limited available space for the quick action strings">Diktieren</string>
+    <string name="quick_action__voice_input__tooltip" comment="IME stands for Input Method Editor and is indirectly equivalent to 'keyboard'.">Diktat starten oder beenden</string>
+    <string name="quick_action__one_handed_mode" comment="Please mind the limited available space for the quick action strings">Einhandmodus</string>
+    <string name="quick_action__one_handed_mode__tooltip">Einhandmodus ein- oder ausschalten</string>
+    <string name="quick_action__drag_marker" comment="This action is only used as a placeholder in the actions editor drag and drop screen and only visible in debug mode">Ziehmarke</string>
+    <string name="quick_action__drag_marker__tooltip" comment="This action is only used as a placeholder in the actions editor drag and drop screen and only visible in debug mode">Aktuelle Position der Ziehmarke</string>
+    <string name="quick_action__noop" comment="Noop=no operation; this action is only used as a placeholder in the actions editor drag and drop screen">Keine Aktion</string>
+    <string name="quick_action__noop__tooltip" comment="Noop=no operation; this action is only used as a placeholder in the actions editor drag and drop screen">Keine Aktion</string>
+    <string name="quick_actions_overflow__customize_actions_button">Aktionen neu ordnen</string>
+    <string name="quick_actions_editor__header">Reihenfolge der Aktionen anpassen</string>
+    <string name="quick_actions_editor__subheader_sticky_action">Feste Aktion ({n})</string>
+    <string name="quick_actions_editor__subheader_dynamic_actions">Dynamische Aktionen ({n})</string>
+    <string name="quick_actions_editor__subheader_hidden_actions">Ausgeblendete Aktionen ({n})</string>
+    <string name="select_subtype_panel__header">Sprache &amp; Layout wählen</string>
+    <!-- Incognito mode strings -->
+    <string name="incognito_mode__toast_after_enabled">Inkognito-Modus ist eingeschaltet\n\n{app_name} lernt jetzt keine Wörter aus deiner Eingabe</string>
+    <string name="incognito_mode__toast_after_disabled">Inkognito-Modus ist ausgeschaltet</string>
+    <!-- Settings UI strings -->
+    <string name="settings__title" comment="Title of Settings">Einstellungen</string>
+    <string name="settings__preview_keyboard" comment="Hint for try your setup box">Tastatur ausprobieren</string>
+    <string name="settings__help" comment="General label for help buttons in Settings">Hilfe</string>
+    <string name="settings__default" comment="General string which is used when a preference has the default value set">Standard</string>
+    <string name="settings__system_default" comment="General string which is used when a preference has the system default value set">Systemstandard</string>
+    <string name="settings__home__title" comment="Title of the Home screen">Willkommen bei {app_name}</string>
+    <string name="settings__home__ime_not_enabled" comment="Error message shown in Home fragment when FlorisBoard is not enabled in the system">Vokio ist im System nicht aktiviert und kann deshalb nicht als Tastatur ausgewählt werden. Tippe hier, um das zu beheben.</string>
+    <string name="settings__home__ime_not_selected" comment="Warning message shown in Home fragment when FlorisBoard is not selected as the default keyboard">Vokio ist nicht als Standardtastatur ausgewählt. Tippe hier, um das zu beheben.</string>
+    <string name="settings__localization__title" comment="Title of languages and Layout screen">Sprachen &amp; Layouts</string>
+    <string name="settings__localization__display_language_names_in__label" comment="Label of Display language names in preference">Sprachnamen anzeigen in</string>
+    <string name="settings__localization__group_subtypes__label" comment="Label of subtypes group">Sprachen &amp; Layouts</string>
+    <string name="settings__localization__subtype_add_title" comment="Title of subtype dialog when adding a new subtype">Sprache &amp; Layout hinzufügen</string>
+    <string name="settings__localization__language_pack_title" comment="Title of the language pack manager screen for managing installed and custom language packs">Installierte Sprachpakete verwalten</string>
+    <string name="settings__localization__language_pack_summary" comment="Summary of preference item for adding a new language pack">Experimentell: Erweiterungen verwalten, die weitere Sprachen unterstützen (bisher nur formbasierte chinesische Eingabe)</string>
+    <string name="settings__localization__subtype_edit_title" comment="Title of subtype dialog when editing an existing subtype">Sprache &amp; Layout bearbeiten</string>
+    <string name="settings__localization__subtype_locale" comment="Label for locale dropdown in subtype dialog">Primäre Sprache</string>
+    <string name="settings__localization__subtype_popup_mapping" comment="Label for popup mapping dropdown in subtype screen">Zeichenauswahl (langes Drücken)</string>
+    <string name="settings__localization__subtype_characters_layout" comment="Label for layout dropdown in subtype dialog">Buchstabenlayout</string>
+    <string name="settings__localization__subtype_suggestion_provider" comment="Label for suggestion provider dropdown in subtype dialog">Vorschlagsquelle</string>
+    <string name="settings__localization__subtype_symbols_layout" comment="Label for layout dropdown in subtype dialog">Symbollayout 1</string>
+    <string name="settings__localization__subtype_symbols2_layout" comment="Label for layout dropdown in subtype dialog">Symbollayout 2</string>
+    <string name="settings__localization__subtype_composer" comment="Label for composer dropdown in subtype dialog.">Zeichenkombination</string>
+    <string name="settings__localization__subtype_currency_set" comment="Label for currency set dropdown in subtype dialog. 'set' is used as a noun here and can be compared to a group of elements (in this case currency symbols).">Währungszeichen</string>
+    <string name="settings__localization__subtype_numeric_layout" comment="Label for layout dropdown in subtype dialog">Zahlenlayout</string>
+    <string name="settings__localization__subtype_numeric_advanced_layout" comment="Label for layout dropdown in subtype dialog">Zahlenlayout (erweitert)</string>
+    <string name="settings__localization__subtype_numeric_row_layout" comment="Label for layout dropdown in subtype dialog">Layout der Zahlenreihe</string>
+    <string name="settings__localization__subtype_phone_layout" comment="Label for layout dropdown in subtype dialog">Telefonlayout 1</string>
+    <string name="settings__localization__subtype_phone2_layout" comment="Label for layout dropdown in subtype dialog">Telefonlayout 2</string>
+    <string name="settings__localization__subtype_select_locale" comment="Subtype select language title">Sprache auswählen</string>
+    <string name="settings__localization__subtype_search_locale_placeholder" comment="Subtype search language placeholder">Sprache suchen</string>
+    <string name="settings__localization__subtype_search_locale_not_found" comment="Subtype search language not found">Keine Sprache gefunden, die zu „{search_term}“ passt.</string>
+    <string name="settings__localization__subtype_select_placeholder" comment="Subtype dialog select value placeholder (&amp;#8210; is a hyphen character)">&#8210; wählen &#8210;</string>
+    <string name="settings__localization__subtype_summary" comment="Subtype summary">{characters_name} / {symbols_name} / {currency_set_name}</string>
+    <string name="settings__localization__suggested_subtype_presets" comment="Suggested presets title">Vorschläge für Sprache &amp; Layout</string>
+    <string name="settings__localization__suggested_subtype_presets_none_found" comment="Suggested presets none found">Keine Vorschläge verfügbar. Über die Schaltfläche unten siehst du alle Voreinstellungen.</string>
+    <string name="settings__localization__subtype_presets" comment="Subtype presets dialog title">Voreinstellungen für Sprache &amp; Layout</string>
+    <string name="settings__localization__subtype_presets_view_all" comment="View all presets button">Alle anzeigen</string>
+    <string name="settings__localization__subtype_no_subtypes_configured_warning" comment="Warning message that no subtype has been defined">Es ist noch keine Sprache mit Layout eingerichtet. Bis dahin wird Englisch/QWERTY verwendet.</string>
+    <string name="settings__localization__subtype_error_already_exists" comment="Error message shown in subtype dialog when a subtype to add already exists">Diese Kombination aus Sprache und Layout gibt es schon.</string>
+    <string name="settings__localization__subtype_error_fields_no_value" comment="Error message shown in subtype editor if at least one field is set to '- select -' (means no value specified)">In mindestens einem Feld ist kein Wert ausgewählt. Bitte wähle für jedes Feld einen Wert.</string>
+    <string name="settings__localization__subtype_error_layout_not_installed" comment="Error message shown in subtype list when a layout is not installed, where %s will be replaced by the layout ID">{layout_id} (nicht installiert)</string>
+    <string name="settings__localization__group_layouts__label" comment="Label of layouts group">Layouts</string>
+    <string name="settings__localization__subtype_delete_confirmation_title" comment="Title of the subtype delete confirmation dialog">Löschen bestätigen</string>
+    <string name="settings__localization__subtype_delete_confirmation_warning" comment="Warning message in the confirmation dialog to confirm the user's intent to delete">Möchtest du diese Sprache mit ihrem Layout wirklich löschen?</string>
+    <string name="settings__theme__title" comment="Title of the Theme screen">Tastaturdesign</string>
+    <string name="pref__theme__mode__label" comment="Label of the theme mode preference">Design-Modus</string>
+    <string name="pref__theme__sunrise_time__label" comment="Label of the sunrise time preference">Sonnenaufgang</string>
+    <string name="pref__theme__sunset_time__label" comment="Label of the sunset time preference">Sonnenuntergang</string>
+    <string name="pref__theme__day" comment="Label of the day group (day means light theme)">Helles Design</string>
+    <string name="pref__theme__night" comment="Label of the night group (night means dark theme)">Dunkles Design</string>
+    <string name="pref__theme__theme_accent_color__label" comment="Label of accent color preference in Theme">Akzentfarbe (dynamische Designs)</string>
+    <string name="settings__theme_manager__title_manage" comment="Title of the theme manager screen for managing installed and custom themes">Installierte Designs verwalten</string>
+    <string name="pref__theme__source_assets" comment="Label for the theme source field">Mitgelieferte App-Ressourcen</string>
+    <string name="pref__theme__source_internal" comment="Label for the theme source field">Interner Speicher</string>
+    <string name="pref__theme__source_external" comment="Label for the theme source field">Externer Anbieter</string>
+    <string name="settings__theme_manager__title_day" comment="Title of the theme manager screen for day theme selection">Helles Design auswählen</string>
+    <string name="settings__theme_manager__title_night" comment="Title of the theme manager screen for night theme selection">Dunkles Design auswählen</string>
+    <string name="settings__theme_editor__fine_tune__title">Editoreinstellungen</string>
+    <string name="settings__theme_editor__fine_tune__level">Bearbeitungsstufe</string>
+    <string name="settings__theme_editor__fine_tune__color_representation">Farbdarstellung</string>
+    <string name="settings__theme_editor__fine_tune__display_kbd_after_dialogs">Tastatur nach Dialogen anzeigen</string>
+    <string name="settings__theme_editor__add_rule">Regel hinzufügen</string>
+    <string name="settings__theme_editor__edit_rule">Regel bearbeiten</string>
+    <string name="settings__theme_editor__no_rules_defined">Für dieses Stylesheet sind keine Regeln definiert. Füge eine Regel hinzu, um es anzupassen.</string>
+    <string name="settings__theme_editor__rule_already_exists">Diese Regel ist bereits definiert.</string>
+    <string name="settings__theme_editor__rule_name">Element / Annotation</string>
+    <string name="settings__theme_editor__rule_codes">Ziel-Tastencodes</string>
+    <string name="settings__theme_editor__rule_groups">Gruppen</string>
+    <string name="settings__theme_editor__rule_modes">Zielmodi (Ebenen)</string>
+    <string name="settings__theme_editor__rule_shift_states">Ziel-Umschaltzustände</string>
+    <string name="settings__theme_editor__rule_selectors">Selektoren</string>
+    <string name="settings__theme_editor__add_code">Tastencode hinzufügen</string>
+    <string name="settings__theme_editor__edit_code">Tastencode bearbeiten</string>
+    <string name="settings__theme_editor__no_codes_defined">Regel auf alle Zielelemente anwenden.</string>
+    <string name="settings__theme_editor__no_enum_value_to_add_anymore">Alle möglichen Werte wurden hinzugefügt.</string>
+    <string name="settings__theme_editor__code_already_exists">Dieser Tastencode ist bereits definiert.</string>
+    <string name="settings__theme_editor__code_invalid">Dieser Tastencode ist ungültig. Er muss für Zeichen zwischen {c_min} und {c_max} oder für interne Sondertasten zwischen {i_min} und {i_max} liegen.</string>
+    <string name="settings__theme_editor__code_help_text">Alternativ helfen dir die folgenden Links, den passenden Tastencode zu finden:</string>
+    <string name="settings__theme_editor__code_placeholder">Code</string>
+    <string name="settings__theme_editor__code_recording_help_text">Um den Code einer Taste zu ermitteln, nutze die Schaltfläche neben dem Code-Eingabefeld. Ist sie aktiv, zeichnet sie den nächsten Tastendruck auf und trägt den Code in das Eingabefeld ein.</string>
+    <string name="settings__theme_editor__code_recording_started">Tastencode-Aufnahme gestartet</string>
+    <string name="settings__theme_editor__code_recording_stopped">Tastencode-Aufnahme beendet</string>
+    <string name="settings__theme_editor__code_recording_requires_default_ime_floris">{app_name} muss die Standardtastatur sein, um einen Tastencode aufzunehmen</string>
+    <string name="settings__theme_editor__code_recording_placeholder">Aufnahme läuft …</string>
+    <string name="settings__theme_editor__add_property">Eigenschaft hinzufügen</string>
+    <string name="settings__theme_editor__edit_property">Eigenschaft bearbeiten</string>
+    <string name="settings__theme_editor__property_already_exists">In dieser Regel gibt es bereits eine Eigenschaft mit diesem Namen.</string>
+    <string name="settings__theme_editor__property_name">Eigenschaftsname</string>
+    <string name="settings__theme_editor__property_value">Eigenschaftswert</string>
+    <string name="settings__theme_editor__property_value_shape_apply_for_all_corners">Auf alle Ecken anwenden</string>
+    <string name="settings__theme_editor__property_value_color_dialog_title">Farbwert bearbeiten</string>
+    <string name="settings__theme_editor__file_selector_dialog_title">Datei auswählen</string>
+    <string name="settings__theme_editor__file_selector_no_files_text">Zu dieser Erweiterung wurden noch keine Dateien hinzugefügt. Nutze „{action_title}“ auf der vorherigen Seite, um Dateien zu importieren.</string>
+    <string name="settings__theme_editor__component_meta_is_night_theme">Dunkles Design</string>
+    <string name="settings__theme_editor__component_meta_is_borderless">Randlos</string>
+    <string name="settings__theme_editor__component_meta_stylesheet_path">Stylesheet-Pfad</string>
+    <string name="settings__theme_editor__component_meta_material_you__title">Material You</string>
+    <string name="settings__theme_editor__stylesheet_error_title">Stylesheet-Fehler</string>
+    <string name="settings__theme_editor__stylesheet_error_description">{app_name} kann versuchen, das Stylesheet nachsichtig zu laden: fehlende Schemata und Regeln ergänzen sowie ungültige Regeln, Eigenschaften oder Werte entfernen. Soll {app_name} diese Änderungen vornehmen?</string>
+    <string name="settings__theme_editor__component_meta_material_you__palette_style">Palettenstil</string>
+    <string name="settings__theme_editor__component_meta_material_you__color_contrast">Farbkontrast</string>
+    <string name="settings__theme_editor__component_meta_material_you__spec_version">Spezifikationsversion</string>
+    <string name="snygg__rule_annotation__defines">Variablen</string>
+    <string name="snygg__rule_annotation__defines_description">Lege in dieser Regel Variablen fest, um häufig verwendete Farben oder Größen im Stylesheet wiederzuverwenden.</string>
+    <string name="snygg__rule_annotation__font">Schriftart</string>
+    <string name="snygg__rule_annotation__font_name">Schriftname</string>
+    <string name="snygg__rule_element__root">Wurzel</string>
+    <string name="snygg__rule_element__window">Fenster</string>
+    <string name="snygg__rule_element__key">Taste</string>
+    <string name="snygg__rule_element__key_hint">Tastenhinweis</string>
+    <string name="snygg__rule_element__key_popup_box">Tastenvorschau: Rahmen</string>
+    <string name="snygg__rule_element__key_popup_element">Tastenvorschau: Element</string>
+    <string name="snygg__rule_element__key_popup_extended_indicator">Tastenvorschau: Anzeige weiterer Zeichen</string>
+    <string name="snygg__rule_element__clipboard_header">Zwischenablage: Kopfzeile</string>
+    <string name="snygg__rule_element__clipboard_header_button">Zwischenablage: Schaltfläche der Kopfzeile</string>
+    <string name="snygg__rule_element__clipboard_header_text">Zwischenablage: Text der Kopfzeile</string>
+    <string name="snygg__rule_element__clipboard_subheader">Zwischenablage: Zwischenüberschrift</string>
+    <string name="snygg__rule_element__clipboard_content">Zwischenablage: Inhalt</string>
+    <string name="snygg__rule_element__clipboard_filter_row">Zwischenablage: Filterzeile</string>
+    <string name="snygg__rule_element__clipboard_filter_chip">Zwischenablage: Filter</string>
+    <string name="snygg__rule_element__clipboard_filter_chip_icon">Zwischenablage: Symbol des Filters</string>
+    <string name="snygg__rule_element__clipboard_filter_chip_text">Zwischenablage: Text des Filters</string>
+    <string name="snygg__rule_element__clipboard_grid">Zwischenablage: Raster</string>
+    <string name="snygg__rule_element__clipboard_item">Zwischenablage: Eintrag</string>
+    <string name="snygg__rule_element__clipboard_item_description">Zwischenablage: Beschreibung des Eintrags</string>
+    <string name="snygg__rule_element__clipboard_item_popup">Zwischenablage: Menü des Eintrags</string>
+    <string name="snygg__rule_element__clipboard_item_timestamp">Zwischenablage: Zeitangabe des Eintrags</string>
+    <string name="snygg__rule_element__clipboard_item_actions">Zwischenablage: Aktionen des Eintrags</string>
+    <string name="snygg__rule_element__clipboard_item_action">Zwischenablage: Aktion des Eintrags</string>
+    <string name="snygg__rule_element__clipboard_item_action_icon">Zwischenablage: Symbol der Eintragsaktion</string>
+    <string name="snygg__rule_element__clipboard_item_action_text">Zwischenablage: Text der Eintragsaktion</string>
+    <string name="snygg__rule_element__clipboard_clear_all_dialog">Zwischenablage: Dialog „Verlauf leeren“</string>
+    <string name="snygg__rule_element__clipboard_clear_all_dialog_message">Zwischenablage: Text im Dialog „Verlauf leeren“</string>
+    <string name="snygg__rule_element__clipboard_clear_all_dialog_buttons">Zwischenablage: Schaltflächenzeile im Dialog „Verlauf leeren“</string>
+    <string name="snygg__rule_element__clipboard_clear_all_dialog_button">Zwischenablage: Schaltfläche im Dialog „Verlauf leeren“</string>
+    <string name="snygg__rule_element__clipboard_history_disabled_title">Zwischenablage: Titel bei ausgeschaltetem Verlauf</string>
+    <string name="snygg__rule_element__clipboard_history_disabled_message">Zwischenablage: Hinweis bei ausgeschaltetem Verlauf</string>
+    <string name="snygg__rule_element__clipboard_history_disabled_button">Zwischenablage: Schaltfläche bei ausgeschaltetem Verlauf</string>
+    <string name="snygg__rule_element__clipboard_history_locked_title">Zwischenablage: Titel bei gesperrtem Gerät</string>
+    <string name="snygg__rule_element__clipboard_history_locked_message">Zwischenablage: Hinweis bei gesperrtem Gerät</string>
+    <string name="snygg__rule_element__extracted_landscape_input_layout">Vollbild-Eingabe: Bereich</string>
+    <string name="snygg__rule_element__extracted_landscape_input_field">Vollbild-Eingabe: Eingabefeld</string>
+    <string name="snygg__rule_element__extracted_landscape_input_action">Vollbild-Eingabe: Aktionsschaltfläche</string>
+    <string name="snygg__rule_element__glide_trail">Wischspur</string>
+    <string name="snygg__rule_element__incognito_mode_indicator">Inkognito-Zeichen</string>
+    <string name="snygg__rule_element__inline_autofill_chip">Vorschlag zum automatischen Ausfüllen</string>
+    <string name="snygg__rule_element__media">Emoji-Ansicht</string>
+    <string name="snygg__rule_element__media_emoji_subheader">Emoji-Ansicht: Zwischenüberschrift</string>
+    <string name="snygg__rule_element__media_emoji_key">Emoji-Ansicht: Emoji-Taste</string>
+    <string name="snygg__rule_element__media_emoji_key_popup_box">Emoji-Ansicht: Rahmen der Tastenvorschau</string>
+    <string name="snygg__rule_element__media_emoji_key_popup_element">Emoji-Ansicht: Element der Tastenvorschau</string>
+    <string name="snygg__rule_element__media_emoji_key_popup_extended_indicator">Emoji-Ansicht: Anzeige weiterer Varianten</string>
+    <string name="snygg__rule_element__media_emoji_tab">Emoji-Ansicht: Kategorie-Tab</string>
+    <string name="snygg__rule_element__media_bottom_row">Emoji-Ansicht: untere Zeile</string>
+    <string name="snygg__rule_element__media_bottom_row_button">Emoji-Ansicht: Schaltfläche der unteren Zeile</string>
+    <string name="snygg__rule_element__one_handed_panel">Einhandmodus: Seitenleiste</string>
+    <string name="snygg__rule_element__one_handed_panel_button">Einhandmodus: Schaltfläche</string>
+    <string name="snygg__rule_element__smartbar">Aktionsleiste</string>
+    <string name="snygg__rule_element__smartbar_shared_actions_row">Aktionsleiste: gemeinsame Aktionszeile</string>
+    <string name="snygg__rule_element__smartbar_shared_actions_toggle">Aktionsleiste: Umschalter der gemeinsamen Aktionszeile</string>
+    <string name="snygg__rule_element__smartbar_extended_actions_row">Aktionsleiste: erweiterte Aktionszeile</string>
+    <string name="snygg__rule_element__smartbar_extended_actions_toggle">Aktionsleiste: Umschalter der erweiterten Aktionszeile</string>
+    <string name="snygg__rule_element__smartbar_action_key">Aktionsleiste: Aktionstaste</string>
+    <string name="snygg__rule_element__smartbar_action_tile">Schreibwerkzeuge: Aktionskachel</string>
+    <string name="snygg__rule_element__smartbar_action_tile_icon">Schreibwerkzeuge: Symbol der Aktionskachel</string>
+    <string name="snygg__rule_element__smartbar_action_tile_text">Schreibwerkzeuge: Text der Aktionskachel</string>
+    <string name="snygg__rule_element__smartbar_actions_overflow">Schreibwerkzeuge: Bereich</string>
+    <string name="snygg__rule_element__smartbar_actions_overflow_customize_button">Schreibwerkzeuge: Schaltfläche „Aktionen neu ordnen“</string>
+    <string name="snygg__rule_element__smartbar_actions_editor">Aktionen neu ordnen: Bereich</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_header">Aktionen neu ordnen: Kopfzeile</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_header_button">Aktionen neu ordnen: Schaltfläche der Kopfzeile</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_subheader">Aktionen neu ordnen: Zwischenüberschrift</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_tile_grid">Aktionen neu ordnen: Kachelraster</string>
+    <string name="snygg__rule_element__smartbar_actions_editor_tile">Aktionen neu ordnen: Kachel</string>
+    <string name="snygg__rule_element__smartbar_candidates_row">Vorschlagszeile</string>
+    <string name="snygg__rule_element__smartbar_candidate_word">Vorschlagszeile: Wortvorschlag</string>
+    <string name="snygg__rule_element__smartbar_candidate_word_text">Vorschlagszeile: Text des Wortvorschlags</string>
+    <string name="snygg__rule_element__smartbar_candidate_word_secondary_text">Vorschlagszeile: Zweittext des Wortvorschlags</string>
+    <string name="snygg__rule_element__smartbar_candidate_clip">Vorschlagszeile: Vorschlag aus der Zwischenablage</string>
+    <string name="snygg__rule_element__smartbar_candidate_clip_icon">Vorschlagszeile: Symbol des Zwischenablage-Vorschlags</string>
+    <string name="snygg__rule_element__smartbar_candidate_clip_text">Vorschlagszeile: Text des Zwischenablage-Vorschlags</string>
+    <string name="snygg__rule_element__smartbar_candidate_spacer">Vorschlagszeile: Trenner</string>
+    <string name="snygg__rule_element__subtype_panel">Auswahl Sprache &amp; Layout</string>
+    <string name="snygg__rule_element__subtype_panel_header">Auswahl Sprache &amp; Layout: Kopfzeile</string>
+    <string name="snygg__rule_element__subtype_panel_list">Auswahl Sprache &amp; Layout: Liste</string>
+    <string name="snygg__rule_element__subtype_panel_list_item">Auswahl Sprache &amp; Layout: Listeneintrag</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_icon_leading">Auswahl Sprache &amp; Layout: Symbol vor dem Listeneintrag</string>
+    <string name="snygg__rule_element__subtype_panel_list_item_text">Auswahl Sprache &amp; Layout: Text des Listeneintrags</string>
+    <string name="snygg__rule_selector__pressed">Gedrückt</string>
+    <string name="snygg__rule_selector__focus">Fokussiert</string>
+    <string name="snygg__rule_selector__hover">Hover (Zeiger darüber)</string>
+    <string name="snygg__rule_selector__disabled">Deaktiviert</string>
+    <string name="snygg__property_name__background">Hintergrund</string>
+    <string name="snygg__property_name__foreground">Vordergrund</string>
+    <string name="snygg__property_name__background_image">Hintergrundbild</string>
+    <string name="snygg__property_name__content_scale">Skalierung des Inhalts</string>
+    <string name="snygg__property_name__border_color">Rahmenfarbe</string>
+    <string name="snygg__property_name__border_style">Rahmenstil</string>
+    <string name="snygg__property_name__border_width">Rahmenbreite</string>
+    <string name="snygg__property_name__font_family">Schriftart</string>
+    <string name="snygg__property_name__font_size">Schriftgröße</string>
+    <string name="snygg__property_name__font_style">Schriftstil</string>
+    <string name="snygg__property_name__font_weight">Schriftstärke</string>
+    <string name="snygg__property_name__letter_spacing">Zeichenabstand</string>
+    <string name="snygg__property_name__line_height">Zeilenhöhe</string>
+    <string name="snygg__property_name__margin">Außenabstand</string>
+    <string name="snygg__property_name__padding">Innenabstand</string>
+    <string name="snygg__property_name__shadow_color">Schattenfarbe</string>
+    <string name="snygg__property_name__shadow_elevation">Schattenhöhe</string>
+    <string name="snygg__property_name__shape">Form</string>
+    <string name="snygg__property_name__clip">Beschneiden</string>
+    <string name="snygg__property_name__src">Quelle</string>
+    <string name="snygg__property_name__text_align">Textausrichtung</string>
+    <string name="snygg__property_name__text_decoration_line">Textauszeichnung (Linie)</string>
+    <string name="snygg__property_name__text_max_lines">Maximale Zeilenzahl</string>
+    <string name="snygg__property_name__text_overflow">Textüberlauf</string>
+    <string name="snygg__property_name__var_primary">Primärfarbe</string>
+    <string name="snygg__property_name__var_primary_variant">Primärfarbe (Variante)</string>
+    <string name="snygg__property_name__var_secondary">Sekundärfarbe</string>
+    <string name="snygg__property_name__var_secondary_variant">Sekundärfarbe (Variante)</string>
+    <string name="snygg__property_name__var_background">Gemeinsamer Hintergrund</string>
+    <string name="snygg__property_name__var_surface">Gemeinsame Oberfläche</string>
+    <string name="snygg__property_name__var_surface_variant">Gemeinsame Oberfläche (Variante)</string>
+    <string name="snygg__property_name__var_on_primary">Vordergrund auf Primärfarbe</string>
+    <string name="snygg__property_name__var_on_secondary">Vordergrund auf Sekundärfarbe</string>
+    <string name="snygg__property_name__var_on_background">Vordergrund auf Hintergrund</string>
+    <string name="snygg__property_name__var_on_surface">Vordergrund auf Oberfläche</string>
+    <string name="snygg__property_name__var_on_surface_variant">Vordergrund auf Oberfläche (Variante)</string>
+    <string name="snygg__property_name__var_shape">Gemeinsame Form</string>
+    <string name="snygg__property_name__var_shape_variant">Gemeinsame Form (Variante)</string>
+    <string name="snygg__property_value__explicit_inherit">Erben</string>
+    <string name="snygg__property_value__defined_var">Verweis auf Variable</string>
+    <string name="snygg__property_value__yes">Ja</string>
+    <string name="snygg__property_value__no">Nein</string>
+    <string name="snygg__property_value__solid_color">Einfarbig</string>
+    <string name="snygg__property_value__material_you_light_color">Material-You-Farbe (hell)</string>
+    <string name="snygg__property_value__material_you_dark_color">Material-You-Farbe (dunkel)</string>
+    <string name="snygg__property_value__font_family_generic">Schriftart (generisch)</string>
+    <string name="snygg__property_value__font_family_custom">Schriftart (eigene)</string>
+    <string name="snygg__property_value__font_style">Schriftstil</string>
+    <string name="snygg__property_value__font_weight">Schriftstärke</string>
+    <string name="snygg__property_value__padding">Innen- oder Außenabstand</string>
+    <string name="snygg__property_value__rectangle_shape">Rechteck</string>
+    <string name="snygg__property_value__circle_shape">Kreis</string>
+    <string name="snygg__property_value__cut_corner_shape_dp">Abgeschrägte Ecken (dp)</string>
+    <string name="snygg__property_value__cut_corner_shape_percent">Abgeschrägte Ecken (%)</string>
+    <string name="snygg__property_value__rounded_corner_shape_dp">Abgerundete Ecken (dp)</string>
+    <string name="snygg__property_value__rounded_corner_shape_percent">Abgerundete Ecken (%)</string>
+    <string name="snygg__property_value__dp_size">Größe (dp)</string>
+    <string name="snygg__property_value__sp_size">Größe (sp)</string>
+    <string name="snygg__property_value__percentage_size">Größe (%)</string>
+    <string name="snygg__property_value__content_scale">Skalierung des Inhalts</string>
+    <string name="snygg__property_value__text_align">Textausrichtung</string>
+    <string name="snygg__property_value__text_decoration_line">Textauszeichnung (Linie)</string>
+    <string name="snygg__property_value__text_max_lines">Maximale Zeilenzahl</string>
+    <string name="snygg__property_value__text_overflow">Textüberlauf</string>
+    <string name="snygg__property_value__uri">URI-Verweis</string>
+    <string name="settings__input_feedback__title" comment="Title of Input Feedback screen">Ton &amp; Vibration</string>
+    <string name="pref__input_feedback__group_audio__label" comment="Preference group title">Tastentöne</string>
+    <string name="pref__input_feedback__audio_enabled__label" comment="Preference title">Tastentöne aktivieren</string>
+    <string name="pref__input_feedback__audio_enabled__summary_disabled" comment="Preference summary">Nie Töne bei Eingaben abspielen, unabhängig von den Systemeinstellungen</string>
+    <string name="pref__input_feedback__audio_volume__label" comment="Preference title">Lautstärke</string>
+    <string name="pref__input_feedback__audio_feat_key_press__label" comment="Preference title">Ton bei Tastendruck</string>
+    <string name="pref__input_feedback__audio_feat_key_long_press__label" comment="Preference title">Ton bei langem Tastendruck</string>
+    <string name="pref__input_feedback__audio_feat_key_repeated_action__label" comment="Preference title">Ton bei Tastenwiederholung</string>
+    <string name="pref__input_feedback__audio_feat_gesture_swipe__label" comment="Preference title">Ton bei Wischgesten</string>
+    <string name="pref__input_feedback__audio_feat_gesture_moving_swipe__label" comment="Preference title">Ton bei laufenden Wischgesten</string>
+    <string name="pref__input_feedback__group_haptic__label" comment="Preference group title">Vibration</string>
+    <string name="pref__input_feedback__haptic_enabled__label" comment="Preference title">Vibration aktivieren</string>
+    <string name="pref__input_feedback__haptic_enabled__summary_disabled" comment="Preference summary">Nie bei Eingaben vibrieren, unabhängig von den Systemeinstellungen</string>
+    <string name="pref__input_feedback__haptic_vibration_mode__label" comment="Preference title">Vibrationsmodus</string>
+    <string name="pref__input_feedback__haptic_vibration_duration__label" comment="Preference title">Vibrationsdauer</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__label" comment="Preference title">Vibrationsstärke</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_vibrator" comment="Preference summary">Diese Funktion braucht einen Vibrationsmotor, der auf diesem Gerät offenbar fehlt</string>
+    <string name="pref__input_feedback__haptic_vibration_strength__summary_no_amplitude_ctrl" comment="Preference summary">Diese Funktion braucht Hardware, die die Vibrationsstärke steuern kann; sie fehlt auf diesem Gerät</string>
+    <string name="pref__input_feedback__haptic_feat_key_press__label" comment="Preference title">Vibration bei Tastendruck</string>
+    <string name="pref__input_feedback__haptic_feat_key_long_press__label" comment="Preference title">Vibration bei langem Tastendruck</string>
+    <string name="pref__input_feedback__haptic_feat_key_repeated_action__label" comment="Preference title">Vibration bei Tastenwiederholung</string>
+    <string name="pref__input_feedback__haptic_feat_gesture_swipe__label" comment="Preference title">Vibration bei Wischgesten</string>
+    <string name="pref__input_feedback__haptic_feat_gesture_moving_swipe__label" comment="Preference title">Vibration bei laufenden Wischgesten</string>
+    <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">z. B. Tasten, Schaltflächen, Emoji-Tabs</string>
+    <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">z. B. Zeichenauswahl</string>
+    <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">z. B. Löschtaste</string>
+    <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">noch ohne Funktion</string>
+    <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">z. B. Cursor durch Wischen verschieben</string>
+    <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Tasten &amp; Größe</string>
+    <string name="pref__keyboard__number_row__label" comment="Preference title">Zahlenreihe</string>
+    <string name="pref__keyboard__number_row__summary" comment="Preference summary">Zahlenreihe über den Buchstaben anzeigen</string>
+    <string name="pref__keyboard__hinted_number_row_mode__label" comment="Preference title">Zahlen als Zweitbelegung</string>
+    <string name="pref__keyboard__hinted_symbols_mode__label" comment="Preference title">Symbole als Zweitbelegung</string>
+    <string name="pref__keyboard__utility_key_enabled__label" comment="Preference title">Zusatztaste anzeigen</string>
+    <string name="pref__keyboard__utility_key_enabled__summary" comment="Preference summary">Zeigt eine einstellbare Zusatztaste neben der Leertaste</string>
+    <string name="pref__keyboard__utility_key_action__label" comment="Preference title">Aktion der Zusatztaste</string>
+    <string name="pref__keyboard__space_bar_mode__label" comment="Preference title">Beschriftung der Leertaste</string>
+    <string name="pref__keyboard__capitalization_behavior__label" comment="Preference title">Verhalten der Umschalttaste</string>
+    <string name="pref__keyboard__font_size_multiplier__label" comment="Preference title">Schriftgröße</string>
+    <string name="pref__keyboard__group_layout__label" comment="Preference group title">Layout</string>
+    <string name="pref__keyboard__one_handed_mode__label" comment="Preference title">Einhandmodus</string>
+    <string name="pref__keyboard__one_handed_mode_scale_factor__label" comment="Preference title">Tastaturbreite im Einhandmodus</string>
+    <string name="pref__keyboard__landscape_input_ui_mode__label" comment="Preference value">Vollbild-Eingabe im Querformat</string>
+    <string name="pref__keyboard__height_factor__label" comment="Preference title">Tastaturhöhe</string>
+    <string name="pref__keyboard__key_spacing__label" comment="Preference title">Tastenabstand</string>
+    <string name="pref__keyboard__bottom_offset__label" comment="Preference title">Abstand zum unteren Rand</string>
+    <string name="pref__keyboard__group_keypress__label" comment="Preference group title">Tastendruck</string>
+    <string name="pref__keyboard__popup_enabled__label" comment="Preference title">Tastenvorschau</string>
+    <string name="pref__keyboard__popup_enabled__summary" comment="Preference summary">Vorschau beim Tastendruck anzeigen</string>
+    <string name="pref__keyboard__merge_hint_popups_enabled__label" comment="Preference title">Symbole in der Zeichenauswahl</string>
+    <string name="pref__keyboard__merge_hint_popups_enabled__summary" comment="Preference summary">Ergänzt die Akzent-Auswahl bei langem Drücken um die Symbole des Standardlayouts</string>
+    <string name="pref__keyboard__long_press_delay__label" comment="Preference title">Verzögerung bei langem Tastendruck</string>
+    <string name="pref__keyboard__space_bar_switches_to_characters__label" comment="Preference title">Leertaste wechselt zurück zu Buchstaben</string>
+    <string name="pref__keyboard__space_bar_switches_to_characters__summary" comment="Preference summary">Leertaste wechselt aus der Symbol- oder Zahlenansicht zurück zur Buchstabenansicht</string>
+    <string name="pref__keyboard__incognito_indicator__label" comment="Preference title">Inkognito-Zeichen</string>
+    <!-- Smartbar strings -->
+    <string name="settings__smartbar__title" comment="Title of Smartbar screen">Aktionsleiste</string>
+    <string name="pref__smartbar__enabled__label" comment="Preference title">Vorschlagszeile anzeigen</string>
+    <string name="pref__smartbar__enabled__summary" comment="Preference summary">Eigene Zeile für Wortvorschläge über den Tasten</string>
+    <string name="pref__smartbar__layout__label" comment="Preference title">Aufbau</string>
+    <string name="pref__smartbar__group_layout_specific__label" comment="Preference group title">Einstellungen zum Aufbau</string>
+    <string name="pref__smartbar__flip_toggles__label" comment="Preference title">Umschalter tauschen</string>
+    <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Vertauscht die Umschalter der Aktionszeilen</string>
+    <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Automatisch aus- und einklappen</string>
+    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Klappt die gemeinsame Aktionszeile je nach Zustand automatisch aus oder ein</string>
+    <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Platzierung der Aktionszeile</string>
+    <!-- Typing strings -->
+    <string name="settings__typing__title" comment="Title of Typing screen">Tippen</string>
+    <string name="pref__suggestion__title" comment="Preference group title">Vorschläge</string>
+    <string name="pref__suggestion__enabled__label" comment="Preference title">Vorschläge anzeigen</string>
+    <string name="pref__suggestion__enabled__summary" comment="Preference summary">Zeigt dir Vorschläge, während du tippst</string>
+    <string name="pref__suggestion__display_mode__label" comment="Preference title">Darstellung der Vorschläge</string>
+    <string name="pref__suggestion__block_possibly_offensive__label" comment="Preference title">Möglicherweise anstößige Wörter ausblenden</string>
+    <string name="pref__suggestion__block_possibly_offensive__summary" comment="Preference summary">Schlägt möglicherweise anstößige Wörter beim Tippen nicht vor</string>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__summary" comment="Preference summary">Vorschläge von Autofill-Diensten in der Vorschlagszeile anzeigen</string>
+    <string name="pref__suggestion__incognito_mode__label" comment="Label of Incognito mode preference in Typing">Inkognito-Modus</string>
+    <string name="pref__correction__title" comment="Preference group title">Korrekturen</string>
+    <string name="pref__correction__auto_capitalization__label" comment="Preference title">Automatische Großschreibung</string>
+    <string name="pref__correction__auto_capitalization__summary" comment="Preference summary">Wörter je nach Textstelle automatisch großschreiben, z. B. am Satzanfang</string>
+    <string name="pref__correction__auto_space_punctuation__label" comment="Preference title">Leerzeichen nach Satzzeichen</string>
+    <string name="pref__correction__auto_space_punctuation__summary" comment="Preference summary">Nach einem Satzzeichen automatisch ein Leerzeichen einfügen</string>
+    <string name="pref__correction__remember_caps_lock_state__label" comment="Preference title">Feststellung der Umschalttaste merken</string>
+    <string name="pref__correction__remember_caps_lock_state__summary" comment="Preference summary">Die festgestellte Umschalttaste bleibt beim Wechsel in ein anderes Textfeld aktiv</string>
+    <string name="pref__correction__double_space_period__label" comment="Preference title">Punkt durch doppeltes Leerzeichen</string>
+    <string name="pref__correction__double_space_period__summary" comment="Preference summary">Zweimaliges Tippen auf die Leertaste fügt einen Punkt und ein Leerzeichen ein</string>
+    <string name="pref__spelling__title" comment="Preference group title">Rechtschreibung</string>
+    <string name="pref__spelling__active_spellchecker__summary_disabled">Systemweit ausgeschaltet. Falsch geschriebene Wörter werden in Textfeldern nicht rot unterstrichen. Zum Ändern antippen.</string>
+    <string name="pref__spelling__active_spellchecker__summary_none">Kein Dienst für die Rechtschreibprüfung eingestellt. Zum Ändern antippen.</string>
+    <string name="pref__spelling__language_mode__label" comment="Label of Language mode pref">Sprachen</string>
+    <string name="pref__spelling__use_contacts__label" comment="Label of Use contact list pref">Namen aus Kontakten verwenden</string>
+    <string name="pref__spelling__use_contacts__summary" comment="Summary of Use contact list pref">Namen in deiner Kontaktliste nachschlagen</string>
+    <string name="pref__spelling__use_udm_entries__label" comment="Label of Use user dictionary entries pref">Benutzerwörterbücher verwenden</string>
+    <string name="pref__spelling__use_udm_entries__summary" comment="Summary of Use user dictionary entries pref">Einträge in den Benutzerwörterbüchern nachschlagen</string>
+    <string name="settings__dictionary__title" comment="Title of the User dictionaries screen">Benutzerwörterbücher</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__label" comment="Preference title">System-Benutzerwörterbuch aktivieren</string>
+    <string name="pref__dictionary__enable_system_user_dictionary__summary" comment="Preference summary">Wörter vorschlagen, die im System-Benutzerwörterbuch gespeichert sind</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__label" comment="Preference title">System-Benutzerwörterbuch verwalten</string>
+    <string name="pref__dictionary__manage_system_user_dictionary__summary" comment="Preference summary">Einträge im System-Benutzerwörterbuch hinzufügen, ansehen und entfernen</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__label" comment="Preference title">Internes Benutzerwörterbuch aktivieren</string>
+    <string name="pref__dictionary__enable_internal_user_dictionary__summary" comment="Preference summary">Wörter vorschlagen, die im internen Benutzerwörterbuch gespeichert sind</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__label" comment="Preference title">Internes Benutzerwörterbuch verwalten</string>
+    <string name="pref__dictionary__manage_floris_user_dictionary__summary" comment="Preference summary">Einträge im internen Benutzerwörterbuch hinzufügen, ansehen und entfernen</string>
+    <string name="settings__udm__title_floris" comment="Title of the User Dictionary Manager activity for internal">Internes Benutzerwörterbuch</string>
+    <string name="settings__udm__title_system" comment="Title of the User Dictionary Manager activity for system">System-Benutzerwörterbuch</string>
+    <string name="settings__udm__no_words_in_dictionary" comment="String to show if no words are present in the dictionary">Dieses Wörterbuch enthält noch keine Wörter.</string>
+    <string name="settings__udm__word_summary_freq" comment="Summary label for a word entry. The decimal placeholder inserts the frequency for the word it summarizes.">Häufigkeit: {freq}</string>
+    <string name="settings__udm__word_summary_freq_shortcut" comment="Summary label for a word entry. The first placeholder inserts the frequency for the word it summarizes, the second placeholder the shortcut defined.">Häufigkeit: {freq} | Kürzel: {shortcut}</string>
+    <string name="settings__udm__all_languages" comment="Label of the For all languages entry in the language list">Für alle Sprachen</string>
+    <string name="settings__udm__open_system_manager_ui" comment="Label of the Open system manager UI menu option">Android-Wörterbuch öffnen</string>
+    <string name="settings__udm__dictionary_import_success" comment="Message for dictionary import success">Benutzerwörterbuch erfolgreich importiert.</string>
+    <string name="settings__udm__dictionary_export_success" comment="Message for dictionary export success">Benutzerwörterbuch erfolgreich exportiert.</string>
+    <string name="settings__udm__dialog__title_add" comment="Label for the title (when in adding mode) in the user dictionary add/edit dialog">Wort hinzufügen</string>
+    <string name="settings__udm__dialog__title_edit" comment="Label for the title (when in editing mode) in the user dictionary add/edit dialog">Wort bearbeiten</string>
+    <string name="settings__udm__dialog__word_label" comment="Label for the word in the user dictionary add/edit dialog">Wort</string>
+    <string name="settings__udm__dialog__word_error_empty" comment="Error label for the word in the user dictionary add/edit dialog">Bitte ein Wort eingeben</string>
+    <string name="settings__udm__dialog__word_error_invalid" comment="Error label for the word in the user dictionary add/edit dialog">Bitte ein Wort eingeben, das zu {regex} passt</string>
+    <string name="settings__udm__dialog__freq_label" comment="Label for the frequency in the user dictionary add/edit dialog. The two decimal placeholders are the minimum and maximum frequency, both inclusive.">Häufigkeit (zwischen {f_min} und {f_max})</string>
+    <string name="settings__udm__dialog__freq_error_empty" comment="Error label for the frequency in the user dictionary add/edit dialog">Bitte einen Häufigkeitswert eingeben</string>
+    <string name="settings__udm__dialog__freq_error_invalid" comment="Error label for the frequency in the user dictionary add/edit dialog">Bitte eine gültige Zahl innerhalb der angegebenen Grenzen eingeben</string>
+    <string name="settings__udm__dialog__shortcut_label" comment="Label for the shortcut in the user dictionary add/edit dialog">Kürzel (optional)</string>
+    <string name="settings__udm__dialog__shortcut_error_invalid" comment="Error label for the shortcut in the user dictionary add/edit dialog">Bitte ein Kürzel eingeben, das zu {regex} passt</string>
+    <string name="settings__udm__dialog__locale_label" comment="Label for the language code in the user dictionary add/edit dialog">Sprachcode (optional)</string>
+    <string name="settings__udm__dialog__locale_error_invalid" comment="Error label for the language code in the user dictionary add/edit dialog">Dieser Sprachcode hat nicht die erwartete Form. Er muss eine Sprache (wie de), Sprache und Land (wie de_DE) oder Sprache, Land und Schrift (wie de_DE-script) angeben.</string>
+    <string name="settings__gestures__title" comment="Title of Gestures screen">Wischen &amp; Gesten</string>
+    <string name="pref__glide__title" comment="Preference group title">Wischeingabe</string>
+    <string name="pref__glide__enabled__label" comment="Preference title">Wischeingabe aktivieren</string>
+    <string name="pref__glide__enabled__summary" comment="Preference summary">Ein Wort eingeben, indem du mit dem Finger über seine Buchstaben wischst</string>
+    <string name="pref__glide__show_trail__label" comment="Preference title">Wischspur anzeigen</string>
+    <string name="pref__glide__show_trail__summary" comment="Preference summary">Verschwindet nach jedem Wort</string>
+    <string name="pref__glide_trail_fade_duration">Ausblendzeit der Wischspur</string>
+    <string name="pref__glide_preview_refresh_delay">Verzögerung der Vorschau</string>
+    <string name="pref__glide__show_preview">Vorschau während der Wischeingabe anzeigen</string>
+    <string name="pref__glide__immediate_backspace_deletes_word__label">Ganzes Wort löschen</string>
+    <string name="pref__glide__immediate_backspace_deletes_word__summary">Die Löschtaste entfernt direkt nach einer Wischeingabe das ganze Wort</string>
+    <string name="pref__gestures__general_title" comment="Preference group title">Allgemeine Gesten</string>
+    <string name="pref__gestures__space_bar_title" comment="Preference group title">Gesten auf der Leertaste</string>
+    <string name="pref__gestures__other_title" comment="Preference group title">Weitere Gesten und Schwellenwerte</string>
+    <string name="pref__gestures__swipe_up__label" comment="Preference title">Nach oben wischen</string>
+    <string name="pref__gestures__swipe_down__label" comment="Preference title">Nach unten wischen</string>
+    <string name="pref__gestures__swipe_left__label" comment="Preference title">Nach links wischen</string>
+    <string name="pref__gestures__swipe_right__label" comment="Preference title">Nach rechts wischen</string>
+    <string name="pref__gestures__space_bar_swipe_up__label" comment="Preference title">Leertaste nach oben wischen</string>
+    <string name="pref__gestures__space_bar_swipe_left__label" comment="Preference title">Leertaste nach links wischen</string>
+    <string name="pref__gestures__space_bar_swipe_right__label" comment="Preference title">Leertaste nach rechts wischen</string>
+    <string name="pref__gestures__space_bar_long_press__label" comment="Preference title">Leertaste lang drücken</string>
+    <string name="pref__gestures__delete_key_swipe_left__label" comment="Preference title">Löschtaste nach links wischen</string>
+    <string name="pref__gestures__delete_key_long_press__label" comment="Preference title">Löschtaste lang drücken</string>
+    <string name="pref__gestures__swipe_velocity_threshold__label" comment="Preference title">Mindestgeschwindigkeit für Wischgesten</string>
+    <string name="pref__gestures__swipe_distance_threshold__label" comment="Preference title">Mindeststrecke für Wischgesten</string>
+    <string name="settings__other__title" comment="Title of Other settings">Sicherung &amp; Erweitert</string>
+    <string name="pref__other__settings_theme__label" comment="Label of Settings theme preference in Other">App-Design</string>
+    <string name="pref__other__settings_theme__auto_amoled" comment="Possible value of Settings theme preference in Other">Systemstandard (AMOLED)</string>
+    <string name="pref__other__settings_theme__light" comment="Possible value of Settings theme preference in Other">Hell</string>
+    <string name="pref__other__settings_theme__dark" comment="Possible value of Settings theme preference in Other">Dunkel</string>
+    <string name="pref__other__settings_theme__amoled_dark" comment="Possible value of Settings theme preference in Other">Dunkel (AMOLED)</string>
+    <string name="pref__other__settings_accent_color__label" comment="Label of accent color preference in Other">Akzentfarbe der Einstellungen</string>
+    <string name="pref__other__settings_language__label" comment="Label of Settings language preference in Other">Sprache der Tastaturoptionen</string>
+    <string name="pref__other__show_app_icon__label" comment="Label of Show app icon preference in Other">App-Symbol im Startbildschirm anzeigen</string>
+    <string name="pref__other__show_app_icon__summary_atleast_q" comment="Summary of Show app icon preference in Other for Android 10+">Ab Android 10 wegen Systemvorgaben immer eingeschaltet</string>
+    <!-- About UI strings -->
+    <string name="about__title" comment="Title of About activity">Über Vokio &amp; Lizenzen</string>
+    <string name="about__app_icon_content_description" comment="Content description of app icon in About">App-Symbol von Vokio</string>
+    <string name="about__view_licenses" comment="Label of View licenses button in About">Open-Source-Lizenzen</string>
+    <string name="about__view_privacy_policy" comment="Label of View privacy policy button in About">Datenschutzerklärung</string>
+    <string name="about__view_source_code" comment="Label of View source code button in About">Quellcode</string>
+    <string name="about__license__title" comment="Title of Open-source licenses dialog">Open-Source-Lizenzen</string>
+    <string name="about__version__title" comment="Preference title">Version</string>
+    <string name="about__version_copied__title" comment="Title of the toast for copying the version string">Version in die Zwischenablage kopiert</string>
+    <string name="about__version_copied__error" comment="Title of the error toast for copying the version string">Etwas ist schiefgelaufen: {error_message}</string>
+    <string name="about__changelog__title" comment="Preference title">Änderungsprotokoll</string>
+    <string name="about__changelog__summary" comment="Preference summary">Neuerungen</string>
+    <string name="about__repository__title" comment="Preference title">Repository (GitHub)</string>
+    <string name="about__repository__summary" comment="Preference summary">Quellcode, Diskussionen, Fehlermeldungen und Infos</string>
+    <string name="about__privacy_policy__title" comment="Preference title">Datenschutzerklärung</string>
+    <string name="about__privacy_policy__summary" comment="Preference summary">Datenschutzerklärung dieses Projekts</string>
+    <string name="about__project_license__title" comment="Preference title">Lizenz der Tastaturbasis</string>
+    <string name="about__project_license__summary" comment="Preference summary">Die Tastaturbasis FlorisBoard steht unter der Lizenz {license_name}</string>
+    <string name="about__project_license__error_license_text_failed" comment="Error text for license text loading failure">Fehler: Lizenztext konnte nicht geladen werden.\n-&gt; Grund: {error_message}</string>
+    <string name="about__project_license__error_reason_asset_manager_null" comment="Error text if asset manager is null">Asset-Manager-Referenz ist null</string>
+    <string name="about__third_party_licenses__title" comment="Preference title">Drittanbieter-Lizenzen</string>
+    <string name="about__third_party_licenses__summary" comment="Preference summary">Lizenzen der Bibliotheken von Drittanbietern, die in dieser App enthalten sind</string>
+    <!-- Setup UI strings -->
+    <string name="setup__title" comment="Title of Setup">Willkommen</string>
+    <string name="setup__intro_message" comment="Short intro message welcoming new users">Danke, dass du {app_name} nutzt. Diese kurze Einrichtung führt dich durch die Schritte, die nötig sind, um {app_name} auf deinem Gerät zu verwenden.</string>
+    <string name="setup__footer__privacy_policy" comment="Privacy policy label for URL">Datenschutzerklärung</string>
+    <string name="setup__footer__repository" comment="Repository label for URL">Quellcode</string>
+    <string name="setup__enable_ime__title">{app_name} aktivieren</string>
+    <string name="setup__enable_ime__description">Android verlangt, dass jede zusätzliche Tastatur einzeln aktiviert wird, bevor du sie nutzen kannst. Öffne in den Systemeinstellungen <i>Sprachen &amp; Eingabe</i> und aktiviere dort „{app_name}“.</string>
+    <string name="setup__enable_ime__open_settings_btn">Systemeinstellungen öffnen</string>
+    <string name="setup__select_ime__title">{app_name} auswählen</string>
+    <string name="setup__select_ime__description">{app_name} ist jetzt im System aktiviert. Wähle {app_name} in der Tastaturauswahl aus, um die Tastatur zu benutzen.</string>
+    <string name="setup__select_ime__switch_keyboard_btn">Tastatur wechseln</string>
+    <string name="setup__grant_notification_permission__title">Benachrichtigungen für Absturzberichte erlauben</string>
+    <string name="setup__grant_notification_permission__description">Ab Android 13 müssen Apps um Erlaubnis bitten, bevor sie Benachrichtigungen senden. Vokio nutzt sie nur, um nach einem Absturz den Absturzbericht zu öffnen. Du kannst die Berechtigung jederzeit in den Systemeinstellungen ändern.</string>
+    <string name="setup__grant_notification_permission__btn">Berechtigung erteilen</string>
+    <string name="setup__finish_up__title">Abschließen</string>
+    <string name="setup__finish_up__description_p1">{app_name} ist jetzt im System aktiviert und kann von dir angepasst werden.</string>
+    <string name="setup__finish_up__description_p2">Falls dir Probleme, Fehler oder Abstürze begegnen oder du einen Vorschlag hast, findest du das Projekt-Repository auf der Über-Seite.</string>
+    <string name="setup__finish_up__finish_btn">Mit dem Anpassen beginnen</string>
+    <!-- Physical keyboard -->
+    <!-- Back up & Restore -->
+    <string name="backup_and_restore__title">Sichern &amp; Wiederherstellen</string>
+    <string name="backup_and_restore__back_up__title">Daten sichern</string>
+    <string name="backup_and_restore__back_up__summary">Sicherung der Einstellungen und Anpassungen erstellen</string>
+    <string name="backup_and_restore__back_up__destination">Speicherort der Sicherung wählen</string>
+    <string name="backup_and_restore__back_up__destination_file_sys">Lokales Dateisystem</string>
+    <string name="backup_and_restore__back_up__destination_share_intent">Andere App über das Teilen-Menü</string>
+    <string name="backup_and_restore__back_up__files">Auswählen, was gesichert werden soll</string>
+    <string name="backup_and_restore__back_up__files_jetpref_datastore">Einstellungen</string>
+    <string name="backup_and_restore__back_up__files_ime_keyboard">Tastatur-Erweiterungen</string>
+    <string name="backup_and_restore__back_up__files_ime_spelling">Rechtschreib-Erweiterungen / Wörterbücher</string>
+    <string name="backup_and_restore__back_up__files_ime_theme">Design-Erweiterungen</string>
+    <string name="backup_and_restore__back_up__files_clipboard_history">Verlauf der Zwischenablage</string>
+    <string name="backup_and_restore__back_up__files_clipboard_history__clipboard_text_items">Texte</string>
+    <string name="backup_and_restore__back_up__files_clipboard_history__clipboard_image_items">Bilder</string>
+    <string name="backup_and_restore__back_up__files_clipboard_history__clipboard_video_items">Videos</string>
+    <string name="backup_and_restore__back_up__success">Sicherung erfolgreich exportiert.</string>
+    <string name="backup_and_restore__back_up__failure">Sicherung konnte nicht exportiert werden: {error_message}</string>
+    <string name="backup_and_restore__restore__title">Daten wiederherstellen</string>
+    <string name="backup_and_restore__restore__summary">Einstellungen und Anpassungen aus einer Sicherung wiederherstellen</string>
+    <string name="backup_and_restore__restore__files">Auswählen, was wiederhergestellt werden soll</string>
+    <string name="backup_and_restore__restore__metadata">Ausgewählte Sicherung</string>
+    <string name="backup_and_restore__restore__metadata_warn_different_version">Diese Sicherung wurde mit einer anderen Version erstellt. Das wird grundsätzlich unterstützt; es können aber kleinere Probleme auftreten, und manche Einstellungen werden wegen geänderter Funktionen vielleicht nicht richtig übernommen.</string>
+    <string name="backup_and_restore__restore__metadata_warn_different_vendor">Diese Sicherung wurde mit einer anderen App erstellt. Das wird grundsätzlich nicht unterstützt; es kann zu Datenverlust kommen. Wiederherstellung auf eigene Gefahr.</string>
+    <string name="backup_and_restore__restore__metadata_error_invalid_metadata">Diese Sicherung enthält ungültige Metadaten. Die Datei ist beschädigt oder wurde fehlerhaft verändert und lässt sich nicht wiederherstellen; bitte wähle eine andere.</string>
+    <string name="backup_and_restore__restore__metadata_error_nothing_to_restore">Diese Sicherung enthält keine wiederherstellbaren Dateien; bitte wähle eine andere.</string>
+    <string name="backup_and_restore__restore__mode">Wiederherstellungsmodus</string>
+    <string name="backup_and_restore__restore__mode_merge">Mit aktuellen Daten zusammenführen</string>
+    <string name="backup_and_restore__restore__mode_erase_and_overwrite">Aktuelle Daten löschen und überschreiben</string>
+    <string name="backup_and_restore__restore__success">Daten erfolgreich wiederhergestellt.</string>
+    <string name="backup_and_restore__restore__failure">Daten konnten nicht wiederhergestellt werden: {error_message}</string>
+    <!-- Crash Dialog strings -->
+    <string name="crash_dialog__title" comment="Title of crash dialog">Vokio-Fehlermeldung</string>
+    <string name="crash_dialog__description" comment="Description of crash dialog">Entschuldige die Unannehmlichkeiten: Vokio ist wegen eines unerwarteten Fehlers abgestürzt.</string>
+    <string name="crash_dialog__report_instructions" comment="Issue tracker report instructions for the crash dialog. The %s placeholder is the name of the crash report template and always in English/LTR.">Wenn du diesen Fehler melden möchtest, prüfe zuerst im Issue-Tracker auf GitHub, ob der Absturz schon gemeldet wurde.\nFalls nicht, kopiere den erzeugten Absturzbericht und lege einen neuen Eintrag an. Nutze die Vorlage „%s“, beschreibe den Fehler und die Schritte, mit denen er sich nachstellen lässt, und füge am Ende den Absturzbericht ein. Das hilft, Vokio für alle besser und stabiler zu machen. Vielen Dank!</string>
+    <string name="crash_dialog__copy_to_clipboard" comment="Label of Copy to clipboard button in crash dialog">In die Systemzwischenablage kopieren</string>
+    <string name="crash_dialog__copy_to_clipboard_success" comment="Label of Copy to clipboard success message in crash dialog">In die Systemzwischenablage kopiert</string>
+    <string name="crash_dialog__copy_to_clipboard_failure" comment="Label of Copy to clipboard failure message in crash dialog">Kopieren in die Systemzwischenablage nicht möglich: Zwischenablage-Manager nicht gefunden</string>
+    <string name="crash_dialog__open_issue_tracker" comment="Label of Open issue tracker button in crash dialog">Issue-Tracker öffnen (github.com)</string>
+    <string name="crash_dialog__close" comment="Label of Close button in crash dialog">Schließen</string>
+    <string name="crash_notification_channel__title" comment="Title of crash notification channel">Vokio-Fehlermeldungen</string>
+    <string name="crash_once_notification__title" comment="Title of the notification for a single crash">Vokio funktioniert nicht mehr …</string>
+    <string name="crash_once_notification__body" comment="Body of the notification for a single crash">Tippen, um Details anzuzeigen</string>
+    <string name="crash_multiple_notification__title" comment="Title of the notification for consecutive crashes">Vokio stürzt wiederholt ab …</string>
+    <string name="crash_multiple_notification__body" comment="Body of the notification for consecutive crashes">Um eine endlose Absturzschleife zu verhindern, wurde auf die vorherige Tastatur gewechselt. Tippen, um Details anzuzeigen</string>
+    <!-- Clipboard strings -->
+    <string name="clipboard__header_title">Zwischenablage</string>
+    <string name="clipboard__disabled__title">Der Verlauf der Zwischenablage ist ausgeschaltet</string>
+    <string name="clipboard__disabled__message">{app_name} merkt sich im Verlauf kopierte Texte und Bilder, damit du sie schnell wieder einfügen kannst. Du kannst Einträge anheften, alte automatisch löschen lassen und die Anzahl begrenzen.</string>
+    <string name="clipboard__disabled__enable_button">Verlauf einschalten</string>
+    <string name="clipboard__empty__title">Deine Zwischenablage ist leer</string>
+    <string name="clipboard__empty__message">Sobald du Texte oder Bilder kopierst, erscheinen sie hier.</string>
+    <string name="clipboard__locked__title">Deine Zwischenablage ist gesperrt</string>
+    <string name="clipboard__locked__message">Entsperre dein Gerät, um den Verlauf der Zwischenablage zu sehen.</string>
+    <string name="clipboard__group_pinned">Angeheftet</string>
+    <string name="clipboard__group_recent">Zuletzt kopiert</string>
+    <string name="clipboard__group_other">Älter</string>
+    <string name="clipboard__item_description_email">E-Mail</string>
+    <string name="clipboard__item_description_url">URL</string>
+    <string name="clipboard__item_description_phone">Telefon</string>
+    <string name="clip__clear_history">Verlauf leeren</string>
+    <string name="clip__unpin_item">Nicht mehr anheften</string>
+    <string name="clip__pin_item">Anheften</string>
+    <string name="clip__delete_item">Löschen</string>
+    <string name="clip__paste_item">Einfügen</string>
+    <string name="clip__back_to_text_input">Zurück zur Texteingabe</string>
+    <string name="clip__cant_paste">Diese App erlaubt das Einfügen dieses Inhalts nicht.</string>
+    <string name="clipboard__cleared_primary_clip">Zwischenablage geleert</string>
+    <string name="clipboard__cleared_history">Verlauf geleert</string>
+    <string name="clipboard__cleared_full_history">Gesamter Verlauf geleert</string>
+    <string name="clipboard__confirm_clear_unfiltered_history__message">Gesamten Verlauf der Zwischenablage leeren? Angeheftete Einträge bleiben erhalten.</string>
+    <string name="clipboard__confirm_clear_filtered_history__message">Alle gerade gefilterten Einträge aus dem Verlauf löschen? Angeheftete Einträge bleiben erhalten.</string>
+    <string name="settings__clipboard__title">Zwischenablage</string>
+    <string name="pref__clipboard__use_internal_clipboard__label">Interne Zwischenablage nutzen</string>
+    <string name="pref__clipboard__use_internal_clipboard__summary">Interne Zwischenablage statt der Systemzwischenablage verwenden</string>
+    <string name="pref__clipboard__sync_from_system_clipboard__label">Von der Systemzwischenablage synchronisieren</string>
+    <string name="pref__clipboard__sync_to_system_clipboard__label">Zur Systemzwischenablage synchronisieren</string>
+    <string name="pref__clipboard__group_clipboard_suggestion__label">Vorschläge aus der Zwischenablage</string>
+    <string name="pref__clipboard__suggestion_enabled__label" comment="Preference title">Vorschläge aus der Zwischenablage</string>
+    <string name="pref__clipboard__suggestion_enabled__summary" comment="Preference summary">Zuvor kopierte Inhalte vorschlagen</string>
+    <string name="pref__clipboard__suggestion_timeout__label" comment="Preference title; Translators: This should form a sentence together with `pref__clipboard__suggestion_timeout__summary` and is the first part">Vorschläge beschränken auf</string>
+    <string name="pref__clipboard__suggestion_timeout__summary" comment="Preference summary; Translators: This should form a sentence together with `pref__clipboard__suggestion_timeout__label` and is the second part">Inhalte, die in den letzten {v} s kopiert wurden</string>
+    <string name="pref__clipboard__group_clipboard_history__label">Verlauf der Zwischenablage</string>
+    <string name="pref__clipboard__enable_clipboard_history__label">Verlauf einschalten</string>
+    <string name="pref__clipboard__enable_clipboard_history__summary">Kopierte Inhalte für den schnellen Zugriff merken</string>
+    <string name="pref__clipboard__clean_up_old__label">Alte Einträge automatisch löschen</string>
+    <string name="pref__clipboard__clean_up_after__label">Alte Einträge löschen nach</string>
+    <string name="pref__clipboard__auto_clean_sensitive__label">Vertrauliche Inhalte automatisch löschen</string>
+    <string name="pref__clipboard__auto_clean_sensitive_after__label">Vertrauliche Inhalte löschen nach</string>
+    <string name="pref__clipboard__limit_history_size__label">Größe des Verlaufs begrenzen</string>
+    <string name="pref__clipboard__max_history_size__label">Höchstzahl der Einträge</string>
+    <string name="send_to_clipboard__unknown_error">Ein unbekannter Fehler ist aufgetreten. Bitte versuche es noch einmal.</string>
+    <string name="send_to_clipboard__type_not_supported_error">Dieser Medientyp wird nicht unterstützt.</string>
+    <string name="send_to_clipboard__description__copied_image_to_clipboard">Das folgende Bild wurde in die Zwischenablage kopiert.</string>
+    <!-- Devtools strings -->
+    <string name="devtools__title" comment="Title of Devtools screen. Translators: treat this string as 'Developer tools' for translation, except a similar short term is available for your language.">Entwicklerwerkzeuge</string>
+    <string name="devtools__enabled__label" comment="Label of Enable developer tools in Devtools">Entwicklerwerkzeuge aktivieren</string>
+    <string name="devtools__enabled__summary" comment="Summary of Enable developer tools in Devtools">Werkzeuge für Fehlersuche und Diagnose</string>
+    <string name="devtools__show_primary_clip__label" comment="Label of Show primary clip in Devtools">Aktuellen Inhalt der Zwischenablage anzeigen</string>
+    <string name="devtools__show_primary_clip__summary" comment="Summary of Show primary clip in Devtools">Blendet den aktuellen Inhalt der Zwischenablage ein</string>
+    <string name="devtools__show_input_state_overlay__label" comment="Label of Show input cache overlay in Devtools">Eingabezustand einblenden</string>
+    <string name="devtools__show_input_state_overlay__summary" comment="Summary of Show input cache overlay in Devtools">Blendet den aktuellen Eingabezustand zur Fehlersuche ein</string>
+    <string name="devtools__show_spelling_overlay__label" comment="Label of Show spelling overlay in Devtools">Rechtschreibprüfung einblenden</string>
+    <string name="devtools__show_spelling_overlay__summary" comment="Summary of Show spelling overlay in Devtools">Blendet die aktuellen Ergebnisse der Rechtschreibprüfung zur Fehlersuche ein</string>
+    <string name="devtools__show_inline_autofill_overlay__label">Autofill-Vorschläge einblenden</string>
+    <string name="devtools__show_inline_autofill_overlay__summary">Blendet die aktuellen Autofill-Vorschläge zur Fehlersuche ein</string>
+    <string name="devtools__show_key_touch_boundaries__label" comment="Label of Show key touch boundaries in Devtools">Berührungsflächen der Tasten anzeigen</string>
+    <string name="devtools__show_key_touch_boundaries__summary" comment="Summary of Show key touch boundaries in Devtools">Umrandet die Berührungsflächen der Tasten rot</string>
+    <string name="devtools__show_drag_and_drop_helpers__label" comment="Label of Show drag and drop helpers in Devtools">Ziehhilfen anzeigen</string>
+    <string name="devtools__show_drag_and_drop_helpers__summary" comment="Summary of Show drag and drop helpers in Devtools">Zeigt zur Fehlersuche sonst unsichtbare Hilfen in Ansichten mit Ziehen und Ablegen</string>
+    <string name="devtools__clear_udm_internal_database__label" comment="Label of Clear internal user dictionary database in Devtools">Interne Benutzerwörterbuch-Datenbank leeren</string>
+    <string name="devtools__clear_udm_internal_database__summary" comment="Summary of Clear internal user dictionary database in Devtools">Entfernt alle Wörter aus der Wörterbuch-Datenbank</string>
+    <string name="devtools__reset_quick_actions_to_default__label">Aktionen der Schreibwerkzeuge zurücksetzen</string>
+    <string name="devtools__reset_quick_actions_to_default__summary">Setzt die Anordnung der Aktionen auf den Standard zurück</string>
+    <string name="devtools__reset_quick_actions_to_default__toast_success">Aktionen auf den Standard zurückgesetzt</string>
+    <string name="devtools__reset_flag__label" comment="Label of Reset flag preferences in Devtools">Einstellung „{flag_name}“ zurücksetzen</string>
+    <string name="devtools__reset_flag_is_ime_set_up__summary" comment="Summary of Reset is IME set up flag in Devtools">Debug-Aktion: Einrichtungsseite erneut anzeigen</string>
+    <string name="devtools__test_crash_report__label" comment="Label of Test Crash Report in Devtools">Ansicht des Absturzberichts testen</string>
+    <string name="devtools__test_crash_report__summary" comment="Summary of Test Crash Report in Devtools">Debug-Aktion, die absichtlich einen Absturz auslöst</string>
+    <string name="devtools__group_android__title" comment="Title of Android group in Devtools">Android-Systemwerkzeuge</string>
+    <string name="devtools__android_settings_global__title" comment="Title of Android settings (global) screen">Globale Android-Einstellungen</string>
+    <string name="devtools__android_settings_secure__title" comment="Title of Android settings (secure) screen">Sichere Android-Einstellungen</string>
+    <string name="devtools__android_settings_system__title" comment="Title of Android settings (system) screen">Android-Systemeinstellungen</string>
+    <string name="devtools__android_locales__title" comment="Title of Android locales screen">Systemsprachen (Locales)</string>
+    <string name="devtools__debuglog__title">Debug-Protokoll</string>
+    <string name="devtools__debuglog__copied_to_clipboard">Debug-Protokoll in die Zwischenablage kopiert</string>
+    <string name="devtools__debuglog__copy_log">Protokoll kopieren</string>
+    <string name="devtools__debuglog__copy_for_github">Protokoll kopieren (GitHub-Formatierung)</string>
+    <string name="devtools__debuglog__loading">Lädt …</string>
+    <!-- Extension strings -->
+    <string name="ext__home__title">Erweiterungen</string>
+    <string name="ext__list__ext_theme">Design-Erweiterungen</string>
+    <string name="ext__list__ext_keyboard">Tastatur-Erweiterungen</string>
+    <string name="ext__list__ext_languagepack">Sprachpaket-Erweiterungen</string>
+    <string name="ext__meta__authors">Autoren</string>
+    <string name="ext__meta__components">Enthaltene Komponenten</string>
+    <string name="ext__meta__components_theme">Enthaltene Designs</string>
+    <string name="ext__meta__components_language_pack">Enthaltene Sprachpakete</string>
+    <string name="ext__meta__components_none_found">Dieses Erweiterungsarchiv enthält keine Komponenten.</string>
+    <string name="ext__meta__description">Beschreibung</string>
+    <string name="ext__meta__homepage">Website</string>
+    <string name="ext__meta__id">ID</string>
+    <string name="ext__meta__issue_tracker">Issue-Tracker</string>
+    <string name="ext__meta__keywords">Stichwörter</string>
+    <string name="ext__meta__label">Bezeichnung</string>
+    <string name="ext__meta__license">Lizenz</string>
+    <string name="ext__meta__maintainers">Betreuer</string>
+    <string name="ext__meta__maintainers_by">Von: {maintainers}</string>
+    <string name="ext__meta__title">Titel</string>
+    <string name="ext__meta__version">Version</string>
+    <string name="ext__error__not_found_title">Erweiterung nicht gefunden</string>
+    <string name="ext__error__not_found_description">Es wurde keine Erweiterung mit der ID „{id}“ gefunden.</string>
+    <string name="ext__editor__title_create_any">Erweiterung erstellen</string>
+    <string name="ext__editor__title_create_keyboard">Tastatur-Erweiterung erstellen</string>
+    <string name="ext__editor__title_create_theme">Design-Erweiterung erstellen</string>
+    <string name="ext__editor__title_edit_any">Erweiterung bearbeiten</string>
+    <string name="ext__editor__title_edit_keyboard">Tastatur-Erweiterung bearbeiten</string>
+    <string name="ext__editor__title_edit_theme">Design-Erweiterung bearbeiten</string>
+    <string name="ext__editor__metadata__title">Metadaten verwalten</string>
+    <string name="ext__editor__metadata__title_invalid">Ungültige Metadaten</string>
+    <string name="ext__editor__metadata__message_invalid">Die Metadaten dieser Erweiterung sind ungültig. Einzelheiten zeigt der Metadaten-Editor.</string>
+    <string name="ext__editor__dependencies__title">Abhängigkeiten verwalten</string>
+    <string name="ext__editor__files__title">Archivdateien verwalten</string>
+    <string name="ext__editor__files__type_fonts">Schriftarten</string>
+    <string name="ext__editor__files__type_images">Bilder</string>
+    <string name="ext__editor__create_component__title">Komponente erstellen</string>
+    <string name="ext__editor__create_component__title_theme">Design erstellen</string>
+    <string name="ext__editor__create_component__from_empty">Leer</string>
+    <string name="ext__editor__create_component__from_existing">Aus vorhandenem</string>
+    <string name="ext__editor__create_component__from_empty_warning">Eine leere Komponente zu erstellen und einzurichten kann schwierig sein, wenn {app_name} oder die Einzelheiten für dich neu sind. Kopiere dann lieber eine vorhandene Komponente und passe sie an.</string>
+    <string name="ext__editor__edit_component__title">Komponente bearbeiten</string>
+    <string name="ext__editor__edit_component__title_theme">Design-Komponente bearbeiten</string>
+    <string name="ext__export__success">Erweiterung erfolgreich exportiert.</string>
+    <string name="ext__export__failure">Erweiterung konnte nicht exportiert werden: {error_message}</string>
+    <string name="ext__import__success">Erweiterung erfolgreich importiert.</string>
+    <string name="ext__import__failure">Erweiterung konnte nicht importiert werden: {error_message}</string>
+    <string name="ext__import__ext_any" comment="Title of Importer screen for import of any supported FlorisBoard extension">Erweiterung importieren</string>
+    <string name="ext__import__ext_keyboard" comment="Title of Importer screen for keyboard extension import">Tastatur-Erweiterung importieren</string>
+    <string name="ext__import__ext_theme" comment="Title of Importer screen for theme extension import">Design-Erweiterung importieren</string>
+    <string name="ext__import__ext_languagepack" comment="Title of Importer screen for language pack extension import">Sprachpaket-Erweiterung importieren</string>
+    <string name="ext__import__file_skip" comment="Label when a file cannot be imported in the current context. The actual reason string is in a separate text view below this string.">Datei kann nicht importiert werden. Grund:</string>
+    <string name="ext__import__file_skip_unsupported" comment="Reason string when file is unsupported">Nicht unterstützter oder nicht erkannter Dateityp.</string>
+    <string name="ext__import__file_skip_ext_core" comment="Reason string when ext has core extension ID">Die mit der App gelieferten Standard-Erweiterungspakete lassen sich nicht ersetzen oder aktualisieren. Aktualisiere die App, wenn du eine neuere Version eines Standardpakets nutzen möchtest.</string>
+    <string name="ext__import__file_skip_ext_corrupted" comment="Reason string when file seems to be ext but is corrupted">Die Datei scheint ein Erweiterungsarchiv zu sein, ließ sich aber nicht lesen. Entweder ist das Archiv beschädigt, oder die Datei ist gar keine Erweiterung.</string>
+    <string name="ext__import__file_skip_ext_incorrect_type" comment="Reason string when file is of incorrect extension serial type">Erwartet wurde ein Erweiterungsarchiv vom Typ „{expected_serial_type}“, gefunden wurde „{actual_serial_type}“.</string>
+    <string name="ext__import__file_skip_ext_not_supported" comment="Reason string when file is loaded in incorrect context">Erwartet wurde eine Mediendatei (Bild, Audio, Schrift usw.), gefunden wurde ein Erweiterungsarchiv.</string>
+    <string name="ext__import__file_skip_media_not_supported" comment="Reason string when file is loaded in incorrect context">Erwartet wurde ein Erweiterungsarchiv, gefunden wurde eine Mediendatei (Bild, Audio, Schrift usw.).</string>
+    <string name="ext__import__error_unexpected_exception" comment="Label when an error occurred during import. The error message will be appended below this text view">Beim Import ist ein unerwarteter Fehler aufgetreten. Einzelheiten:</string>
+    <string name="ext__validation__enter_package_name">Bitte gib einen Paketnamen ein</string>
+    <string name="ext__validation__error_package_name">Der Paketname passt nicht zum Muster {id_regex}</string>
+    <string name="ext__validation__enter_version">Bitte gib eine Version ein</string>
+    <string name="ext__validation__enter_title">Bitte gib einen Titel ein</string>
+    <string name="ext__validation__enter_maintainer">Bitte gib mindestens einen gültigen Betreuer ein</string>
+    <string name="ext__validation__enter_license">Bitte gib eine Lizenzbezeichnung ein</string>
+    <string name="ext__validation__enter_component_id">Bitte gib eine Komponenten-ID ein</string>
+    <string name="ext__validation__error_component_id">Bitte gib eine Komponenten-ID ein, die zu {component_id_regex} passt</string>
+    <string name="ext__validation__enter_component_label">Bitte gib eine Komponentenbezeichnung ein</string>
+    <string name="ext__validation__hint_component_label_to_long">Die Komponentenbezeichnung ist recht lang und könnte in der Oberfläche abgeschnitten werden</string>
+    <string name="ext__validation__error_author">Bitte gib mindestens einen gültigen Autor ein</string>
+    <string name="ext__validation__error_stylesheet_path_blank">Der Stylesheet-Pfad darf nicht leer sein</string>
+    <string name="ext__validation__error_stylesheet_path">Bitte gib einen Stylesheet-Pfad ein, der zu {stylesheet_path_regex} passt</string>
+    <string name="ext__validation__enter_property">Bitte gib einen Variablennamen ein</string>
+    <string name="ext__validation__error_property">Bitte gib einen gültigen Variablennamen ein, der zu {variable_name_regex} passt</string>
+    <string name="ext__validation__enter_color">Bitte gib einen Farbwert ein</string>
+    <string name="ext__validation__error_color">Bitte gib einen gültigen Farbwert ein</string>
+    <string name="ext__validation__enter_dp_size">Bitte gib eine Größe in dp ein</string>
+    <string name="ext__validation__enter_valid_number">Bitte gib eine gültige Zahl ein</string>
+    <string name="ext__validation__enter_positive_number">Bitte gib eine Zahl ab 0 ein</string>
+    <string name="ext__validation__enter_percent_size">Bitte gib einen Prozentwert ein</string>
+    <string name="ext__validation__enter_number_between_0_100">Bitte gib eine Zahl zwischen 0 und 100 ein</string>
+    <string name="ext__validation__hint_value_above_50_percent">Werte über 50 Prozent wirken wie 50 Prozent. Überlege, den Wert zu senken</string>
+    <string name="ext__update_box__internet_permission_hint">Nach Updates für installierte Erweiterungen musst du selbst suchen; sie werden nicht automatisch geladen.</string>
+    <string name="ext__update_box__search_for_updates">Nach Updates suchen</string>
+    <string name="ext__addon_management_box__managing_placeholder">{extensions} verwalten</string>
+    <string name="ext__addon_management_box__addon_manager_info">Importieren, Exportieren, Erstellen, Anpassen und Entfernen von Erweiterungen erledigst du zentral in der Erweiterungsverwaltung.</string>
+    <string name="ext__addon_management_box__go_to_page">{ext_home_title} öffnen</string>
+    <string name="ext__home__info">Erweiterungen kannst du aus dem Erweiterungskatalog herunterladen und installieren oder als Datei importieren, die du aus dem Internet geladen hast.</string>
+    <string name="ext__home__visit_store">Erweiterungskatalog öffnen</string>
+    <string name="ext__home__manage_extensions">Installierte Erweiterungen verwalten</string>
+    <string name="ext__list__view_details">Details anzeigen</string>
+    <string name="ext__check_updates__title">Nach Updates suchen</string>
+    <!-- Action strings -->
+    <string name="action__add">Hinzufügen</string>
+    <string name="action__apply">Übernehmen</string>
+    <string name="action__back_up">Sicherung erstellen</string>
+    <string name="action__cancel">Abbrechen</string>
+    <string name="action__create">Erstellen</string>
+    <string name="action__default">Standard</string>
+    <string name="action__delete">Löschen</string>
+    <string name="action__delete_confirm_title">Löschen bestätigen</string>
+    <string name="action__delete_confirm_message">Möchtest du „{name}“ wirklich löschen? Das lässt sich nicht rückgängig machen.</string>
+    <string name="action__reset_confirm_title">Zurücksetzen bestätigen</string>
+    <string name="action__reset_confirm_message">Möchtest du „{name}“ wirklich zurücksetzen? Das lässt sich nicht rückgängig machen.</string>
+    <string name="action__discard">Verwerfen</string>
+    <string name="action__discard_confirm_title">Nicht gespeicherte Änderungen</string>
+    <string name="action__discard_confirm_message">Möchtest du deine ungespeicherten Änderungen wirklich verwerfen? Das lässt sich nicht rückgängig machen.</string>
+    <string name="action__edit">Bearbeiten</string>
+    <string name="action__export">Exportieren</string>
+    <string name="action__export_file">Datei importieren</string>
+    <string name="action__export_files">Dateien importieren</string>
+    <string name="action__import">Importieren</string>
+    <string name="action__import_file">Datei importieren</string>
+    <string name="action__import_files">Dateien importieren</string>
+    <string name="action__no">Nein</string>
+    <string name="action__ok">OK</string>
+    <string name="action__restore">Wiederherstellen</string>
+    <string name="action__save">Speichern</string>
+    <string name="action__select">Auswählen</string>
+    <string name="action__select_dir">Verzeichnis auswählen</string>
+    <string name="action__select_dirs">Verzeichnisse auswählen</string>
+    <string name="action__select_file">Datei auswählen</string>
+    <string name="action__select_files">Dateien auswählen</string>
+    <string name="action__yes">Ja</string>
+    <!-- Error strings (generic) -->
+    <string name="error__title">Fehler</string>
+    <string name="error__details">Details</string>
+    <string name="error__invalid">Ungültig</string>
+    <string name="error__snackbar_message">Etwas ist schiefgelaufen</string>
+    <string name="error__snackbar_message_template">Etwas ist schiefgelaufen: {error_message}</string>
+    <!-- General strings -->
+    <string name="general__example_given" comment="This string is used where an example will be inserted in the {example} block. When translating, use the abbreviation used in your language for 'example given'.">z. B. {example}</string>
+    <string name="general__no_browser_app_found_for_url">Keine Browser-App für die URL {url} gefunden</string>
+    <string name="general__select_dropdown_value_placeholder">&#45; wählen &#45;</string>
+    <string name="general__unlimited">Unbegrenzt</string>
+    <string name="general__file_name">Dateiname</string>
+    <string name="general__properties">Eigenschaften</string>
+    <string name="general__auto" comment="Generic shorthand for 'Automatic' value">Automatisch</string>
+    <!-- Screen orientation strings -->
+    <string name="screen_orientation__portrait">Hochformat</string>
+    <string name="screen_orientation__landscape">Querformat</string>
+    <string name="screen_orientation__vertical">Vertikal</string>
+    <string name="screen_orientation__horizontal">Horizontal</string>
+    <!-- State strings -->
+    <string name="state__disabled">Deaktiviert</string>
+    <string name="state__enabled">Aktiviert</string>
+    <string name="state__no_dir_selected">Kein Verzeichnis ausgewählt</string>
+    <string name="state__no_dirs_selected">Keine Verzeichnisse ausgewählt</string>
+    <string name="state__no_file_selected">Keine Datei ausgewählt</string>
+    <string name="state__no_files_selected">Keine Dateien ausgewählt</string>
+    <!-- Enum label and description strings -->
+    <string name="enum__candidates_display_mode__classic" comment="Enum value label">Klassisch (3 Spalten)</string>
+    <string name="enum__candidates_display_mode__dynamic" comment="Enum value label">Dynamische Breite</string>
+    <string name="enum__candidates_display_mode__dynamic_scrollable" comment="Enum value label">Dynamische Breite, scrollbar</string>
+    <string name="enum__capitalization_behavior__capslock_by_double_tap" comment="Enum value label">Feststellen durch doppeltes Tippen auf die Umschalttaste</string>
+    <string name="enum__capitalization_behavior__capslock_by_cycle" comment="Enum value label">Jedes Tippen auf die Umschalttaste wechselt zur nächsten Stufe der Großschreibung</string>
+
+    <string name="enum__clipboard_sync_behavior__no_events" comment="Enum value label">Nicht synchronisieren</string>
+    <string name="enum__clipboard_sync_behavior__no_events__description" comment="Enum value description">In diese Richtung wird nichts übertragen. Textinhalte bleiben getrennt.</string>
+    <string name="enum__clipboard_sync_behavior__only_clear_events" comment="Enum value label">Nur Löschen übernehmen</string>
+    <string name="enum__clipboard_sync_behavior__only_clear_events__description" comment="Enum value description">Nur das Leeren der Zwischenablage wird übertragen. Textinhalte werden nicht übernommen.</string>
+    <string name="enum__clipboard_sync_behavior__only_set_events" comment="Enum value label">Nur neue Inhalte übernehmen</string>
+    <string name="enum__clipboard_sync_behavior__only_set_events__description" comment="Enum value description">Nur neu kopierte Inhalte werden übertragen, einschließlich ihres Textes.</string>
+    <string name="enum__clipboard_sync_behavior__all_events" comment="Enum value label">Alles synchronisieren</string>
+    <string name="enum__clipboard_sync_behavior__all_events__description" comment="Enum value description">Neu kopierte Inhalte und das Leeren der Zwischenablage werden übertragen, einschließlich des Textes.</string>
+
+    <string name="enum__keyboard_mode__characters" comment="Enum value label">Buchstaben</string>
+    <string name="enum__keyboard_mode__symbols" comment="Enum value label">Symbole</string>
+    <string name="enum__keyboard_mode__symbols2" comment="Enum value label">Symbole 2</string>
+    <string name="enum__keyboard_mode__numeric" comment="Enum value label">Zahlen</string>
+    <string name="enum__keyboard_mode__numeric_advanced" comment="Enum value label">Zahlen (erweitert)</string>
+    <string name="enum__keyboard_mode__phone" comment="Enum value label">Telefon</string>
+    <string name="enum__keyboard_mode__phone2" comment="Enum value label">Telefon 2</string>
+    <string name="enum__color_representation__hex" comment="Enum value label">Hexadezimal</string>
+    <string name="enum__color_representation__rgb" comment="Enum value label">RGB (Rot, Grün, Blau)</string>
+    <string name="enum__color_representation__hsv" comment="Enum value label">HSV (Farbton, Sättigung, Hellwert)</string>
+    <string name="enum__display_kbd_after_dialogs__always" comment="Enum value label">Immer anzeigen</string>
+    <string name="enum__display_kbd_after_dialogs__always__description" comment="Enum value description">Tastatur nach dem Schließen eines Editordialogs immer anzeigen</string>
+    <string name="enum__display_kbd_after_dialogs__never" comment="Enum value label">Nie anzeigen</string>
+    <string name="enum__display_kbd_after_dialogs__never__description" comment="Enum value description">Tastatur nach dem Schließen eines Editordialogs nie anzeigen</string>
+    <string name="enum__display_kbd_after_dialogs__remember" comment="Enum value label">Letzten Zustand merken</string>
+    <string name="enum__display_kbd_after_dialogs__remember__description" comment="Enum value description">Tastatur nach dem Schließen eines Editordialogs nur anzeigen, wenn sie vorher sichtbar war</string>
+    <string name="enum__display_language_names_in__system_locale" comment="Enum value label">Systemsprache</string>
+    <string name="enum__display_language_names_in__system_locale__description" comment="Enum value description">Sprachnamen in der App und in der Tastatur werden in der Systemsprache des Geräts dargestellt</string>
+    <string name="enum__display_language_names_in__native_locale" comment="Enum value label">Eigenname der Sprache</string>
+    <string name="enum__display_language_names_in__native_locale__description" comment="Enum value description">Jede Sprache erscheint in App und Tastatur unter ihrem eigenen Namen, zum Beispiel „Français“</string>
+    <string name="enum__emoji_history_update_strategy__auto_sort_prepend" comment="Enum value label">Automatisch sortieren (neue vorn)</string>
+    <string name="enum__emoji_history_update_strategy__auto_sort_prepend__description" comment="Enum value description">Emojis werden bei Verwendung neu sortiert. Neue Emojis kommen an den Anfang.</string>
+    <string name="enum__emoji_history_update_strategy__auto_sort_append" comment="Enum value label">Automatisch sortieren (neue hinten)</string>
+    <string name="enum__emoji_history_update_strategy__auto_sort_append__description" comment="Enum value description">Emojis werden bei Verwendung neu sortiert. Neue Emojis kommen ans Ende.</string>
+    <string name="enum__emoji_history_update_strategy__manual_sort_prepend" comment="Enum value label">Manuell sortieren (neue vorn)</string>
+    <string name="enum__emoji_history_update_strategy__manual_sort_prepend__description" comment="Enum value description">Emojis werden bei Verwendung nicht neu sortiert. Neue Emojis kommen an den Anfang.</string>
+    <string name="enum__emoji_history_update_strategy__manual_sort_append" comment="Enum value label">Manuell sortieren (neue hinten)</string>
+    <string name="enum__emoji_history_update_strategy__manual_sort_append__description" comment="Enum value description">Emojis werden bei Verwendung nicht neu sortiert. Neue Emojis kommen ans Ende.</string>
+    <string name="enum__emoji_skin_tone__default" comment="Enum value label">{emoji} Standard-Hautfarbe</string>
+    <string name="enum__emoji_skin_tone__light_skin_tone" comment="Enum value label">{emoji} Helle Hautfarbe</string>
+    <string name="enum__emoji_skin_tone__medium_light_skin_tone" comment="Enum value label">{emoji} Mittelhelle Hautfarbe</string>
+    <string name="enum__emoji_skin_tone__medium_skin_tone" comment="Enum value label">{emoji} Mittlere Hautfarbe</string>
+    <string name="enum__emoji_skin_tone__medium_dark_skin_tone" comment="Enum value label">{emoji} Mitteldunkle Hautfarbe</string>
+    <string name="enum__emoji_skin_tone__dark_skin_tone" comment="Enum value label">{emoji} Dunkle Hautfarbe</string>
+    <string name="enum__emoji_hair_style__default" comment="Enum value label">{emoji} Standardfrisur</string>
+    <string name="enum__emoji_hair_style__red_hair" comment="Enum value label">{emoji} Rote Haare</string>
+    <string name="enum__emoji_hair_style__curly_hair" comment="Enum value label">{emoji} Lockige Haare</string>
+    <string name="enum__emoji_hair_style__white_hair" comment="Enum value label">{emoji} Weiße Haare</string>
+    <string name="enum__emoji_hair_style__bald" comment="Enum value label">{emoji} Glatze</string>
+    <string name="enum__emoji_suggestion_type__leading_colon">Doppelpunkt davor</string>
+    <string name="enum__emoji_suggestion_type__leading_colon__description" comment="Keep the :emoji_name while translating, this is a syntax guide">Emojis mit der Schreibweise :emoji_name vorschlagen</string>
+    <string name="enum__emoji_suggestion_type__inline_text">Name als Wort</string>
+    <string name="enum__emoji_suggestion_type__inline_text__description">Emojis vorschlagen, wenn du ihren Namen als Wort tippst</string>
+    <string name="enum__extended_actions_placement__above_candidates" comment="Enum value label">Über den Vorschlägen</string>
+    <string name="enum__extended_actions_placement__above_candidates__description" comment="Enum value description">Setzt die erweiterte Aktionszeile zwischen App-Oberfläche und Vorschlagszeile</string>
+    <string name="enum__extended_actions_placement__below_candidates" comment="Enum value label">Unter den Vorschlägen</string>
+    <string name="enum__extended_actions_placement__below_candidates__description" comment="Enum value description">Setzt die erweiterte Aktionszeile zwischen Vorschlagszeile und Tasten</string>
+    <string name="enum__extended_actions_placement__overlay_app_ui" comment="Enum value label">Über der App-Oberfläche</string>
+    <string name="enum__extended_actions_placement__overlay_app_ui__description" comment="Enum value description">Legt die erweiterte Aktionszeile über die App-Oberfläche, ohne die Höhe der Tastatur zu ändern. Dabei kann das Eingabefeld der App teilweise verdeckt werden</string>
+    <string name="enum__haptic_vibration_mode__use_vibrator_directly" comment="Enum value label">Vibrationsmotor direkt ansteuern</string>
+    <string name="enum__haptic_vibration_mode__use_vibrator_directly__description" comment="Enum value description">{app_name} steuert den Vibrationsmotor direkt an. Das erlaubt mehr Kontrolle über Dauer und Stärke, die Vibration kann aber weniger fein abgestimmt sein als über Androids haptische Rückmeldung</string>
+    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface" comment="Enum value label">Androids haptische Rückmeldung nutzen</string>
+    <string name="enum__haptic_vibration_mode__use_haptic_feedback_interface__description" comment="Enum value description">{app_name} nutzt Androids haptische Rückmeldung mit einem festen Vibrationsmuster für Tastendrücke. Das klappt auf manchen Geräten sehr gut, auf anderen schlecht oder gar nicht</string>
+    <string name="enum__key_hint_mode__accent_priority" comment="Enum value label">Akzent hat Vorrang</string>
+    <string name="enum__key_hint_mode__accent_priority__description" comment="Enum value description">Nach langem Drücken ist zuerst der Hauptakzent ausgewählt – oder die Zweitbelegung, wenn es keinen Hauptakzent gibt</string>
+    <string name="enum__key_hint_mode__hint_priority" comment="Enum value label">Zweitbelegung hat Vorrang</string>
+    <string name="enum__key_hint_mode__hint_priority__description" comment="Enum value description">Nach langem Drücken ist zuerst die Zweitbelegung ausgewählt – oder der Hauptakzent, wenn es keine Zweitbelegung gibt</string>
+    <string name="enum__key_hint_mode__smart_priority" comment="Enum value label">Automatischer Vorrang</string>
+    <string name="enum__key_hint_mode__smart_priority__description" comment="Enum value description">Ob nach langem Drücken zuerst der Hauptakzent oder die Zweitbelegung ausgewählt ist, richtet sich nach Sprache und Layout</string>
+    <string name="enum__incognito_display_mode__replace_shared_actions_toggle" comment="Enum value label">Symbol des Umschalters für gemeinsame Aktionen durch das Inkognito-Zeichen ersetzen</string>
+    <string name="enum__incognito_display_mode__display_behind_keyboard" comment="Enum value label">Inkognito-Zeichen hinter der Tastatur anzeigen</string>
+    <string name="enum__incognito_mode__force_off" comment="Enum value label">Immer aus</string>
+    <string name="enum__incognito_mode__force_off__description" comment="Enum value description">Der Inkognito-Modus ist immer ausgeschaltet, unabhängig von den Vorgaben der jeweiligen App. Die Inkognito-Aktion bei den Schreibwerkzeugen ist dann nicht verfügbar.</string>
+    <string name="enum__incognito_mode__force_on" comment="Enum value label">Immer an</string>
+    <string name="enum__incognito_mode__force_on__description" comment="Enum value description">Der Inkognito-Modus ist immer eingeschaltet, unabhängig von den Vorgaben der jeweiligen App. Die Inkognito-Aktion bei den Schreibwerkzeugen ist dann nicht verfügbar.</string>
+    <string name="enum__incognito_mode__dynamic_on_off" comment="Enum value label">Dynamisch an/aus</string>
+    <string name="enum__incognito_mode__dynamic_on_off__description" comment="Enum value description">Empfohlene Einstellung. Der Inkognito-Modus wird je nach Vorgabe der jeweiligen App ein- oder ausgeschaltet; du kannst ihn außerdem von Hand über die Inkognito-Aktion bei den Schreibwerkzeugen umschalten.</string>
+    <string name="enum__input_feedback_activation_mode__audio_respect_system_settings" comment="Enum value label">Töne bei Eingaben je nach Systemeinstellungen abspielen</string>
+    <string name="enum__input_feedback_activation_mode__audio_ignore_system_settings" comment="Enum value label">Töne bei Eingaben immer abspielen, unabhängig von den Systemeinstellungen</string>
+    <string name="enum__input_feedback_activation_mode__haptic_respect_system_settings" comment="Enum value label">Bei Eingaben je nach Systemeinstellungen vibrieren</string>
+    <string name="enum__input_feedback_activation_mode__haptic_ignore_system_settings" comment="Enum value label">Bei Eingaben immer vibrieren, unabhängig von den Systemeinstellungen</string>
+    <string name="enum__input_shift_state__unshifted" comment="Enum value label">Nicht umgeschaltet</string>
+    <string name="enum__input_shift_state__shifted_manual" comment="Enum value label">Umgeschaltet (manuell)</string>
+    <string name="enum__input_shift_state__shifted_automatic" comment="Enum value label">Umgeschaltet (automatisch)</string>
+    <string name="enum__input_shift_state__caps_lock" comment="Enum value label">Festgestellt</string>
+    <string name="enum__landscape_input_ui_mode__never_show" comment="Enum value label">Nie anzeigen</string>
+    <string name="enum__landscape_input_ui_mode__always_show" comment="Enum value label">Immer anzeigen</string>
+    <string name="enum__landscape_input_ui_mode__dynamically_show" comment="Enum value label">Dynamisch anzeigen</string>
+    <string name="enum__one_handed_mode__start" comment="Enum value label">Tastatur links</string>
+    <string name="enum__one_handed_mode__end" comment="Enum value label">Tastatur rechts</string>
+    <string name="enum__shape_corner__top_start" comment="Enum value label">Oben am Anfang</string>
+    <string name="enum__shape_corner__top_end" comment="Enum value label">Oben am Ende</string>
+    <string name="enum__shape_corner__bottom_end" comment="Enum value label">Unten am Ende</string>
+    <string name="enum__shape_corner__bottom_start" comment="Enum value label">Unten am Anfang</string>
+    <string name="enum__smartbar_layout__suggestions_only" comment="Enum value label">Nur Vorschläge</string>
+    <string name="enum__smartbar_layout__suggestions_only__description" comment="Enum value description">Zeigt nur die Vorschlagszeile, ohne Aktionszeile, Umschalter oder feste Aktion</string>
+    <string name="enum__smartbar_layout__actions_only" comment="Enum value label">Nur Aktionen</string>
+    <string name="enum__smartbar_layout__actions_only__description" comment="Enum value description">Zeigt nur die Aktionszeile, ohne Vorschlagszeile und ohne feste Aktion</string>
+    <string name="enum__smartbar_layout__suggestions_action_shared" comment="Enum value label">Vorschläge &amp; Aktionen gemeinsam</string>
+    <string name="enum__smartbar_layout__suggestions_action_shared__description" comment="Enum value description">Vorschläge und Aktionen teilen sich eine umschaltbare Zeile, dazu eine feste Aktion</string>
+    <string name="enum__smartbar_layout__suggestions_actions_extended" comment="Enum value label">Vorschläge &amp; erweiterte Aktionen</string>
+    <string name="enum__smartbar_layout__suggestions_actions_extended__description" comment="Enum value description">Feste Vorschlagszeile und zusätzlich eine umschaltbare Aktionszeile, dazu eine feste Aktion</string>
+    <string name="enum__snygg_level__basic" comment="Enum value label">Einfach</string>
+    <string name="enum__snygg_level__basic__description" comment="Enum value description">Nur Farbeigenschaften werden angezeigt. Eigenschaften und Regeln werden übersetzt.</string>
+    <string name="enum__snygg_level__advanced" comment="Enum value label">Erweitert</string>
+    <string name="enum__snygg_level__advanced__description" comment="Enum value description">Alle Eigenschaften werden angezeigt. Eigenschaften und Regeln werden übersetzt.</string>
+    <string name="enum__snygg_level__developer" comment="Enum value label">Entwickler</string>
+    <string name="enum__snygg_level__developer__description" comment="Enum value description">Alle Eigenschaften werden angezeigt. Eigenschaften und Regeln werden so wie im Stylesheet selbst dargestellt.</string>
+    <string name="enum__space_bar_mode__nothing" comment="Enum value label">Keine Beschriftung</string>
+    <string name="enum__space_bar_mode__current_language" comment="Enum value label">Aktuelle Sprache</string>
+    <string name="enum__space_bar_mode__space_bar_key" comment="Enum value label">␣</string>
+    <string name="enum__spelling_language_mode__use_system_languages" comment="Enum value label">Systemsprachen verwenden</string>
+    <string name="enum__spelling_language_mode__use_keyboard_subtypes" comment="Enum value label">Sprachen der Tastatur verwenden</string>
+    <string name="enum__swipe_action__no_action" comment="Enum value label">Keine Aktion</string>
+    <string name="enum__swipe_action__cycle_to_previous_keyboard_mode" comment="Enum value label">Zum vorherigen Tastaturmodus wechseln</string>
+    <string name="enum__swipe_action__cycle_to_next_keyboard_mode" comment="Enum value label">Zum nächsten Tastaturmodus wechseln</string>
+    <string name="enum__swipe_action__delete_character" comment="Enum value label">Zeichen vor dem Cursor löschen</string>
+    <string name="enum__swipe_action__delete_characters_precisely" comment="Enum value label">Zeichen präzise löschen</string>
+    <string name="enum__swipe_action__delete_word" comment="Enum value label">Wort vor dem Cursor löschen</string>
+    <string name="enum__swipe_action__delete_words_precisely" comment="Enum value label">Wörter präzise löschen</string>
+    <string name="enum__swipe_action__hide_keyboard" comment="Enum value label">Tastatur ausblenden</string>
+    <string name="enum__swipe_action__insert_space" comment="Enum value label">Leerzeichen einfügen</string>
+    <string name="enum__swipe_action__move_cursor_up" comment="Enum value label">Cursor nach oben bewegen</string>
+    <string name="enum__swipe_action__move_cursor_down" comment="Enum value label">Cursor nach unten bewegen</string>
+    <string name="enum__swipe_action__move_cursor_left" comment="Enum value label">Cursor nach links bewegen</string>
+    <string name="enum__swipe_action__move_cursor_right" comment="Enum value label">Cursor nach rechts bewegen</string>
+    <string name="enum__swipe_action__move_cursor_start_of_line" comment="Enum value label">Cursor an den Zeilenanfang bewegen</string>
+    <string name="enum__swipe_action__move_cursor_end_of_line" comment="Enum value label">Cursor an das Zeilenende bewegen</string>
+    <string name="enum__swipe_action__move_cursor_start_of_page" comment="Enum value label">Cursor an den Seitenanfang bewegen</string>
+    <string name="enum__swipe_action__move_cursor_end_of_page" comment="Enum value label">Cursor an das Seitenende bewegen</string>
+    <string name="enum__swipe_action__switch_to_clipboard_context" comment="Enum value label">Zwischenablage öffnen</string>
+    <string name="enum__swipe_action__switch_to_media_context" comment="Enum value label">Emojis öffnen</string>
+    <string name="enum__swipe_action__shift" comment="Enum value label">Umschalttaste</string>
+    <string name="enum__swipe_action__redo" comment="Enum value label">Wiederholen</string>
+    <string name="enum__swipe_action__undo" comment="Enum value label">Rückgängig</string>
+    <string name="enum__swipe_action__select_characters_precisely" comment="Enum value label">Zeichen präzise auswählen</string>
+    <string name="enum__swipe_action__select_words_precisely" comment="Enum value label">Wörter präzise auswählen</string>
+    <string name="enum__swipe_action__show_input_method_picker" comment="Enum value label">Auswahl der Eingabemethode anzeigen</string>
+    <string name="enum__swipe_action__switch_to_prev_keyboard" comment="Enum value label">Zur vorherigen Tastatur wechseln</string>
+    <string name="enum__swipe_action__switch_to_prev_subtype" comment="Enum value label">Zur vorherigen Sprache bzw. zum vorherigen Layout wechseln</string>
+    <string name="enum__swipe_action__switch_to_next_subtype" comment="Enum value label">Zur nächsten Sprache bzw. zum nächsten Layout wechseln</string>
+    <string name="enum__swipe_action__toggle_smartbar_visibility" comment="Enum value label">Aktionsleiste ein- oder ausblenden</string>
+    <string name="enum__theme_mode__always_day" comment="Enum value label">Immer hell</string>
+    <string name="enum__theme_mode__always_night" comment="Enum value label">Immer dunkel</string>
+    <string name="enum__theme_mode__follow_system" comment="Enum value label">Wie das System</string>
+    <string name="enum__theme_mode__follow_time" comment="Enum value label">Nach Uhrzeit</string>
+    <string name="enum__utility_key_action__switch_to_emojis" comment="Enum value label">Zu Emojis wechseln</string>
+    <string name="enum__utility_key_action__switch_language" comment="Enum value label">Sprache wechseln</string>
+    <string name="enum__utility_key_action__switch_keyboard_app" comment="Enum value label">Tastatur-App wechseln</string>
+    <string name="enum__utility_key_action__dynamic_switch_language_emojis" comment="Enum value label">Dynamisch: Emojis oder Sprache wechseln</string>
+    <!-- Unit strings (symbols) -->
+    <!-- Unit strings (written words) -->
+    <plurals name="unit__hours__written">
+        <item quantity="one">{v} Stunde</item>
+        <item quantity="other">{v} Stunden</item>
+    </plurals>
+    <plurals name="unit__minutes__written">
+        <item quantity="one">{v} Minute</item>
+        <item quantity="other">{v} Minuten</item>
+    </plurals>
+    <plurals name="unit__seconds__written">
+        <item quantity="one">{v} Sekunde</item>
+        <item quantity="other">{v} Sekunden</item>
+    </plurals>
+    <plurals name="unit__items__written">
+        <item quantity="one">{v} Eintrag</item>
+        <item quantity="other">{v} Einträge</item>
+    </plurals>
+    <plurals name="unit__characters__written">
+        <item quantity="one">{v} Zeichen</item>
+        <item quantity="other">{v} Zeichen</item>
+    </plurals>
+    <plurals name="unit__candidates__written">
+        <item quantity="one">{v} Vorschlag</item>
+        <item quantity="other">{v} Vorschläge</item>
+    </plurals>
+    <string name="pref__suggestion__api30_inline_suggestions_enabled__label">Automatisch ausfüllen</string>
+    <string name="physical_keyboard__title">Externe Tastatur</string>
+    <string name="physical_keyboard__system_settings__title">Android-Einstellungen für externe Tastaturen</string>
+    <string name="physical_keyboard__system_settings__summary">Layouts, Tastenkürzel und Modifikatortasten</string>
+    <string name="physical_keyboard__system_settings__summary_not_attached">Verfügbar, sobald eine externe Tastatur verbunden ist</string>
+    <string name="physical_keyboard__show_on_screen_keyboard__title">Bildschirmtastatur anzeigen</string>
+    <string name="physical_keyboard__show_on_screen_keyboard__summary">Vokio auch bei angeschlossener externer Tastatur anzeigen</string>
+    <string name="settings__localization__display_keyboard_labels_in_subtype_language">Tastenbeschriftung in der Tastatursprache</string>
+    <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__label">Gelöschten Inhalt auch aus dem Verlauf entfernen</string>
+    <string name="pref__clipboard__clear_primary_clip_affects_history_if_unpinned__summary">Beim Leeren der Zwischenablage den Eintrag aus dem Verlauf entfernen, sofern er nicht angeheftet ist</string>
+    <string name="pref__clipboard__history_hide_on_next_text_field__label">Verlauf beim Wechsel des Textfelds schließen</string>
+    <string name="pref__clipboard__history_hide_on_paste__label">Verlauf nach dem Einfügen schließen</string>
+    <string name="pref__clipboard__num_history_grid_columns__label">Spalten im Verlauf</string>
+    <string name="enum__swipe_action__show_subtype_picker">Auswahl für Sprache &amp; Layout anzeigen</string>
+</resources>

@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/patrickgold/jetpref",
+  "version": "0.3.0-beta02",
+  "commit": "5198b8dbd0449967cdd0e6262897d4b92866ae01",
+  "license": "Apache-2.0",
+  "reason": "Compile Android UI sources with the same Compose BOM/compiler as Vokio; prebuilt experimental Material3 API ABI is incompatible. Datastore model/processor and stored preference schema remain unchanged.",
+  "source_changes": "None. Android-only Gradle build replaces upstream publication/multiplatform build.",
+  "source_sha256": {
+    "src/main/AndroidManifest.xml": "9724b38bfc7cfd41b22462a502a809c00ddc3c87962e149b69409d4d74a94a78",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/model/PreferenceDataAdapter.kt": "a5168c8ac8d1e16a9abf92ec3205426dca302f177de52279cdcfa557e15a731d",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/model/PreferenceDataEvaluatorScope.kt": "d1f387dcc7320864eb7e41ad1580be4d61e2cc8b2d9926545b27a02557b0c485",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/ui/Annotations.kt": "e00239714415d07362f55a31a186477b49f5aba12d759a3e2d52cdbd20fc4fd5",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/ui/ColorPickerPreference.kt": "38b8a460fe411e3cb09cd9e6b838f0da9a38811b7a42c3070936e532c198c739",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/ui/Common.kt": "c33a5b21ccf92c62a4cb01f0d9acd55b133447368a8eb84b172dd25a2fc217e9",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/ui/DialogPrefStrings.kt": "5fb766ca191d156ea804ee92140253fd3a6d432956001e258443bc153cb3205e",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/ui/DialogSliderPreference.kt": "ee2bc15fd4fb344f57cf593efd3392aec721acc7ff4ea330feb18cc144ea3279",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/ui/ListPreference.kt": "c2fc515c78f3402f833842ab520a64714d4c5541ff944dbec1ed200d44bded11",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/ui/LocalTimePickerPreference.kt": "b6c3d67c5ace15b62418addc46ff4ad242e45483b369ae9194c8dce420528f03",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/ui/Preference.kt": "4947ed7163fbe9c49dce7e8233ffde632a7ed233447616b31af50e66d73c7d4f",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/ui/PreferenceUi.kt": "b3f3ecd8a946268a64af644c4f868c39f3a7a638b920e3270f7c0c64024eac5b",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/ui/SwitchPreference.kt": "8a27772551d70d9c941c628f9629454a1030b8267a1323b4d7872d6a27de4c59",
+    "src/main/kotlin/dev/patrickgold/jetpref/datastore/ui/TextFieldPreference.kt": "9fa9eaf360ac063c2fc15115612954c48fc25e962633bf18fff3365569577058"
+  }
+}

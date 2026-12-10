@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <uses-feature android:name="android.hardware.microphone" android:required="true" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <queries>
+    <intent>
+      <action android:name="android.view.InputMethod" />
+    </intent>
+    <intent>
+      <action android:name="android.service.textservice.SpellCheckerService" />
+    </intent>
+  </queries>
+  <application android:name="de.sascha.voice.VoiceApp" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules" android:icon="@drawable/ic_dot" android:label="@string/vokio_display_name" android:enableOnBackInvokedCallback="true" android:supportsRtl="true" android:theme="@style/AppTheme" tools:targetApi="tiramisu" android:usesCleartextTraffic="false">
+    <activity android:name="dev.patrickgold.florisboard.app.FlorisAppActivity" android:icon="@mipmap/floris_app_icon" android:label="@string/settings__title" android:launchMode="singleTask" android:roundIcon="@mipmap/floris_app_icon_round" android:windowSoftInputMode="adjustResize" android:theme="@style/FlorisAppTheme.Splash" android:exported="false">
+            </activity>
+    <activity android:name="dev.patrickgold.florisboard.lib.crashutility.CrashDialogActivity" android:icon="@mipmap/floris_app_icon" android:label="@string/crash_dialog__title" android:configChanges="orientation|screenSize" android:theme="@style/CrashDialogTheme" />
+    <activity android:name="dev.patrickgold.florisboard.ime.clipboard.FlorisCopyToClipboardActivity" android:theme="@style/FlorisAppTheme.Transparent" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="image/*" />
+      </intent-filter>
+    </activity>
+    <provider android:name="dev.patrickgold.florisboard.ime.clipboard.provider.ClipboardMediaProvider" android:authorities="${applicationId}.provider.clipboard" android:grantUriPermissions="true" android:exported="false">
+        </provider>
+    <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.provider.file" android:grantUriPermissions="true" android:exported="false">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+    </provider>
+    <provider android:name="androidx.startup.InitializationProvider" android:authorities="${applicationId}.androidx-startup" android:exported="false" tools:node="merge">
+      <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" tools:node="remove" />
+    </provider>
+    <activity android:name="de.sascha.voice.MainActivity" android:exported="true" android:launchMode="singleTop" android:enableOnBackInvokedCallback="true" android:windowSoftInputMode="adjustResize">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+    <activity-alias android:name="de.sascha.voice.SplashActivity" android:targetActivity="de.sascha.voice.MainActivity" android:exported="true" />
+    <activity android:name="de.sascha.voice.SettingsEntryActivity" android:exported="true" android:excludeFromRecents="true" />
+    <activity android:name="de.sascha.voice.ProviderAccountsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+    <activity android:name="de.sascha.voice.TextShortcutsActivity" android:theme="@style/VokioSetupTheme" android:exported="false" android:enableOnBackInvokedCallback="true" android:windowSoftInputMode="adjustResize" />
+    <activity android:name="de.sascha.voice.DiagnosticsActivity" android:theme="@style/VokioSetupTheme" android:exported="false" android:enableOnBackInvokedCallback="true" />
+        <activity android:name="de.sascha.voice.SetupActivity" android:theme="@style/VokioSetupTheme" android:exported="false" android:enableOnBackInvokedCallback="true" android:windowSoftInputMode="adjustResize" />
+    <service android:name="de.sascha.voice.SparkyInputMethodService" android:exported="true" android:permission="android.permission.BIND_INPUT_METHOD" android:label="@string/vokio_display_name">
+      <intent-filter>
+        <action android:name="android.view.InputMethod" />
+      </intent-filter>
+      <meta-data android:name="android.view.im" android:resource="@xml/sparky_keyboard" />
+    </service>
+    <activity android:name="de.sascha.voice.MicrophonePermissionActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Material.Light.Dialog.Alert" />
+    <service android:name="de.sascha.voice.RecordingService" android:exported="false" android:foregroundServiceType="microphone|shortService" />
+  </application>
+</manifest>

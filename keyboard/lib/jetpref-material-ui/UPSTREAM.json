@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/patrickgold/jetpref",
+  "version": "0.3.0-beta02",
+  "commit": "5198b8dbd0449967cdd0e6262897d4b92866ae01",
+  "license": "Apache-2.0",
+  "reason": "Compile Android UI sources with the same Compose BOM/compiler as Vokio; prebuilt experimental Material3 API ABI is incompatible. Datastore model/processor and stored preference schema remain unchanged.",
+  "source_changes": "Vokio 0.20.24: JetPrefListItem wraps headings and unrestricted summaries instead of truncating to one/two lines; explicit single-line summaries remain supported. Android-only Gradle build retained. source_sha256 records the original upstream files.",
+  "source_sha256": {
+    "src/main/AndroidManifest.xml": "9724b38bfc7cfd41b22462a502a809c00ddc3c87962e149b69409d4d74a94a78",
+    "src/main/kotlin/dev/patrickgold/jetpref/material/ui/Annotations.kt": "d6637a423dd7522f67b9eb651aa878b5723a9366e74a033315119e9dca4ed9b8",
+    "src/main/kotlin/dev/patrickgold/jetpref/material/ui/ColorRepresentation.kt": "203410a2a656ff0fbed35d145044fb033e86299a6a394d14374ebc651a3ab33f",
+    "src/main/kotlin/dev/patrickgold/jetpref/material/ui/Common.kt": "9c71212b480b9a69fe1088b6e41920c935ddbf757a150fdf2ffc305138f3958b",
+    "src/main/kotlin/dev/patrickgold/jetpref/material/ui/JetPrefAlertDialog.kt": "4e45a25b755c7ca8259dadad543264d66cdc02b7dcf4f6907c33d38f8322a30d",
+    "src/main/kotlin/dev/patrickgold/jetpref/material/ui/JetPrefColorPicker.kt": "edd80af471f77648669360e120b5f1645174543d0e33019121ed0aafc2c3dd88",
+    "src/main/kotlin/dev/patrickgold/jetpref/material/ui/JetPrefDropdown.kt": "0f3a115b6b25c96006f991ca803f91453ca7db096cd6a3abd35447de703836a9",
+    "src/main/kotlin/dev/patrickgold/jetpref/material/ui/JetPrefListItem.kt": "d0e25c424bb9c7932bcd813b3f9d2202784469149bbd85e751d68e05953f4477",
+    "src/main/kotlin/dev/patrickgold/jetpref/material/ui/JetPrefTextField.kt": "2d97e1a36edc899a10f33aafc5107e1fdd6362d5f43aa6674660ba700cd14d94"
+  },
+  "patched_sha256": {
+    "src/main/kotlin/dev/patrickgold/jetpref/material/ui/JetPrefListItem.kt": "322d9892dab8fcd925294a9150c72b30202ffe2a00e3a9bd09351c716e824d86"
+  }
+}

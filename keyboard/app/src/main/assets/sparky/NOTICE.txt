@@ -1,0 +1,10 @@
+Vokio KI Keyboard by DENK FREQUENZ
+
+Keyboard foundation: FlorisBoard v0.5.2, Copyright The FlorisBoard Contributors, Apache License 2.0.
+https://github.com/florisboard/florisboard
+
+This is an independently modified downstream application. Changes include Vokio setup/provider UI, voice recording and editor delivery, translation preview, local predictive language engine and dictionaries, asynchronous gesture handling, package identity, branding and recovery-safe initialization. No endorsement by FlorisBoard, CleverType or Typeless is implied.
+
+wordfreq 3.1.1: Robyn Speer. Word data CC BY-SA 4.0; full attribution in nlp/wordfreq-NOTICE.txt; license in nlp/CC-BY-SA-4.0.txt. The .lex data carries attribution in its header.
+
+Word-pair models and orthographic statistics: Tatoeba contributors, https://tatoeba.org/en/downloads . German data CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/); source owners are listed in de.context.json. English data from the CC0 export. Aggregated word pairs and case forms; sentences are not bundled. Build scripts and dataset hashes are retained in the Vokio source project.
