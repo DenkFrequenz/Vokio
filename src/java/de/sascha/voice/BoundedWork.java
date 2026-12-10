@@ -32,5 +32,8 @@ final class BoundedWork {
     static boolean network(Runnable task){try{NETWORK.execute(task);return true;}catch(RejectedExecutionException busy){return false;}}
     static void disconnect(Runnable task){try{DISCONNECT.execute(task);}catch(RejectedExecutionException busy){/* Bounded: transport timeouts/worker finally remain responsible. */}}
     static void microphone(Runnable task){MIC.execute(task);} // At most start, stop and one terminal cleanup, fenced by owned mic lease.
+    // Optional native meter/config queries must never block input or hold up microphone stop/cleanup.
+    private static final ThreadPoolExecutor METER=lane("VokioRecorderStatus",0);
+    static boolean recorderStatus(Runnable task){try{METER.execute(task);return true;}catch(RejectedExecutionException busy){return false;}}
     static boolean editor(Runnable task){try{EDITOR.execute(task);return true;}catch(RejectedExecutionException busy){return false;}}
 }

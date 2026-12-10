@@ -25,6 +25,7 @@ public final class RecordingService extends Service {
     private static volatile int micOwner=-1;
     private CaptureAttempt attempt;
     private volatile boolean stopping;
+    private volatile float cachedLevel;
     private boolean cleanupDone,cleanupScheduled;
     private String cleanupMessage;
     private long cleanupDeliveryRevision;
@@ -43,19 +44,34 @@ public final class RecordingService extends Service {
     private final TextDelivery.Once delivery=new TextDelivery.Once();
     private final AudioManager.AudioRecordingCallback recordingMonitor=new AudioManager.AudioRecordingCallback(){
         @Override public void onRecordingConfigChanged(java.util.List<AudioRecordingConfiguration> configs){
-            if((recorder==null&&pcm==null)||finished||stopping)return;
-            // Local copies: the capture may be released on another thread between the two reads.
-            // A failing query ends the recording like a silenced microphone: the audio is kept, not discarded.
-            try{PcmCapture p=pcm;MediaRecorder r=recorder;AudioRecordingConfiguration own=p!=null?p.configuration():r!=null?r.getActiveRecordingConfiguration():null;if(own!=null&&own.isClientSilenced())interruptRecording();}
-            catch(RuntimeException e){interruptRecording();}
+            queryRecorderStatus();
         }
     };
     static long recordingSeconds(){RecordingService s=active;return s==null||s.started==0?0:Math.max(0,(SystemClock.elapsedRealtime()-s.started)/1000);}
     static float audioLevel(){
-        RecordingService s=active;if(s==null)return 0;
+        RecordingService s=active;if(s==null||s.stopping||s.finished)return 0;
         PcmCapture p=s.pcm;if(p!=null)return p.level;
-        try{return s.recorder==null?0:Math.min(1f,s.recorder.getMaxAmplitude()/12000f);}catch(RuntimeException stopped){return 0;}
+        return s.cachedLevel;
     }
+    private void queryRecorderStatus(){
+        if(finished||stopping||started==0)return;
+        final PcmCapture p=pcm;final MediaRecorder r=recorder;
+        if(p==null&&r==null)return;
+        BoundedWork.recorderStatus(()->{
+            if(finished||stopping||p!=pcm||r!=recorder)return;
+            boolean interrupted=false;
+            try{
+                AudioRecordingConfiguration own=p!=null?p.configuration():r.getActiveRecordingConfiguration();
+                interrupted=own!=null&&own.isClientSilenced();
+                if(r!=null&&!interrupted&&!stopping&&!finished)cachedLevel=Math.min(1f,r.getMaxAmplitude()/12000f);
+            }catch(RuntimeException unavailable){interrupted=true;}
+            if(interrupted)app.main.post(()->{if(current()&&!stopping&&p==pcm&&r==recorder)interruptRecording();});
+        });
+    }
+    private final Runnable statusPoll=new Runnable(){public void run(){
+        if(!current()||stopping)return;
+        queryRecorderStatus();app.main.postDelayed(this,100);
+    }};
     static String currentAudioName(){RecordingService s=active!=null?active:pendingCleanup;return s==null?"":s.audioName;}
     static boolean hasOwner(){return active!=null||pendingCleanup!=null;}
     static boolean microphoneOwned(){return micOwner>=0;}
@@ -75,7 +91,7 @@ public final class RecordingService extends Service {
     }
     private Notification notification(String text,boolean recording){
         Notification.Builder b=new Notification.Builder(this,"recording").setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(getString(R.string.vokio_display_name)).setContentText(text).setContentIntent(app.homePending())
+            .setContentTitle("Vokio").setContentText(text).setContentIntent(app.homePending())
             .setOngoing(true).setVisibility(Notification.VISIBILITY_PRIVATE).setOnlyAlertOnce(true);
         if(recording)b.addAction(new Notification.Action.Builder(null,"Stoppen",action("STOP",10)).build());
         b.addAction(new Notification.Action.Builder(null,"Abbrechen",action("CANCEL",11)).build());return b.build();
@@ -92,7 +108,7 @@ public final class RecordingService extends Service {
         if(foreground)return;
         try{
             Notification notice=new Notification.Builder(this,"recording").setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(getString(R.string.vokio_display_name)).setContentText("Aufnahme nicht gestartet").setContentIntent(app.homePending())
+                .setContentTitle("Vokio").setContentText("Aufnahme nicht gestartet").setContentIntent(app.homePending())
                 .setVisibility(Notification.VISIBILITY_PRIVATE).setOnlyAlertOnce(true)
                 .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_DEFERRED).build();
             startForeground(1,notice,Build.VERSION.SDK_INT>=34?ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE:0);
@@ -178,6 +194,7 @@ public final class RecordingService extends Service {
                     app.reportStart(StartStatus.Code.RECORDING,null);app.state("recording",app.testMode?"Lokaler Mikrofontest läuft (max. 30 s).":realtime!=null?"Aufnahme und Übertragung laufen. Abbrechen beendet die Übertragung; bereits gesendetes Audio lässt sich nicht zurückholen.":"Aufnahme läuft. Tippen zum Stoppen; Abbrechen behält vorhandene Texte.");
                     getSystemService(NotificationManager.class).notify(1,notification(realtime!=null?"Aufnahme und Audioübertragung laufen":"Aufnahme läuft",true));
                     app.main.postDelayed(limit,app.testMode?30000:300000);app.main.postDelayed(ticker,1000);
+                    statusPoll.run();
                     String pending=app.gate.takePending();if("CANCEL".equals(pending))cancel("Start abgebrochen.");else if("STOP".equals(early)||"STOP".equals(pending))stopRecording();
                 });
                 if(!app.testMode)prepareConfiguration();
@@ -210,10 +227,14 @@ public final class RecordingService extends Service {
     private void interruptRecording(){stopCapture(true);}
     private void stopCapture(boolean interrupted){
         if(!current()||(recorder==null&&pcm==null)||stopping)return;stopping=true;
+        // Acknowledge the first press before any native work. Further STOPs cannot queue duplicate work.
+        // Stop the PCM reader immediately even when the native microphone lane is delayed.
+        if(pcm!=null)pcm.requestStop();
+        cachedLevel=0;app.main.removeCallbacks(statusPoll);
+        app.state("stopping",interrupted?"Mikrofon unterbrochen. Aufnahme wird gesichert.":"Aufnahme wird beendet …");
         if(interrupted&&pendingRealtime!=null)pendingRealtime.cancel();
         if(!interrupted)stopRequestedAt=SystemClock.elapsedRealtime();
         app.main.removeCallbacks(limit);app.main.removeCallbacks(ticker);
-        app.message=interrupted?"Mikrofon unterbrochen. Aufnahme wird gesichert.":"Aufnahme wird gestoppt …";app.changed();
         final long stopQueuedAt=SystemClock.elapsedRealtime();
         BoundedWork.microphone(()->{
             final long stopEnteredAt=SystemClock.elapsedRealtime();long stoppedAt=stopEnteredAt;
@@ -339,7 +360,8 @@ public final class RecordingService extends Service {
         if(configuration!=null)configuration.cancel(false);
         if(realtime!=null)realtime.cancel();
         if(client!=null)client.cancel(); // Nonblocking; disconnect is in bounded separate lane.
-        app.main.removeCallbacks(limit);app.main.removeCallbacks(ticker);app.main.removeCallbacks(deadline);
+        app.main.removeCallbacks(limit);app.main.removeCallbacks(ticker);app.main.removeCallbacks(deadline);app.main.removeCallbacks(statusPoll);
+        cachedLevel=0;if(pcm!=null)pcm.requestStop();
         if(id==app.gate.generation){app.gate.closing();app.target=null;app.state("closing","Abbruch/Abschluss läuft. Mikrofon wird freigegeben …");}
         if(historyId!=null){final String h=historyId;final long a=historyAttempt;app.historyIo.execute(()->{try{app.history.interrupted(h,a);app.historyChanged();}catch(HistoryStore.Problem ignored){/* Existing text/audio remains. */}});}
         queueCleanup();

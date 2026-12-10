@@ -139,3 +139,18 @@
 -keepclassmembers class de.sascha.voice.TextDelivery$Once {
     <init>();
 }
+
+# Separate signed fixture delays the existing workers, using the shipped recorder and touch UI.
+-keepclassmembers class de.sascha.voice.BoundedWork {
+    static void microphone(java.lang.Runnable);
+    static boolean recorderStatus(java.lang.Runnable);
+}
+-keepclassmembers class de.sascha.voice.RecordingService {
+    static de.sascha.voice.RecordingService active;
+    de.sascha.voice.PcmCapture pcm;
+    static boolean hasOwner();
+    static boolean microphoneOwned();
+}
+-keepclassmembers class de.sascha.voice.PcmCapture {
+    java.lang.Thread reader;
+}

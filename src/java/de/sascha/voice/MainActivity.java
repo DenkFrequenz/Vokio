@@ -768,7 +768,7 @@ public final class MainActivity extends androidx.activity.ComponentActivity {
         boolean alert=recording||!busy&&notice&&(app.dictationFailed||app.startStatus.failed()||app.previewSaveFailed);phase.setTextColor(alert?RED:VIOLET);
         if(historyReload!=null)historyReload.setVisibility(historyFailed||!app.historyIssue.isEmpty()?View.VISIBLE:View.GONE);
         statusDot.setBackground(surface(alert?RED:VIOLET,8,0));
-        progress.setVisibility("starting".equals(app.phase)||"processing".equals(app.phase)?View.VISIBLE:View.GONE);
+        progress.setVisibility(busy&&!recording?View.VISIBLE:View.GONE);
         boolean mic=checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED;
         boolean notification=checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)==PackageManager.PERMISSION_GRANTED;
         boolean key=app.vault.hasKey();

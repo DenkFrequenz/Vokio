@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 — 2026-12-10
+
+- Keep recorder level and configuration queries off the keyboard UI thread and separate from microphone stop/cleanup work. A delayed status query no longer blocks the send or cancel controls.
+- Acknowledge Send immediately with a stopping state. Repeated taps do not queue another stop, and cancellation remains available.
+- Use nonblocking PCM reads and stop the reader before native microphone teardown, including when teardown is delayed.
+- Add delayed-worker and repeated recording regression checks for both audio modes, cancellation and editor changes.
+
 ## 1.0.1 — 2026-12-10
 
 - Fix dictations being withheld when optional formatting is rejected, incomplete or unavailable. The recognized text now follows normal insertion, with any independently verified name spellings preserved.

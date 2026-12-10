@@ -11,7 +11,7 @@ public final class SparkyDesign {
     static State state(String phase,boolean hasResult,boolean recovery){
         if("recording".equals(phase))return State.RECORDING;
         if("starting".equals(phase))return State.STARTING;
-        if("processing".equals(phase))return State.PROCESSING;
+        if("processing".equals(phase)||"stopping".equals(phase)||"closing".equals(phase))return State.PROCESSING;
         if("error".equals(phase)||recovery)return State.ATTENTION;
         return hasResult?State.RESULT:State.READY;
     }

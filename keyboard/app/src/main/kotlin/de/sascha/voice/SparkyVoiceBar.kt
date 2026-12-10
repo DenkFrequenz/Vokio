@@ -167,7 +167,12 @@ fun SparkyVoiceBar(textMode: Boolean = false) {
                 Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
                     CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                     Spacer(Modifier.width(10.dp))
-                    Text(if (app.phase == "starting") "Mikrofon startet" else "Text wird fertig", fontSize = 14.sp, maxLines = 1)
+                    Text(when (app.phase) {
+                        "starting" -> "Mikrofon startet"
+                        "stopping" -> "Aufnahme wird beendet"
+                        "closing" -> "Aufnahme wird geschlossen"
+                        else -> "Text wird fertig"
+                    }, fontSize = 14.sp, maxLines = 1)
                 }
             } else {
                 if (away) IconButton(onClick = { toKeys() }) { Icon(Icons.Default.Keyboard, "Zur Tastatur") }

@@ -9,6 +9,7 @@ final class UiLayoutPolicy {
         return widthDp>heightDp&&widthDp>=840&&usable/Math.max(1f,fontScale)>=720;
     }
     static String phaseLabel(String phase){
+        if("stopping".equals(phase))return "Aufnahme wird beendet";
         if("closing".equals(phase))return "Abschluss wird bestätigt";
         if("recording".equals(phase))return "Aufnahme läuft";
         if("starting".equals(phase))return "Wird gestartet";

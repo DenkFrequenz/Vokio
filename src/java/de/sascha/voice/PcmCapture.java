@@ -30,7 +30,8 @@ final class PcmCapture {
             Wav.header(out,0);byte[] buffer=new byte[9600];
             try{
                 while(running){
-                    int n=recorder.read(buffer,0,buffer.length,AudioRecord.READ_BLOCKING);
+                    int n=recorder.read(buffer,0,buffer.length,AudioRecord.READ_NON_BLOCKING);
+                    if(n==0){java.util.concurrent.locks.LockSupport.parkNanos(10_000_000L);continue;}
                     if(n<=0){if(running)throw new IOException("PCM read failed");break;}
                     if((n&1)!=0)throw new IOException("PCM frame incomplete");
                     int peak=0;
@@ -51,10 +52,13 @@ final class PcmCapture {
     static final long MIN_KEPT_BYTES=33_600;
     /** After a failed read: the file is complete and long enough to be kept for a retry. */
     boolean keptAfterFailure(){return kept;}
+    void requestStop(){running=false;if(reader!=null)java.util.concurrent.locks.LockSupport.unpark(reader);}
     boolean stop(){
-        running=false;
-        try{if(recorder.getRecordingState()==AudioRecord.RECORDSTATE_RECORDING)recorder.stop();}catch(RuntimeException e){valid=false;}
+        requestStop();
+        // Finish the bounded nonblocking read before native stop: never wait for stop to unblock read.
         if(reader!=null)try{reader.join(2000);}catch(InterruptedException e){Thread.currentThread().interrupt();return false;}
+        if(reader!=null&&reader.isAlive())return false;
+        try{if(recorder.getRecordingState()==AudioRecord.RECORDSTATE_RECORDING)recorder.stop();}catch(RuntimeException e){valid=false;}
         return valid&&(reader==null||!reader.isAlive());
     }
     boolean release(AudioManager.AudioRecordingCallback monitor){

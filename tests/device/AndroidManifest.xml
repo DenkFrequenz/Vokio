@@ -38,4 +38,5 @@
 <instrumentation android:name=".SuggestionBarInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
 <instrumentation android:name=".NameLookupInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
 <instrumentation android:name=".DictationFallbackInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
+<instrumentation android:name=".RecorderStopInstrumentation" android:targetPackage="de.denkfrequenz.vokio" android:functionalTest="true"/>
 </manifest>
