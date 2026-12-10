@@ -44,9 +44,10 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         return if (choices.isEmpty()) SpellingResult.validWord() else SpellingResult.typo(choices)
     }
     override suspend fun suggest(subtype: Subtype, content: EditorContent, maxCandidateCount: Int, allowPossiblyOffensive: Boolean, isPrivateSession: Boolean): List<SuggestionCandidate> = withContext(Dispatchers.Default) {
-        val lexicon = dictionary(subtype) ?: return@withContext emptyList()
         val word = content.composingText
         val before = content.textBeforeSelection.dropLast(word.length.coerceAtMost(content.textBeforeSelection.length))
+        if (word.isBlank() && before.isBlank()) return@withContext emptyList()
+        val lexicon = dictionary(subtype) ?: return@withContext emptyList()
         val local = if (isPrivateSession) emptyList() else de.sascha.voice.PredictionMemory.predict(context, language(subtype), before, word)
         val personalKnown = !isPrivateSession && de.sascha.voice.PredictionMemory.knows(context, language(subtype), word)
         val personalCorrection = personalCorrection(subtype, lexicon, word, before, isPrivateSession)

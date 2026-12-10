@@ -29,9 +29,10 @@ public final class InfoLinksInstrumentation extends PersonalizationInstrumentati
             Uri uri=opened==null?null:opened.getData();
             check(uri!=null&&"https".equals(uri.getScheme())&&"github.com".equals(uri.getHost())&&"/DenkFrequenz/Vokio/issues/new".equals(uri.getPath()),"report action opens Vokio GitHub Issues");
             check(uri!=null&&"bug_report.yml".equals(uri.getQueryParameter("template")),"report action selects the English bug report form");
-            check(uri!=null&&uri.getQueryParameter("version").startsWith("0.20.53")&&uri.getQueryParameter("android").startsWith("Android "),"report pre-fills application and Android versions");
+            String version=getTargetContext().getPackageManager().getPackageInfo(getTargetContext().getPackageName(),0).versionName;
+            check(uri!=null&&uri.getQueryParameter("version").startsWith(version)&&uri.getQueryParameter("android").startsWith("Android "),"report pre-fills application and Android versions");
             check(uri!=null&&uri.getQueryParameterNames().size()==3,"report shares only template and version metadata");
-            shot("53-info-contact");out.putString("status",failed.isEmpty()?"passed":"failed");
+            shot("info-contact");out.putString("status",failed.isEmpty()?"passed":"failed");
         }catch(Throwable failure){out.putString("status","failed");out.putString("failure",failure.toString());}
         finally{removeMonitor(browser);if(activity!=null){final Activity a=activity;runOnMainSync(a::finish);}}
         out.putString("passed_checks",String.join("; ",passed));out.putString("failed_checks",String.join("; ",failed));

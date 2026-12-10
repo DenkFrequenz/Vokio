@@ -166,6 +166,7 @@ data class EmojiSuggestionCandidate(
     override val isEligibleForUserRemoval: Boolean = false,
     override val icon: ImageVector? = null,
     override val sourceProvider: SuggestionProvider? = null,
+    val sourceText: String? = null,
 ) : SuggestionCandidate {
     override val text = emoji.value
     override val secondaryText = if (showName) emoji.name else null

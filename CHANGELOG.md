@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.54 — 2026-12-10
+
+- Distribute suggestions across three equal-width slots with centered, larger labels and clear separators. Scrollable mode keeps additional matches available.
+- Stop showing generic corpus words in empty text fields. Contextual next-word suggestions remain available after typing.
+- Suggest matching emojis alongside the typed word by default, without requiring a colon. Prefer the keyboard language and avoid substring-only matches.
+- Keep a fixed gap between recording duration and the finish button, including longer recording times.
+
 ## 0.20.53 — 2026-12-10
 
 - Added **Info & Kontakt** in public app settings with direct links to the Vokio repository and GitHub bug reports.

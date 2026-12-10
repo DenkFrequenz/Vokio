@@ -24,6 +24,13 @@ public final class EmojiMatchChecks {
   ok(EmojiMatch.fold("Lächelndes Gesicht").equals("lachelndes gesicht")&&EmojiMatch.fold("Fußball").equals("fussball")&&EmojiMatch.fold(null).isEmpty(),"folding");
   ok(find(all,"").isEmpty()&&find(all,"   ").isEmpty(),"empty search finds nothing");
   ok(find(all,"qqqxyz").isEmpty(),"nonsense finds nothing");
+  List<String> hats=EmojiMatch.suggest(all,"Hut",5);
+  ok(hats.size()>=2&&hats.subList(0,2).contains("🎩")&&hats.subList(0,2).contains("👒"),"inline Hut offers hats first: "+hats);
+  ok(!hats.contains("🛡️")&&!hats.contains("🔒")&&!hats.contains("😷"),"Hut does not match inside Schutz");
+  ok(EmojiMatch.suggest(all,"",5).isEmpty()&&EmojiMatch.suggest(all,"   ",5).isEmpty(),"no emoji before typing");
+  ok(EmojiMatch.suggest(all,"Hut",0).isEmpty(),"inline limit respected");
+  ok(EmojiMatch.suggest(all,"Pizza",2).contains("🍕")&&EmojiMatch.suggest(all,"Katze",3).contains("🐈"),"ordinary German words suggest matching emojis");
+  ok(EmojiMatch.suggest(all,"hu",5).isEmpty()&&EmojiMatch.suggest(all,"qqqxyz",5).isEmpty(),"no unrelated inline suggestions for partial or unknown words");
 
   List<String> herz=find(all,"herz");ok(herz.contains("❤️")&&herz.size()>=10,"herz finds hearts: "+herz);
   ok(herz.get(0).equals("♥️")&&herz.indexOf("❤️")<8,"the plain heart first, the red heart among the first eight: "+herz);

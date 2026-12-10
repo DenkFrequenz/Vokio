@@ -188,7 +188,8 @@
   "smartbar-candidate-word": {
     "background": "transparent",
     "foreground": "var(--on-background)",
-    "font-size": "14sp",
+    "font-size": "18sp",
+    "text-align": "center",
     "margin": "4dp",
     "padding": "8dp 0dp",
     "shape": "rectangle()",
@@ -206,7 +207,8 @@
   "smartbar-candidate-clip": {
     "background": "transparent",
     "foreground": "var(--on-background)",
-    "font-size": "14sp",
+    "font-size": "18sp",
+    "text-align": "center",
     "margin": "4dp",
     "padding": "8dp 0dp",
     "shape": "rounded-corner(8%, 8%, 8%, 8%)",

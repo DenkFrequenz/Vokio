@@ -221,10 +221,11 @@ val FlorisImeThemeBaseStyle = SnyggStylesheet.v2 {
     FlorisImeUi.SmartbarCandidateWord.elementName {
         background = rgbaColor(0, 0, 0, 0f)
         foreground = `var`("--on-background")
-        fontSize = fontSize(14.sp)
+        fontSize = fontSize(18.sp)
         margin = padding(4.dp)
         padding = padding(8.dp, 0.dp)
         shape = rectangleShape()
+        textAlign = textAlign(TextAlign.Center)
         textMaxLines = textMaxLines(1)
         textOverflow = textOverflow(TextOverflow.Ellipsis)
     }
@@ -239,10 +240,11 @@ val FlorisImeThemeBaseStyle = SnyggStylesheet.v2 {
     FlorisImeUi.SmartbarCandidateClip.elementName {
         background = rgbaColor(0, 0, 0, 0f)
         foreground = rgbaColor(220, 220, 220)
-        fontSize = fontSize(14.sp)
+        fontSize = fontSize(18.sp)
         margin = padding(4.dp)
         padding = padding(8.dp, 0.dp)
         shape = roundedCornerShape(8)
+        textAlign = textAlign(TextAlign.Center)
         textMaxLines = textMaxLines(1)
         textOverflow = textOverflow(TextOverflow.Ellipsis)
     }

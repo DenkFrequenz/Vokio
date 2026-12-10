@@ -158,6 +158,7 @@ fun SparkyVoiceBar(textMode: Boolean = false) {
             if (recording) {
                 IconButton(onClick = { app.command("CANCEL") }) { Icon(Icons.Default.Close, "Diktat abbrechen") }
                 DictationMeter(Modifier.weight(1f).height(40.dp))
+                Spacer(Modifier.width(16.dp))
                 FilledIconButton(onClick = { app.command("STOP") }, modifier = Modifier.size(48.dp), shape = androidx.compose.foundation.shape.CircleShape) {
                     Icon(Icons.Default.Check, "Diktat beenden", Modifier.size(24.dp))
                 }
@@ -288,7 +289,10 @@ private fun DictationMeter(modifier: Modifier) {
                     androidx.compose.ui.geometry.Size((step * .55f).coerceAtLeast(1f), height), androidx.compose.ui.geometry.CornerRadius(3.dp.toPx()))
             }
         }
-        Text("%d:%02d".format(seconds / 60, seconds % 60), fontSize = 13.sp)
+        Text("%d:%02d".format(seconds / 60, seconds % 60),
+            modifier = Modifier.widthIn(min = 44.dp).semantics { contentDescription = "Aufnahmedauer" },
+            fontSize = 14.sp, textAlign = TextAlign.End, maxLines = 1,
+            style = LocalTextStyle.current.copy(fontFeatureSettings = "tnum"))
     }
 }
 
