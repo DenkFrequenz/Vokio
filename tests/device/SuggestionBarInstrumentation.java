@@ -11,8 +11,10 @@ import java.util.*;
 /** Real release keyboard touches and bounds. Recording layout is synthetic: no microphone or API call. */
 public class SuggestionBarInstrumentation extends TypingInstrumentation {
     void blank() throws Exception {
-        shell("am broadcast -a de.vokio.fixture.COMMAND -p de.vokio.fixture --es op typing --es text '' --ei type 131073");
+        getContext().sendBroadcast(new Intent("de.vokio.fixture.COMMAND").setPackage("de.vokio.fixture")
+            .putExtra("op","typing").putExtra("text","").putExtra("type",131073));
         Thread.sleep(700);layout();
+        expect("","fixture opens an actually empty editor");
     }
     void noStarters(String label) {
         check(node("die",true)==null&&node("der",true)==null&&node("und",true)==null&&node("in",true)==null,label);
@@ -82,6 +84,7 @@ public class SuggestionBarInstrumentation extends TypingInstrumentation {
             shell("ime enable "+ime);shell("ime set "+ime);shell("am start -n de.vokio.fixture/.EditorActivity");Thread.sleep(1500);
             blank();noStarters("empty editor has no generic starter words");shot("54-empty-editor");
             type("hut");Thread.sleep(1200);
+            shot("54-hut-suggestions");
             check(node("Hut",true)!=null,"typed word is offered");
             check(node("🎩",true)!=null&&node("👒",true)!=null,"matching hat emojis appear without a colon");
             equalSlots();shot("54-hut-suggestions");
@@ -99,7 +102,7 @@ public class SuggestionBarInstrumentation extends TypingInstrumentation {
             reset(131073);type("nachrihct");Thread.sleep(650);tap("Nachricht");expect("Test Nachricht","word correction touch still commits the visible candidate");
             blank();recordingLayout();
             result.putString("status",failed.isEmpty()?"passed":"failed");
-        } catch(Throwable e) {result.putString("status","failed");result.putString("failure",e.toString());}
+        } catch(Throwable e) {result.putString("status","failed");result.putString("failure",e.toString());try{shot("54-failure");}catch(Exception ignored){}}
         finally {SharedPreferences.Editor edit=prefs.edit();if(hadLearning)edit.putBoolean("keyboard_learning",learning);else edit.remove("keyboard_learning");edit.commit();}
         result.putString("passed_checks",String.join("; ",passed));result.putString("failed_checks",String.join("; ",failed));
         result.putInt("checks",passed.size()+failed.size());finish("passed".equals(result.getString("status"))?-1:0,result);
