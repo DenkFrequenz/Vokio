@@ -106,3 +106,23 @@
     public float getY(int);
     public *** resample(int);
 }
+
+# Narrow reflection boundary for the signed, separate name-pipeline regression fixture.
+# Provider responses remain exclusively in the fixture, never in the release application.
+-keepclassmembers class de.sascha.voice.OpenAiClient {
+    <init>();
+    boolean nameLookup;
+    java.lang.String nameSources;
+    de.sascha.voice.OpenAiClient$Result finishText(java.lang.String, de.sascha.voice.ProviderConfig, boolean, java.lang.String, de.sascha.voice.PhaseTrace);
+}
+-keepclassmembers class de.sascha.voice.ProviderConfig {
+    static de.sascha.voice.ProviderConfig parse(java.lang.String);
+}
+-keepclassmembers class de.sascha.voice.PhaseTrace {
+    <init>(java.util.function.Consumer);
+}
+-keepclassmembers class de.sascha.voice.OpenAiClient$Result {
+    java.lang.String original;
+    java.lang.String text;
+    boolean autoInsert;
+}

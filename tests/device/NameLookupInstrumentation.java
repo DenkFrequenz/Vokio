@@ -57,7 +57,8 @@ public final class NameLookupInstrumentation extends Instrumentation {
             Class<?> clientType=loader.loadClass("de.sascha.voice.OpenAiClient"),configType=loader.loadClass("de.sascha.voice.ProviderConfig"),traceType=loader.loadClass("de.sascha.voice.PhaseTrace");
             Object client=construct(clientType,new Class<?>[]{});
             Field enabled=clientType.getDeclaredField("nameLookup");enabled.setAccessible(true);enabled.setBoolean(client,true);
-            Method legacy=configType.getDeclaredMethod("legacy",String.class);legacy.setAccessible(true);Object config=legacy.invoke(null,"synthetic-not-a-real-key");
+            Method parse=configType.getDeclaredMethod("parse",String.class);parse.setAccessible(true);
+            Object config=parse.invoke(null,object("version",1,"speech",object("provider","OPENAI","key","synthetic-not-a-real-key","base","","model","gpt-4o-transcribe"),"format",object("provider","OPENAI","key","synthetic-not-a-real-key","base","","model","gpt-4.1-mini")).toString());
             Object trace=construct(traceType,new Class<?>[]{Consumer.class},(Consumer<Object>)e->{});
             Method finish=clientType.getDeclaredMethod("finishText",String.class,configType,boolean.class,String.class,traceType);finish.setAccessible(true);
             Object output=finish.invoke(client,RAW,config,true,"Deutsch",trace);
