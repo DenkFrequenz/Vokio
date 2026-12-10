@@ -1,33 +1,53 @@
 # Vokio
 
-Eine Android-Tastatur zum Tippen, Diktieren und Übersetzen. Deutsche Diktate werden auf Wunsch bereinigt und formatiert. Das Mikrofon schreibt Deutsch; die separate Übersetzung bietet 31 Zielsprachen.
+An Android keyboard for offline typing, German voice dictation and translation using your own AI provider accounts.
 
-## Installieren
+**[Download the latest release](https://github.com/DenkFrequenz/Vokio/releases/latest)** · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md) · [Build from source](BUILDING.md)
 
-Die signierte öffentliche APK steht unter [Releases](https://github.com/DenkFrequenz/Vokio/releases). Android 13 oder neuer wird benötigt.
+## Features
 
-Beim ersten Start hilft der Einrichtungsassistent:
+- Local word suggestions, autocorrection and swipe typing without an API key or internet connection.
+- German dictation with optional cleanup: spoken corrections, punctuation, paragraphs, lists and numeric formatting.
+- A separate translation action with 31 target languages.
+- Personal vocabulary for names and specialist terms.
+- A compact toolbar with drag-and-drop ordering, selectable actions and custom labels.
+- Keyboard colors, key shapes and sizing with a preview.
+- Local dictation history and configurable clipboard tools.
+- Primary and fallback provider accounts for voice recognition and text processing.
 
-1. Eigenen KI-Zugang einrichten oder „KI später einrichten“ wählen.
-2. Für KI-Funktionen der beschriebenen Datenübertragung zustimmen.
-3. Vokio in Android aktivieren und als Tastatur auswählen. Für Diktate zusätzlich das Mikrofon freigeben. Benachrichtigungen sind optional.
-4. Einrichtung abschließen. Danach öffnet die App direkt die Einstellungen.
+The current app interface is in German. Documentation and release notes are in English. Speech recognition and AI can make mistakes; review names, numbers and meaning before sending text.
 
-Zum normalen Tippen ist kein API-Schlüssel erforderlich. Diktieren, Textaufbereitung und Übersetzen verwenden eigene Anbieterkonten; dabei können API-Kosten beim Anbieter entstehen. Ein ChatGPT-Abonnement ersetzt keinen API-Zugang.
+## Install
 
-## Anpassen
+Requires **Android 13 or later**. Download the signed APK from the release page and open it on your device. If Android asks, allow installation from the app used to open the APK.
 
-* **Leiste & Kurzbefehle:** kleine Tasten für Diktieren, Übersetzen, Kopieren, Einfügen und weitere Werkzeuge. Gedrückt halten und ziehen ändert die Reihenfolge. Eigene Beschriftungen sind möglich.
-* **Tastaturdesign:** Farbstile, eigene Farben und vier Tastenformen mit Vorschau.
-* **Sprache & KI:** eigene Zugänge, getrennte Haupt- und Ersatzzugänge für Sprache und Text sowie eine Wörterliste für Eigennamen.
-* **Verlauf:** Diktate auf dem Gerät wiederfinden und löschen.
+The first-run assistant lets you connect an AI account or choose **KI später einrichten** to start with offline typing. Enable Vokio in Android, select it as your keyboard and finish setup. Later launches open the settings directly.
 
-Die Anbieterwahl bietet **OpenAI, Anthropic, Deepgram und OpenRouter**. Ein OpenAI-API-Zugang kann beide Aufgaben übernehmen: deine Stimme erkennen und das Diktat aufbereiten. Alternativ erkennt Deepgram deine Stimme; OpenAI, Anthropic oder OpenRouter übernehmen anschließend Korrekturen, Formatierung und Übersetzung. Die beiden Schritte werden direkt in der Einrichtung erklärt. OpenRouter ist dort direkt erreichbar; unter „Modelle selbst auswählen“ lassen sich die Modellnamen anpassen. Die gewählten Modelle müssen im eigenen Konto verfügbar sein.
+Dictation requires microphone permission and consent to provider data transmission. Notifications are optional. Tap the microphone for German dictation, or select a target language with the separate translation shortcut and speak German.
 
-Die öffentliche App enthält keine vorgegebenen privaten Schlüssel. Sie hat die App-Kennung `de.denkfrequenz.vokio` und eine eigene Signatur. Einstellungen und Konten anderer Vokio-Varianten werden nicht übernommen.
+## AI providers
 
-## Hinweise
+There are two steps: recognize your voice, then clean up or translate the text. One OpenAI account can do both.
 
-Spracherkennung und KI können Namen, Zahlen und Aussagen falsch erfassen. Vor dem Senden den fertigen Text prüfen. Die Wörterliste kann Eigennamen unterstützen, garantiert aber keine fehlerfreie Erkennung. Die optionale Websuche nach App-Namen ist zunächst ausgeschaltet.
+| Provider | Voice recognition | Text cleanup and translation |
+| --- | --- | --- |
+| OpenAI | Yes | Yes |
+| Deepgram | Yes | No |
+| Anthropic | No | Yes |
+| OpenRouter | No | Yes |
 
-[Änderungen](CHANGELOG.md) · [Datenverarbeitung](PRIVACY.md) · [Selbst bauen](BUILDING.md) · [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md)
+For example, combine Deepgram for recognition with OpenRouter for text processing. Choose supported models available in your account. Fallback accounts receive data when the previous configured account fails. Provider API charges may apply; a ChatGPT subscription is not an API account.
+
+The public app contains **no bundled API keys**. Its package ID is `de.denkfrequenz.vokio`, with separate data from other Vokio editions.
+
+## Privacy and support
+
+Typed input and local suggestions stay on the device. AI dictation sends audio and text to configured providers after you enable transmission. Optional product-name web lookup is off by default. See [PRIVACY.md](PRIVACY.md).
+
+[Report a problem](https://github.com/DenkFrequenz/Vokio/issues) with your Vokio version, Android version and reproduction steps. Do not include API keys, private dictations or credentials.
+
+## Source and licenses
+
+This repository contains the public application's source, build scripts and tests. Release source archives also build without Git; see [BUILDING.md](BUILDING.md).
+
+Vokio builds on FlorisBoard and is distributed under [Apache-2.0](LICENSE), with separately licensed third-party resources. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). It is not an official product of FlorisBoard, CleverType, Typeless or Wispr Flow.

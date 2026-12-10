@@ -1,7 +1,7 @@
-# Herkunft und Lizenzhinweise
+# Third-party notices
 
-Die Tastatur basiert auf FlorisBoard. Dessen [Apache-2.0-Lizenz](keyboard/LICENSE), Copyright-Hinweise und Quellheader bleiben erhalten. Vokio ist eine unabhängig angepasste Anwendung und kein offizielles Produkt von FlorisBoard, CleverType, Typeless oder Wispr Flow.
+Vokio is based on FlorisBoard. Its [Apache-2.0 license](keyboard/LICENSE), copyright notices and source headers are retained.
 
-Weitere Hinweise zu Wörterbüchern, Sprachdaten, Schriften und sonstigen enthaltenen Ressourcen stehen in [NOTICE.txt](keyboard/app/src/main/assets/sparky/NOTICE.txt) sowie den jeweiligen Ressourcendateien. Die enthaltenen Lizenztexte bleiben Bestandteil der APK und des Quellcodes.
+Additional notices for dictionaries, language data, fonts and other resources are in [NOTICE.txt](keyboard/app/src/main/assets/sparky/NOTICE.txt) and the corresponding resource files. These license texts remain part of the APK and source distribution. Third-party resources retain their respective licenses.
 
-Die Bereitstellung des Quellcodes ändert die jeweiligen Lizenzbedingungen nicht.
+Vokio is independently modified and is not an official product of FlorisBoard, CleverType, Typeless or Wispr Flow.

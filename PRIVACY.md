@@ -1,15 +1,25 @@
-# Datenverarbeitung in Vokio
+# Privacy and data processing
 
-Getippte Eingaben, Wortvorschläge und Wischgesten werden lokal verarbeitet. Vokio enthält keine Werbung und keine Analyse- oder Tracking-SDKs.
+Typed input, local suggestions, autocorrection and swipe gestures are processed on the device. Vokio contains no advertising or analytics/tracking SDKs.
 
-API-Zugänge und Diktatverlauf werden auf dem Gerät verschlüsselt gespeichert. Die Android-Sicherung ist für die App deaktiviert. Verlauf und Zugänge lassen sich in der App entfernen. Zwischenablage und lokale Wortvorschläge haben eigene Einstellungen.
+API credentials and dictation history are stored encrypted on the device. Android application backup is disabled. Accounts and history can be removed in the app. Clipboard history and local suggestions have their own settings.
 
-Nach deiner Zustimmung verwenden gestartete Diktate die eingerichteten Anbieter:
+## When AI is enabled
 
-* Die Spracherkennung erhält die aufgenommene Sprache. Bei aktivierter Übertragung während der Aufnahme können Daten schon beim Sprechen gesendet werden. Abbrechen beendet weitere Übertragung, holt bereits gesendete Daten jedoch nicht zurück.
-* Textaufbereitung und Übersetzung erhalten den erkannten beziehungsweise ausdrücklich ausgewählten Text. Die eigene Wörterliste wird als Erkennungshilfe mitgegeben.
-* Aktivierte Ersatzzugänge können dieselben Daten erhalten, wenn der vorherige Anbieter ausfällt.
-* Eine Modellabfrage übermittelt den Zugangsschlüssel an den gewählten Anbieter, um verfügbare Modelle zu laden. Sie übermittelt kein Diktat.
-* Die optionale Suche nach App-Namen verwendet OpenAI-Websuche für kurze Produktbegriffe. Sie ist standardmäßig ausgeschaltet.
+After you enable transmission, dictations you start use the providers you configure:
 
-Die Nutzung der KI-Anbieter richtet sich nach deren Bedingungen und API-Tarifen. Vokio betreibt für diese Funktionen keinen eigenen Vermittlungsserver. Ohne KI-Einrichtung kannst du die Tastatur zum Tippen verwenden; dabei wird keine Cloud-Freigabe vorausgewählt.
+- **Voice recognition** receives recorded audio. With transmission during recording enabled, data may be sent while you speak. Canceling stops further transmission but cannot recall data already sent.
+- **Text cleanup and translation** receive recognized text or text explicitly selected for processing. Your personal vocabulary is included as recognition guidance.
+- **Fallback accounts** may receive the same data if the previous provider fails.
+- **Model discovery** sends your API credential to the chosen provider to load available models. It does not send a dictation.
+- **Optional product-name lookup** uses OpenAI web search for short product terms. It is disabled by default.
+
+OpenAI supports both voice recognition and text processing. Deepgram handles recognition; Anthropic and OpenRouter handle text processing. OpenRouter processing also depends on the selected model and routed provider.
+
+Provider terms, retention policies and API charges apply. Vokio does not operate a relay server for these features. The public release contains no shared API credentials.
+
+## Without AI
+
+You can complete setup without an AI account. Offline typing does not require microphone permission or consent to cloud processing. You can add AI later through settings.
+
+Do not post API credentials or private dictations in public bug reports.
