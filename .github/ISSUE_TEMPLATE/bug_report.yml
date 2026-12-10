@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a problem with the public Vokio app.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Describe the problem below. Do not include API keys, passwords or private dictations. You can write your report in English or German."
+  - type: input
+    id: version
+    attributes:
+      label: Vokio version
+      placeholder: "0.20.53 (73)"
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: "Android version and device model"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Explain what went wrong and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps that trigger the problem. Add a screenshot only if it contains no private information.
+    validations:
+      required: true

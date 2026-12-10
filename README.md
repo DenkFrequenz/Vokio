@@ -46,6 +46,8 @@ Typed input and local suggestions stay on the device. AI dictation sends audio a
 
 [Report a problem](https://github.com/DenkFrequenz/Vokio/issues) with your Vokio version, Android version and reproduction steps. Do not include API keys, private dictations or credentials.
 
+In the app, open **Einstellungen → Info & Kontakt → Fehler melden** to prepare a GitHub issue with the app and Android versions already filled in. The repository link is on the same page.
+
 ## Source and licenses
 
 This repository contains the public application's source, build scripts and tests. Release source archives also build without Git; see [BUILDING.md](BUILDING.md).

@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Policy
@@ -61,7 +62,7 @@ import org.florisboard.lib.compose.stringRes
 
 @Composable
 fun AboutScreen() = FlorisScreen {
-    title = stringRes(R.string.about__title)
+    title = "Info & Kontakt"
 
     val navController = LocalNavController.current
     val context = LocalContext.current
@@ -119,6 +120,26 @@ fun AboutScreen() = FlorisScreen {
             icon = Icons.Outlined.Info,
             title = "DENK FREQUENZ",
             summary = "Vokio – Sprache und Tastatur. Tastaturbasis: FlorisBoard 0.5.2, angepasst für Vokio.",
+        )
+        Preference(
+            icon = Icons.Default.Code,
+            title = "GitHub-Repository",
+            summary = "Quellcode, Änderungen und aktuelle Versionen von Vokio.",
+            onClick = { context.launchUrl("https://github.com/DenkFrequenz/Vokio") },
+        )
+        Preference(
+            icon = Icons.Outlined.BugReport,
+            title = "Fehler melden",
+            summary = "Öffnet ein GitHub Issue. Beschreibe dort, was passiert ist.",
+            onClick = {
+                val issue = android.net.Uri.parse("https://github.com/DenkFrequenz/Vokio/issues/new")
+                    .buildUpon()
+                    .appendQueryParameter("template", "bug_report.yml")
+                    .appendQueryParameter("version", appVersion)
+                    .appendQueryParameter("android", "Android ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT})")
+                    .build()
+                context.launchUrl(issue.toString())
+            },
         )
         Preference(
             icon = Icons.Outlined.Info,

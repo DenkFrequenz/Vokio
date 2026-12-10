@@ -667,7 +667,7 @@ public final class MainActivity extends androidx.activity.ComponentActivity {
         settingLink(more,"Emojis","settings/media");
         settingLink(more,"Erweiterungen","ext");
         settingLink(more,"Sicherung & Erweitert","settings/other");
-        settingLink(more,"Über Vokio & Lizenzen","settings/about");
+        settingLink(more,"Info & Kontakt","settings/about");
     }
     private LinearLayout voicePanel(int index,String title){
         LinearLayout panel=vertical();panel.setPadding(0,dp(26),0,dp(20));voicePanels[index]=panel;body.addView(panel);if(index!=1){TextView heading=label(title,19,INK,false);heading.setAccessibilityHeading(true);panel.addView(heading);gap(panel,13);}return panel;
