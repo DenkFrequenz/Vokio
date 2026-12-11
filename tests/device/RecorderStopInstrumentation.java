@@ -40,13 +40,12 @@ public final class RecorderStopInstrumentation extends Instrumentation {
     void shot(String name)throws Exception{File dir=getTargetContext().getExternalFilesDir("stop-tests");dir.mkdirs();try(FileOutputStream out=new FileOutputStream(new File(dir,name+".png"))){getUiAutomation().takeScreenshot().compress(android.graphics.Bitmap.CompressFormat.PNG,100,out);}}
     void startRecording(boolean pcm)throws Exception{
         getTargetContext().getSharedPreferences("settings",0).edit().putBoolean("background_audio",pcm).commit();
-        command("reset");tap("Diktieren");await("recording");Thread.sleep(pcm?1900:1100);
-        Field active=type("RecordingService").getDeclaredField("active");active.setAccessible(true);
-        Object service=active.get(null);
-        android.media.AudioRecordingConfiguration config;
-        if(pcm)config=(android.media.AudioRecordingConfiguration)call(field(service,"pcm"),"configuration",new Class<?>[]{});
-        else config=((android.media.MediaRecorder)field(service,"recorder")).getActiveRecordingConfiguration();
-        yes(config!=null&&config.getClientAudioSource()==android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION,
+        // The fixture resets its text after setInputType; reconnect after that mutation before recording.
+        command("reset");command("restart");tap("Diktieren");await("recording");Thread.sleep(pcm?1900:1100);
+        // Inspect Android's active capture configuration, independent of R8 method inlining.
+        java.util.List<android.media.AudioRecordingConfiguration> configs=getTargetContext()
+            .getSystemService(android.media.AudioManager.class).getActiveRecordingConfigurations();
+        yes(configs.size()==1&&configs.get(0).getClientAudioSource()==android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION,
             "speech-recognition capture profile active: "+(pcm?"PCM":"AAC"));
     }
     void assertFinished(String label,boolean inserted)throws Exception{
