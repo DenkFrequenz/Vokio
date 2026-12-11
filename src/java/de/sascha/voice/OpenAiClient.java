@@ -178,7 +178,17 @@ final class OpenAiClient {
         java.util.List<ProviderConfig.Account> accounts=config.chain(false);Exception last=null;
         for(int i=0;i<accounts.size();i++){check();ProviderConfig.Account account=accounts.get(i);
             try{String text=FormattingGuard.plainText(formatWithinBudget(account.endpoint(false),instructions+DictationVocabulary.formatting(config.vocabulary)+DictationVocabulary.formatting(verifiedNames),original,original.length()));
-                if(guard){text=SpokenNumbers.normalize(text);if(FormattingGuard.grosslyShortened(original,text)||FormattingGuard.executedInstruction(original,text)||FormattingGuard.unsafeRewrite(original,text)||DictationVocabulary.changedTerm(original,text,config.vocabulary))throw new Failure(GUARD,true);}
+                if(guard){
+                    text=SpokenNumbers.normalize(text);
+                    if(FormattingGuard.grosslyShortened(original,text)||FormattingGuard.executedInstruction(original,text)
+                        ||DictationVocabulary.changedTerm(original,text,config.vocabulary)||DictationVocabulary.changedTerm(original,text,verifiedNames))throw new Failure(GUARD,true);
+                    if(FormattingGuard.unsafeRewrite(original,text)){
+                        if(!ContextualCorrection.eligible(original,text))throw new Failure(GUARD,true);
+                        String review=formatWithinBudget(account.endpoint(false),ContextualCorrection.REVIEW,
+                            ContextualCorrection.input(original,text),original.length());
+                        if(!ContextualCorrection.approved(review))throw new Failure(GUARD,true);
+                    }
+                }
                 if(DictationVocabulary.changedTerm(original,text,verifiedNames))throw new Failure(GUARD,true);
                 if(i>0)fallbackUsed.add(account.name);return guard?DictationStyle.apply(text):text;
             }catch(Exception e){Throwable cause=e instanceof java.util.concurrent.ExecutionException&&e.getCause()!=null?e.getCause():e;last=cause instanceof Exception?(Exception)cause:e;if(!mayFallback(last))throw last;}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4 — 2026-12-11
+
+- Allow small, contextually justified speech recognition corrections instead of forbidding every word replacement.
+- Independently review proposed word corrections before insertion. Keep quantities, negations, personal vocabulary and the original transcript protected.
+- Retain the original when a correction is ambiguous, unsupported, interrupted or unavailable. No additional audio upload is required.
+
 ## 1.0.3 — 2026-12-11
 
 - Reject unsupported word additions and substitutions even in short dictations. Preserve unrelated sentences and personal vocabulary when resolving a spoken self-correction.

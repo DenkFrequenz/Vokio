@@ -86,7 +86,7 @@ public final class SinglePassDictationChecks {
                 raw=pair[0];formatted=pair[1];paths.clear();saved.clear();
                 OpenAiClient.Result guarded=new OpenAiClient().process(audio,cfg,true,"Deutsch",saved::add,e->{});
                 check(!guarded.formatted&&guarded.autoInsert&&guarded.text.equals(raw),"invented rewrite accepted: "+pair[0]+" -> "+pair[1]);
-                check(saved.equals(Arrays.asList(raw))&&paths.size()==2,"guard retains one original and does not rerecord or reupload audio");
+                check(saved.equals(Arrays.asList(raw))&&paths.size()==(ContextualCorrection.eligible(raw,formatted)?3:2),"guard retains one original and does not rerecord or reupload audio");
             }
             for(String[] pair:new String[][]{
                 {"Die Rechnungen ist bezahlt.","Die Rechnungen sind bezahlt."},

@@ -7,7 +7,7 @@ An Android keyboard for offline typing, German voice dictation and translation u
 ## Features
 
 - Local word suggestions, autocorrection and swipe typing without an API key or internet connection.
-- German dictation with optional cleanup: spoken corrections, punctuation, paragraphs, lists and numeric formatting.
+- German dictation with optional cleanup: contextual word corrections, spoken corrections, punctuation, paragraphs, lists and numeric formatting.
 - A separate translation action with 31 target languages.
 - Personal vocabulary for names and specialist terms, plus optional contextual public-name verification with sources.
 - A compact toolbar with drag-and-drop ordering, selectable actions and custom labels.
@@ -27,7 +27,9 @@ The first-run assistant lets you connect an AI account or choose **KI später ei
 
 Dictation requires microphone permission and consent to provider data transmission. Notifications are optional. Tap the microphone for German dictation, or select a target language with the separate translation shortcut and speak German.
 
-If optional cleanup fails or changes the recognized content, Vokio uses the recognized text instead, retaining independently verified name corrections. The original and recording remain available for review or retry. Insertion still requires the original text field; failed translations are kept for retry rather than replaced with German text.
+Small, similar sounding word corrections receive an independent context check before insertion. Ambiguous changes, invented additions and changes to quantities or negations are rejected. This check uses the configured text provider and does not upload the audio again. It cannot resolve words that remain ambiguous without the recording.
+
+If optional cleanup fails or proposes an unsupported change, Vokio uses the recognized text instead, retaining independently verified name corrections. The original and recording remain available for review or retry. Insertion still requires the original text field; failed translations are kept for retry rather than replaced with German text.
 
 ## AI providers
 
