@@ -48,7 +48,7 @@ public final class NextWordModel {
         LinkedHashSet<String> result=new LinkedHashSet<>();
         for(String key:new String[]{full,shorter})for(Map.Entry<String,Integer> e:choices(key,start)){
             String normalized=e.getKey().substring(key.length());result.add(forms.getOrDefault(language+"\t"+normalized,normalized));
-            if(result.size()==3)return new ArrayList<>(result);
+            if(result.size()==8)return new ArrayList<>(result);
         }
         return new ArrayList<>(result);
     }

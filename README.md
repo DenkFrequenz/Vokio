@@ -6,7 +6,7 @@ An Android keyboard for offline typing, German voice dictation and translation u
 
 ## Features
 
-- Local word suggestions, autocorrection and swipe typing without an API key or internet connection.
+- Local word suggestions, autocorrection and swipe typing without an API key or internet connection. German next-word and prefix suggestions use phrase context and can be scrolled; see [prediction model](docs/prediction-model.md).
 - German dictation with optional cleanup: contextual word corrections, spoken corrections, punctuation, paragraphs, lists and numeric formatting.
 - A separate translation action with 31 target languages.
 - Personal vocabulary for names and specialist terms, plus optional contextual public-name verification with sources.

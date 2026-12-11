@@ -59,6 +59,18 @@ public final class ContextualCorrectionChecks {
             OpenAiClient.Result result=run(audio,cfg,true);
             yes(result.formatted&&result.text.equals(candidate)&&reviews==1&&formats==1,"confirmed repair reaches final text: "+raw);
         }
+        for(String[] pair:new String[][]{
+            {"Du kannst das, ja, morgen machen, ne.","Du kannst das morgen machen."},
+            {"Hm, also, ich brauche die Rechnung, ja, bis morgen.","Ich brauche die Rechnung bis morgen."},
+            {"Ich möchte, hm, keine Milch und keinen Zucker.","Ich möchte keine Milch und keinen Zucker."},
+            {"Bitte die Rechnung und so bis morgen senden.","Bitte die Rechnung bis morgen senden."}
+        }){
+            raw=pair[0];candidate=pair[1];yes(ContextualCorrection.eligible(raw,candidate),"filler removal is eligible for semantic review");
+            OpenAiClient.Result result=run(audio,cfg,true);yes(result.formatted&&result.text.equals(candidate)&&reviews==1,"reviewed filler removal survives final guard");
+        }
+        raw="Ja, bitte senden.";candidate="Bitte senden.";review="{\"approve\":false}";
+        yes(run(audio,cfg,true).text.equals(raw),"real agreement is preserved when semantic review rejects deletion");
+        review="{\"approve\":true}";
         raw="Ich möchte die Datei versenden.";candidate="Ich möchte die Datei verwenden.";
         review="{\"approve\":false}";
         OpenAiClient.Result denied=run(audio,cfg,true);

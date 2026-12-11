@@ -29,9 +29,14 @@ final class PcmCapture {
         try(RandomAccessFile out=new RandomAccessFile(file,"rw")){
             Wav.header(out,0);byte[] buffer=new byte[9600];
             try{
-                while(running){
+                int drained=0;
+                // A stop used to discard PCM still queued by AudioRecord, clipping the last syllable.
+                // Drain only already available buffers, never wait for more audio after stopping.
+                while(running||drained<4){
+                    boolean stopping=!running;
                     int n=recorder.read(buffer,0,buffer.length,AudioRecord.READ_NON_BLOCKING);
-                    if(n==0){java.util.concurrent.locks.LockSupport.parkNanos(10_000_000L);continue;}
+                    if(stopping)drained++;
+                    if(n==0){if(stopping)break;java.util.concurrent.locks.LockSupport.parkNanos(10_000_000L);continue;}
                     if(n<=0){if(running)throw new IOException("PCM read failed");break;}
                     if((n&1)!=0)throw new IOException("PCM frame incomplete");
                     int peak=0;

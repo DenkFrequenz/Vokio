@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.7 — 2026-12-11
+
+- Improve offline German next-word prediction with two-word phrase context and an expanded, attributed corpus. Offer up to eight contextual and personal suggestions.
+- Expand prefix completion beyond the four cached candidates; use sentence context to rank completions and handle two typing slips in more medium-length words. Preserve known colloquial forms.
+- Remove contextually redundant dictation fillers such as hm, ja and ne through independent semantic review, while preserving meaningful answers, negations and quoted words.
+- Permit several small, independently reviewed recognition repairs in longer dictations without reverting the entire text prematurely.
+- Drain queued microphone samples when stopping PCM recording so buffered final speech is retained.
+
 ## 1.0.6 — 2026-12-11
 
 - Allow independently reviewed repairs of misrecognized or merged word groups, including formal greetings. Previously the name-matching threshold could reject a correct repair before review and restore the erroneous transcript.

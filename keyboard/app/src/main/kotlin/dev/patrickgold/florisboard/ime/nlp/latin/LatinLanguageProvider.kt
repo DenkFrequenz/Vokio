@@ -53,7 +53,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         val personalCorrection = personalCorrection(subtype, lexicon, word, before, isPrivateSession)
         val correction = if (personalKnown || personalCorrection != null) null else runInterruptible { lexicon.correction(word, before, contexts[language(subtype)]) }
         val split = runInterruptible { lexicon.split(word, contexts[language(subtype)]) }?.takeIf { it.text != correction?.text }
-        val choices = (listOfNotNull(correction, split) + runInterruptible { lexicon.suggest(word, maxCandidateCount) }).distinctBy { it.text }
+        val choices = (listOfNotNull(correction, split) + runInterruptible { lexicon.suggest(word, maxCandidateCount, before, contexts[language(subtype)]) }).distinctBy { it.text }
         val contextual = contexts[language(subtype)]?.predict(before, word) ?: emptyList()
         val entries = choices.map { choice ->
             candidate(subtype, word, choice).let { value ->
@@ -70,7 +70,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
             personalCorrection != null -> listOf(personalCorrection) + contextEntries + entries
             personalKnown -> listOf(WordSuggestionCandidate(word, sourceText = word)) + contextEntries + entries
             lexicon.contains(word) || entries.firstOrNull()?.isEligibleForAutoCommit == true -> entries.take(1) + contextEntries + entries.drop(1)
-            word.isNotEmpty() -> listOf(WordSuggestionCandidate(word, sourceText = word)) + entries + contextEntries
+            word.isNotEmpty() -> listOf(WordSuggestionCandidate(word, sourceText = word)) + contextEntries + entries
             else -> contextEntries + entries
         }
         (custom + ordered)

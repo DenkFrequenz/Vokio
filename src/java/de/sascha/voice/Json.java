@@ -11,7 +11,11 @@ final class Json {
         return m;
     }
     static Object parse(String s) throws Invalid {
-        if (s==null || s.length()>2_000_000) throw new Invalid();
+        return parse(s, 2_000_000);
+    }
+    /** Larger bounds are only used by bundled, offline language resources. */
+    static Object parse(String s, int maximumLength) throws Invalid {
+        if (s==null || s.length()>maximumLength) throw new Invalid();
         Parser p=new Parser(s); Object v=p.value(0); p.ws();
         if(p.i!=s.length()) throw new Invalid(); return v;
     }

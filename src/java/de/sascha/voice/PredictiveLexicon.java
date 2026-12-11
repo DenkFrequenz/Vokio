@@ -120,16 +120,36 @@ public final class PredictiveLexicon {
     }
 
     public List<Candidate> suggest(String typed,int limit){
+        return suggest(typed,limit,"",null);
+    }
+    /** Rank real prefix completions with the same phrase context as next-word prediction. */
+    public List<Candidate> suggest(String typed,int limit,String before,PredictiveContext context){
         // The root node contains corpus frequencies, not predictions for an empty editor.
         if(limit<=0||typed.trim().isEmpty()||typed.length()>28)return Collections.emptyList();
         String input=normalize(typed);int prefix=find(input);boolean known=prefix>=0&&terminal[prefix]!=0;
         HashMap<Integer,Candidate> found=new HashMap<>();
-        if(prefix>=0)for(int i=0;i<4;i++){int id=best[prefix*4+i]-1;if(id>=0)add(found,id,0,input,true);}
+        if(prefix>=0){
+            // Four cached words per subtree are a search accelerator, not a result limit.
+            // Best-first traversal can surface less frequent, contextually relevant completions.
+            PriorityQueue<Integer> pending=new PriorityQueue<>((a,b)->Integer.compare(rank(b),rank(a)));
+            pending.add(prefix);int visited=0;
+            while(!pending.isEmpty()&&found.size()<Math.max(32,Math.min(96,limit*6))&&visited++<4096){
+                int node=pending.remove();
+                if(terminal[node]!=0)add(found,terminal[node]-1,0,input,true);
+                for(int childNode=child[node];childNode!=0;childNode=next[childNode])pending.add(childNode);
+            }
+            if(context!=null)for(String word:context.predict(before,typed)){
+                int node=find(normalize(word));if(node>=0&&terminal[node]!=0)add(found,terminal[node]-1,0,input,true);
+            }
+        }
         if(known)add(found,terminal[prefix]-1,0,input,true);
         SearchResult searched=input.length()>=2&&!known?search(input):null;
         if(searched!=null)merge(found,searched.found);
         boolean complete=searched==null||!searched.truncated;
-        ArrayList<Candidate> sorted=new ArrayList<>(found.values());sorted.sort((a,b)->Double.compare(b.score,a.score));
+        Map<String,Double> contextScores=context==null?Collections.emptyMap():context.correctionBonuses(before);
+        ArrayList<Candidate> sorted=new ArrayList<>();
+        for(Candidate c:found.values())sorted.add(new Candidate(c.text,c.score+contextScores.getOrDefault(c.text,0.0),c.distance,false));
+        sorted.sort((a,b)->Double.compare(b.score,a.score));
         boolean canCorrect=complete&&!known&&input.length()>=4&&!sorted.isEmpty()&&sorted.get(0).distance>0&&sorted.get(0).distance<=100
             &&!normalize(sorted.get(0).text).startsWith(input)&&frequency(sorted.get(0).text)>=0.45
             &&(sorted.size()==1||sorted.get(0).score-sorted.get(1).score>=0.4);
@@ -196,6 +216,9 @@ public final class PredictiveLexicon {
             if(repaired!=null)return new Candidate(capital?Character.toUpperCase(repaired.charAt(0))+repaired.substring(1):repaired,10,100,true);
         }
         boolean known=containsNormalized(input);double originalFrequency=rawFrequency(input);
+        // A dictionary-backed colloquial shortening is valid input: hätt/hätte,
+        // wär/wäre, sehn/sehen. Context may suggest the full form, not force it.
+        if(known&&"de".equals(language)&&germanContraction(input))return null;
         Candidate split=split(typed,context);
         if(split!=null&&split.autoCorrect)return split;
         String swap=commonTransposition(typed,input);
@@ -237,7 +260,7 @@ public final class PredictiveLexicon {
         boolean nounSwap=capital&&"de".equals(language)&&input.length()>=7&&context!=null
             &&isSingleTransposition(input,top.text)&&gap>=.6
             &&Character.isUpperCase(context.display(top.text,"").charAt(0));
-        int maxDistance=input.length()>=8?200:(input.length()>=6?130:(known&&priors.getOrDefault(top.text,0.0)>0?145:100));
+        int maxDistance=input.length()>=6?200:(known&&priors.getOrDefault(top.text,0.0)>0?145:100);
         double neededGap=capital&&!nounSwap?1.2:(top.distance<=65||known||input.length()>=8||isSubsequence(input,top.text)?.25:.55);
         // More than one slip needs substantially stronger evidence. Otherwise a
         // plausible long word or an inflected form could become a different word.
@@ -263,6 +286,11 @@ public final class PredictiveLexicon {
         int n=input.length();if(n<5)return false;
         if((input.endsWith("ste")||input.endsWith("ßte"))&&rawFrequency(input.substring(0,n-1))>=.38)return true;
         return input.endsWith("ts")&&rawFrequency(input.substring(0,n-1))>=.38;
+    }
+    private boolean germanContraction(String input){
+        if(input.matches(".*[tdrb]")&&rawFrequency(input+"e")>=.38)return true;
+        int n=input.length();
+        return n>=4&&input.endsWith("hn")&&rawFrequency(input.substring(0,n-1)+"en")>=.38;
     }
     /** A known word with a regular ending ("Hute", "gelle"): only a same-length swap of a letter is withheld. */
     private boolean inflectedKnown(String input){
@@ -355,7 +383,7 @@ public final class PredictiveLexicon {
     }
     private final class Search {
         final String input;final Map<Integer,Candidate> found;final int[][] rows;final int maximum;int visits;boolean truncated,interrupted;
-        Search(String word,Map<Integer,Candidate> result){input=word;found=result;rows=new int[31][word.length()+1];for(int i=0;i<=word.length();i++)rows[0][i]=i*100;maximum=word.length()>=8?200:(word.length()>=3?180:100);}
+        Search(String word,Map<Integer,Candidate> result){input=word;found=result;rows=new int[31][word.length()+1];for(int i=0;i<=word.length();i++)rows[0][i]=i*100;maximum=word.length()>=6?200:(word.length()>=3?180:100);}
         private boolean preferred(char c,int position){
             for(int k=Math.max(0,position-1);k<=position+1&&k<input.length();k++)if(input.charAt(k)==c)return true;
             return false;
