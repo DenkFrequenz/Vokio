@@ -173,7 +173,7 @@ public final class RecordingService extends Service {
                 }else{
                 audio=File.createTempFile("recording-",".m4a",getCacheDir());audioName=audio.getName();
                 recorder=new MediaRecorder(this);MediaRecorder r=recorder;
-                r.setAudioSource(MediaRecorder.AudioSource.MIC);r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);r.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
+                r.setAudioSource(SpeechEncoding.AUDIO_SOURCE);r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);r.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
                 r.setAudioChannels(SpeechEncoding.CHANNELS);r.setAudioSamplingRate(SpeechEncoding.SAMPLE_RATE);r.setAudioEncodingBitRate(SpeechEncoding.BIT_RATE);r.setOutputFile(audio);
                 r.setMaxDuration(app.testMode?30000:300000);r.setMaxFileSize(10_000_000);
                 r.setOnInfoListener((source,what,extra)->{if(what==MediaRecorder.MEDIA_RECORDER_INFO_MAX_DURATION_REACHED||what==MediaRecorder.MEDIA_RECORDER_INFO_MAX_FILESIZE_REACHED)app.main.post(()->stopRecording());});

@@ -16,7 +16,7 @@ final class PcmCapture {
         this.file=file;this.session=session;this.limit=limit;this.error=error;
         int size=AudioRecord.getMinBufferSize(24000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT);
         if(size<=0)throw new IllegalStateException("PCM unavailable");
-        recorder=new AudioRecord(MediaRecorder.AudioSource.MIC,24000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT,Math.max(size*2,19200));
+        recorder=new AudioRecord(SpeechEncoding.AUDIO_SOURCE,24000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT,Math.max(size*2,19200));
         if(recorder.getState()!=AudioRecord.STATE_INITIALIZED){recorder.release();throw new IllegalStateException("PCM unavailable");}
     }
     void start(java.util.concurrent.Executor executor,AudioManager.AudioRecordingCallback monitor){

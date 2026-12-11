@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3 — 2026-12-11
+
+- Reject unsupported word additions and substitutions even in short dictations. Preserve unrelated sentences and personal vocabulary when resolving a spoken self-correction.
+- Keep ordinary grammar changes, compound-word spelling, lists and independently verified names; rejected formatting still falls back to the recognized text for normal insertion.
+- Use Android's speech-recognition microphone profile for both live PCM and file recordings.
+- Add regression coverage for invented phrases, changed numbers, negations, meanings and scoped self-corrections.
+
 ## 1.0.2 — 2026-12-10
 
 - Keep recorder level and configuration queries off the keyboard UI thread and separate from microphone stop/cleanup work. A delayed status query no longer blocks the send or cancel controls.

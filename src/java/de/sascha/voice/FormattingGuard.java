@@ -46,53 +46,35 @@ final class FormattingGuard {
         // Count, not presence: dropping one of several negations flips meaning as well.
         // A deduplicated stutter ("nicht nicht") is also rejected; the original is then kept.
         if(!correction&&negations(original)!=negations(formatted))return true;
-        java.util.List<String> before=words(original),after=words(formatted);
+        // Generated list indices replace spoken ordinal cues; ordinary leading numbers stay protected.
+        String comparable=original.matches("(?isu).*\\b(?:erstens|zweitens|drittens)\\b.*")
+            ?formatted.replaceAll("(?m)^\\s*[0-9]+[.)]\\s+"," "):formatted;
+        java.util.List<String> before=words(original),after=words(comparable);
         if(after.size()>Math.max(before.size()+12,before.size()*2))return true;
-        if(!correction&&unexplainedDeletion(before,after,formatted))return true;
-        if(!correction&&isolatedReplacement(before,after))return true;
-        if(before.size()<6)return false;
-        java.util.List<String> remaining=new java.util.ArrayList<>(after);int retained=0;
-        for(String word:before)if(remaining.remove(word))retained++;
-        // A self-correction may legitimately drop the corrected phrase, but not most of the text.
-        return correction?retained*2<after.size():retained*2<before.size();
-    }
-    private static boolean isolatedReplacement(java.util.List<String> before,java.util.List<String> after){
-        // Most of the sentence can match while its only important word changes. In
-        // particular, a short sentence must not bypass all substitution protection.
-        // Limit this check to one isolated replacement: inflection and ordinary
-        // spelling edits remain possible; split/join and number formatting are not
-        // falsely treated as a single invented word. This is not semantic proof.
-        java.util.List<String> removed=new java.util.ArrayList<>(),added=new java.util.ArrayList<>(after);
-        for(String word:before)if(!added.remove(word))removed.add(word);
-        if(removed.size()!=1||added.size()!=1)return false;
-        String a=removed.get(0),b=added.get(0);
-        if(a.length()<4||b.length()<4||!a.matches("\\p{L}+")||!b.matches("\\p{L}+"))return false;
-        int allowance=Math.max(2,Math.min(a.length(),b.length())/3);
-        if(Math.abs(a.length()-b.length())>allowance)return true;
-        // Bounded edit distance; no quadratic allocation for provider-sized words.
-        if(a.length()>128||b.length()>128)return !a.equals(b);
-        int[] previous=new int[b.length()+1],current=new int[b.length()+1];
-        for(int j=0;j<previous.length;j++)previous[j]=j;
-        for(int i=1;i<=a.length();i++){
-            current[0]=i;
-            for(int j=1;j<=b.length();j++)current[j]=Math.min(Math.min(previous[j]+1,current[j-1]+1),previous[j-1]+(a.charAt(i-1)==b.charAt(j-1)?0:1));
-            int[] swap=previous;previous=current;current=swap;
-        }
-        return previous[b.length()]>allowance;
-    }
-    private static boolean unexplainedDeletion(java.util.List<String> before,java.util.List<String> after,String formatted){
-        // A shorter subsequence means words disappeared without even being replaced by a
-        // grammatical correction. Protect short sentences and repeated emphasis as well.
-        // List formatting may replace a spoken conjunction with separate bullet lines.
         if(LIST_LINE.matcher(formatted).find()){
-            before=new java.util.ArrayList<>(before);after=new java.util.ArrayList<>(after);
             before.removeIf(word->word.equals("und"));after.removeIf(word->word.equals("und"));
         }
-        if(after.size()>=before.size())return false;
-        int next=0;
-        for(String word:before)if(next<after.size()&&word.equals(after.get(next)))next++;
-        return next==after.size();
+        // Every output word needs a source, including short dictations and corrections.
+        // Reordering and narrow grammatical/spelling edits are allowed, invented clauses are not.
+        if(!DictationEdits.accountsFor(before,after,correction,false))return true;
+        // A correction may remove the rejected phrase, not unrelated sentences elsewhere.
+        return correction&&!DictationEdits.accountsFor(words(outsideCorrections(original)),after,false,true);
     }
+    static String outsideCorrections(String original){
+        char[] protectedText=original.toCharArray();
+        java.util.regex.Matcher correction=SELF_CORRECTION.matcher(original);
+        while(correction.find()){
+            int start=correction.start(),end=correction.end();
+            while(start>0&&!sentenceEnd(original.charAt(start-1)))start--;
+            if(start>0&&original.substring(start,correction.start()).trim().isEmpty()){
+                start--;while(start>0&&!sentenceEnd(original.charAt(start-1)))start--;
+            }
+            while(end<original.length()&&!sentenceEnd(original.charAt(end)))end++;
+            java.util.Arrays.fill(protectedText,start,end,' ');
+        }
+        return new String(protectedText);
+    }
+    private static boolean sentenceEnd(char c){return c=='.'||c=='!'||c=='?'||c=='\n';}
     private static final java.util.regex.Pattern COMMAND=java.util.regex.Pattern.compile(
         "(?iu)^\\s*[\"„“'«»]*\\s*(?:bitte\\s+)?(schreib(?:e)?|ignorier(?:e)?|beantwort(?:e)?|übersetz(?:e)?|erklär(?:e)?|antwort(?:e)?|erstell(?:e)?|send(?:e)?)\\b");
     private static String command(String text){

@@ -61,6 +61,46 @@ public final class SinglePassDictationChecks {
             check(greeting.autoInsert&&!greeting.formatted&&raw.equals(greeting.text),"reported greeting remains insertable when formatter drops the greeting");
             check(saved.equals(Arrays.asList(raw)),"reported dictation retains one original");
             check(!greeting.notice.contains("Nichts eingefügt")&&!greeting.notice.contains("Inhalt verändert hätte"),"fallback does not claim a blocked delivery or semantic certainty");
+            // Short dictations and corrections used to bypass checks for invented words.
+            String[][] invented={
+                {"Hallo Anna.","Hallo Anna, alles klar?"},
+                {"Ich komme morgen.","Ich komme morgen mit Geschenken."},
+                {"Danke.","Danke für deine Hilfe."},
+                {"Ich möchte das sperren.","Ich möchte das schwören."},
+                {"Ich möchte die Datei versenden.","Ich möchte die Datei verwenden."},
+                {"Das ist möglich.","Das ist sicher."},
+                {"Er ist tot.","Er ist rot."},
+                {"Ich kann kommen.","Ich darf kommen."},
+                {"Er hat bezahlt.","Sie hat bezahlt."},
+                {"Ich brauche 2 Hüte.","Ich brauche 3 Hüte."},
+                {"1. Mai ist frei.","2. Mai ist frei."},
+                {"Hey du ich habe eine Glatze.","Hey du, ich habe eine schöne Glatze."},
+                {"Das Auto ist blau, ach nee, rot.","Das Auto ist rot und fährt besonders schnell."},
+                {"Das Auto ist blau, ach nee, rot. Ich komme nicht.","Das Auto ist rot. Ich komme."},
+                {"Ich komme nicht. Das Auto ist blau, ach nee, rot.","Ich komme. Das Auto ist rot."},
+                {"Hallo Anna. Das Auto ist blau, ach nee, rot.","Das Auto ist rot."},
+                {"Das Auto ist blau, ach nee, rot. Bring bitte Milch mit.","Das Auto ist rot. Bring bitte Brot mit."},
+                {"Das Auto ist blau, ach nee, rot. Ich brauche 2 Hüte.","Das Auto ist rot. Ich brauche Hüte."}
+            };
+            for(String[] pair:invented){
+                raw=pair[0];formatted=pair[1];paths.clear();saved.clear();
+                OpenAiClient.Result guarded=new OpenAiClient().process(audio,cfg,true,"Deutsch",saved::add,e->{});
+                check(!guarded.formatted&&guarded.autoInsert&&guarded.text.equals(raw),"invented rewrite accepted: "+pair[0]+" -> "+pair[1]);
+                check(saved.equals(Arrays.asList(raw))&&paths.size()==2,"guard retains one original and does not rerecord or reupload audio");
+            }
+            for(String[] pair:new String[][]{
+                {"Die Rechnungen ist bezahlt.","Die Rechnungen sind bezahlt."},
+                {"Ich habe ein rote Auto.","Ich habe ein rotes Auto."},
+                {"Das ist eine verkeimte Versiftemaschine.","Das ist eine verkeimte, versiffte Maschine."},
+                {"Hallo Anna. Das Auto ist blau, ach nee, rot. Ich komme nicht.","Hallo Anna. Das Auto ist rot. Ich komme nicht."},
+                {"Das Auto ist blau. Korrektur: Das Auto ist rot. Ich komme nicht.","Das Auto ist rot. Ich komme nicht."}
+            }){
+                raw=pair[0];formatted=pair[1];
+                OpenAiClient.Result allowed=new OpenAiClient().process(audio,cfg,true,"Deutsch",t->{},e->{});
+                check(allowed.formatted&&allowed.text.equals(formatted),"ordinary formatting rejected: "+pair[0]);
+            }
+            check(DictationVocabulary.changedTerm("Besuche Minna. Das Auto ist blau, ach nee, rot.","Besuche Mina. Das Auto ist rot.",Arrays.asList("Minna")),"self-correction cannot disable protected names elsewhere");
+            check(!DictationVocabulary.changedTerm("Besuche Minna, ach nee, Anna.","Besuche Anna.",Arrays.asList("Minna")),"explicit name correction is still allowed");
             failFormat=true;
             OpenAiClient.Result failed=new OpenAiClient().process(audio,cfg,true,"Deutsch",t->{},e->{});
             check(failed.autoInsert&&!failed.formatted&&raw.equals(failed.text),"format failure uses the complete recognition without blocking delivery");

@@ -41,6 +41,13 @@ public final class RecorderStopInstrumentation extends Instrumentation {
     void startRecording(boolean pcm)throws Exception{
         getTargetContext().getSharedPreferences("settings",0).edit().putBoolean("background_audio",pcm).commit();
         command("reset");tap("Diktieren");await("recording");Thread.sleep(pcm?1900:1100);
+        Field active=type("RecordingService").getDeclaredField("active");active.setAccessible(true);
+        Object service=active.get(null);
+        android.media.AudioRecordingConfiguration config;
+        if(pcm)config=(android.media.AudioRecordingConfiguration)call(field(service,"pcm"),"configuration",new Class<?>[]{});
+        else config=((android.media.MediaRecorder)field(service,"recorder")).getActiveRecordingConfiguration();
+        yes(config!=null&&config.getClientAudioSource()==android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION,
+            "speech-recognition capture profile active: "+(pcm?"PCM":"AAC"));
     }
     void assertFinished(String label,boolean inserted)throws Exception{
         await("idle");Thread.sleep(350);

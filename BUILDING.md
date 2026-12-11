@@ -18,7 +18,7 @@ Release source archives build without Git. Their `SOURCE_COMMIT.txt` records the
 ## Validation
 
 ```sh
-node scripts/check-host.mjs ProviderSetupChecks ProviderFallbackChecks AutomaticProviderChecks TranslationChecks DictationTranslationChecks
+node scripts/check-host.mjs SinglePassDictationChecks BackgroundStructureChecks NamePipelineChecks ProviderSetupChecks ProviderFallbackChecks AutomaticProviderChecks TranslationChecks DictationTranslationChecks
 ```
 
 Build-time checks validate keyboard layout and popup assets. The GitHub workflow runs host checks and builds an unsigned public APK.
@@ -34,6 +34,8 @@ adb shell am instrument -w de.vokio.fixture/.PublicSetupInstrumentation
 ```
 
 Setup checks use synthetic credentials and do not measure live provider accuracy. Some other fixtures target the preview package; check their manifest entries before running them.
+
+`RecorderStopInstrumentation` also verifies the active speech-recognition microphone profile in both PCM and AAC modes. Its provider responses are synthetic. Lexical formatting checks reject unsupported edits conservatively; they do not prove semantic equivalence or acoustic accuracy. When a formatting result is rejected, the original recognized text remains usable.
 
 ## Optional preview build
 
