@@ -462,6 +462,7 @@ open class FlorisImeService : LifecycleInputMethodService() {
     }
 
     override fun onWindowHidden() {
+        keyboardManager.inputEventDispatcher.cancelAll()
         super.onWindowHidden()
         if (!isWindowShown) {
             flogWarning(LogTopic.IMS_EVENTS) { "Ignoring (is already hidden)" }
@@ -759,6 +760,25 @@ open class FlorisImeService : LifecycleInputMethodService() {
         init {
             isHapticFeedbackEnabled = true
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
+        }
+
+        override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
+            val dispatcher = keyboardManager.inputEventDispatcher
+            when (event.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> dispatcher.beginTouch()
+                android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> dispatcher.endTouch()
+            }
+            return try {
+                super.dispatchTouchEvent(event)
+            } finally {
+                if (event.actionMasked == android.view.MotionEvent.ACTION_CANCEL) dispatcher.cancelAll()
+                else if (event.actionMasked == android.view.MotionEvent.ACTION_UP) dispatcher.endTouch()
+            }
+        }
+
+        override fun onDetachedFromWindow() {
+            keyboardManager.inputEventDispatcher.cancelAll()
+            super.onDetachedFromWindow()
         }
 
         @Composable

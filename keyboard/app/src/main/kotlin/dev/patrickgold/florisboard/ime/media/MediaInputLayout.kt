@@ -138,7 +138,7 @@ internal fun KeyboardLikeButton(
         selector = selector,
         clickAndSemanticsModifier = modifier
             .indication(interactionSource, ripple())
-            .pointerInput(Unit) {
+            .pointerInput(keyData) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false).also {
                         if (it.pressed != it.previousPressed) it.consume()
@@ -147,13 +147,17 @@ internal fun KeyboardLikeButton(
                     interactionSource.tryEmit(press)
                     inputEventDispatcher.sendDown(keyData)
                     inputFeedbackController.keyPress(keyData)
-                    val up = waitForUpOrCancellation()
-                    if (up != null) {
-                        interactionSource.tryEmit(PressInteraction.Release(press))
-                        inputEventDispatcher.sendUp(keyData)
-                    } else {
-                        interactionSource.tryEmit(PressInteraction.Cancel(press))
+                    try {
+                        val up = waitForUpOrCancellation()
+                        if (up != null) {
+                            interactionSource.tryEmit(PressInteraction.Release(press))
+                            inputEventDispatcher.sendUp(keyData)
+                        }
+                    } finally {
+                        // Leaving the emoji/clipboard view cancels this coroutine by exception.
+                        // waitForUpOrCancellation() does not return null in that case.
                         inputEventDispatcher.sendCancel(keyData)
+                        interactionSource.tryEmit(PressInteraction.Cancel(press))
                     }
                 }
             },

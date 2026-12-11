@@ -141,14 +141,16 @@ fun QuickActionButton(
                             inputFeedbackController?.keyPress(TextKeyData.UNSPECIFIED)
                             interactionSource.tryEmit(press)
                             action.onPointerDown(context)
-                            val up = waitForUpOrCancellation()
-                            if (up != null) {
-                                up.consume()
-                                interactionSource.tryEmit(PressInteraction.Release(press))
-                                action.onPointerUp(context)
-                            } else {
-                                interactionSource.tryEmit(PressInteraction.Cancel(press))
+                            try {
+                                val up = waitForUpOrCancellation()
+                                if (up != null) {
+                                    up.consume()
+                                    interactionSource.tryEmit(PressInteraction.Release(press))
+                                    action.onPointerUp(context)
+                                }
+                            } finally {
                                 action.onPointerCancel(context)
+                                interactionSource.tryEmit(PressInteraction.Cancel(press))
                             }
                         }
                     }

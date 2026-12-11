@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.5 — 2026-12-11
+
+- Stop held-key timers at the Android touch boundary, on cancellation, when the keyboard hides and when its view detaches.
+- Cancel an old held key before a new touch sequence starts. Preserve ordinary single-tap deletion and intentional held-key repetition.
+- Stop deletion when an emoji, clipboard or shortcut control leaves the composition while pressed.
+- Retain the contextual dictation corrections introduced in the previous source revision.
+
 ## 1.0.4 — 2026-12-11
 
 - Allow small, contextually justified speech recognition corrections instead of forbidding every word replacement.

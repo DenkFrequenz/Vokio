@@ -55,6 +55,8 @@ class InputEventDispatcher private constructor(private val repeatableKeyCodes: I
     private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
 
     private val pressedKeys = guardedByLock { SparseArrayCompat<PressedKeyInfo>() }
+    private var touchSequence = 0L
+    private var touchActive = false
     private var lastKeyEventDown: EventData = EventData(0L, TextKeyData.UNSPECIFIED)
     private var lastKeyEventUp: EventData = EventData(0L, TextKeyData.UNSPECIFIED)
 
@@ -63,6 +65,22 @@ class InputEventDispatcher private constructor(private val repeatableKeyCodes: I
      * event receiver.
      */
     var keyEventReceiver: InputKeyEventReceiver? = null
+
+    /** A new Android DOWN starts a new gesture, never a continuation of an orphaned key. */
+    fun beginTouch() {
+        touchSequence++
+        touchActive = true
+        repeatableKeyCodes.forEach { sendCancel(TextKeyData(code = it)) }
+    }
+
+    /** Stop timers at the view boundary even if a child lost its UP/CANCEL callback. */
+    fun endTouch() = runBlocking {
+        touchActive = false
+        pressedKeys.withLock { keys ->
+            for (index in 0 until keys.size()) keys.valueAt(index).cancelJobs()
+        }
+        // Keep the entries until the normal UP callback: a short tap must still delete once.
+    }
 
     private fun determineLongPressDelay(data: KeyData): Long {
         val delayMillis = prefs.keyboard.longPressDelay.get().toLong()
@@ -103,19 +121,21 @@ class InputEventDispatcher private constructor(private val repeatableKeyCodes: I
     ) = runBlocking {
         flogDebug { data.toString() }
         val eventTime = SystemClock.uptimeMillis()
+        val sequence = touchSequence
         val result = pressedKeys.withLock { pressedKeys ->
             if (pressedKeys.containsKey(data.code)) return@withLock null
             val pressedKeyInfo = PressedKeyInfo(eventTime).also { pressedKeyInfo ->
                 pressedKeyInfo.job = scope.launch {
                     val longPressDelay = determineLongPressDelay(data)
                     delay(longPressDelay)
+                    if (!touchActive || sequence != touchSequence) return@launch
                     val longPressResult = withContext(Dispatchers.Main) { onLongPress() }
                     if (longPressResult) {
                         pressedKeyInfo.blockUp = true
                     } else if (repeatableKeyCodes.contains(data.code)) {
                         val repeatData = determineRepeatData(data)
                         val repeatDelay = determineRepeatDelay(repeatData)
-                        while (isActive) {
+                        while (isActive && touchActive && sequence == touchSequence) {
                             val onRepeatResult = withContext(Dispatchers.Main) { onRepeat() }
                             if (onRepeatResult) {
                                 keyEventReceiver?.onInputKeyRepeat(repeatData)
@@ -183,6 +203,7 @@ class InputEventDispatcher private constructor(private val repeatableKeyCodes: I
 
     /** End the previous field's held keys before Android hands us another input connection. */
     fun cancelAll() = runBlocking {
+        touchActive = false
         val codes = pressedKeys.withLock { keys ->
             val codes = List(keys.size()) { index ->
                 keys.valueAt(index).cancelJobs()

@@ -410,6 +410,14 @@ private class TextKeyboardLayoutController(
 
     fun onTouchEventInternal(event: MotionEvent) {
         flogDebug { "event=$event" }
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+            // A missing child UP must not leave the previous gesture's pointer or timer alive.
+            for (pointer in pointerMap) {
+                swipeGestureDetector.onTouchCancel(event, pointer)
+                onTouchCancelInternal(event, pointer)
+            }
+            pointerMap.clear()
+        }
         swipeGestureDetector.onTouchEvent(event)
         if (event.actionMasked == MotionEvent.ACTION_CANCEL ||
             isGlideEnabled && keyboard.mode == KeyboardMode.CHARACTERS) {
@@ -1004,6 +1012,7 @@ private class TextKeyboardLayoutController(
         var pressedKeyInfo: InputEventDispatcher.PressedKeyInfo? = null
 
         override fun reset() {
+            pressedKeyInfo?.cancelJobs()
             super.reset()
             initialKey = null
             activeKey = null
