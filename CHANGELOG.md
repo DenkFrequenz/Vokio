@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6 — 2026-12-11
+
+- Allow independently reviewed repairs of misrecognized or merged word groups, including formal greetings. Previously the name-matching threshold could reject a correct repair before review and restore the erroneous transcript.
+- Give recognition and text processing explicit context for messages, letters and greetings.
+- Preserve the independent review, personal vocabulary, quantities, negations and cancellation checks.
+
 ## 1.0.5 — 2026-12-11
 
 - Stop held-key timers at the Android touch boundary, on cancellation, when the keyboard hides and when its view detaches.

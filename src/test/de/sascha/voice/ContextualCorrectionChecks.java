@@ -48,16 +48,24 @@ public final class ContextualCorrectionChecks {
             {"Ihr seit heute hier.","Ihr seid heute hier."},
             {"Das macht keinen Zinn.","Das macht keinen Sinn."},
             {"Das ist nicht war.","Das ist nicht wahr."},
-            {"Ich möchte wider nach Hause.","Ich möchte wieder nach Hause."}
+            {"Ich möchte wider nach Hause.","Ich möchte wieder nach Hause."},
+            {"Sägeeiter Frau Muster, vielen Dank für Ihre Nachricht.","Sehr geehrte Frau Muster,\n\nvielen Dank für Ihre Nachricht."},
+            {"Serge ehrte Frau Muster, vielen Dank.","Sehr geehrte Frau Muster,\n\nvielen Dank."},
+            {"Ich bitte um Ruck meldunk.","Ich bitte um Rückmeldung."},
+            {"Vielen Tank für Ihre Nachricht.","Vielen Dank für Ihre Nachricht."},
+            {"Sägeeiter Frau Muster neuer Absatz bitte mitbringen erstens Brot zweitens Milch.","Sehr geehrte Frau Muster,\n\nbitte mitbringen:\n\n1. Brot\n2. Milch."}
         }){
             raw=pair[0];candidate=pair[1];yes(ContextualCorrection.eligible(raw,candidate),"eligible local repair: "+raw);
             OpenAiClient.Result result=run(audio,cfg,true);
-            yes(result.formatted&&result.text.equals(candidate)&&reviews==1&&formats==1,"confirmed repair reaches final text");
+            yes(result.formatted&&result.text.equals(candidate)&&reviews==1&&formats==1,"confirmed repair reaches final text: "+raw);
         }
         raw="Ich möchte die Datei versenden.";candidate="Ich möchte die Datei verwenden.";
         review="{\"approve\":false}";
         OpenAiClient.Result denied=run(audio,cfg,true);
         yes(!denied.formatted&&denied.text.equals(raw)&&reviews==1,"plausible alternatives must be rejected by independent review");
+        raw="Sägeeiter Frau Muster, vielen Dank.";candidate="Sehr geehrte Frau Muster, vielen Dank.";
+        denied=run(audio,cfg,true);
+        yes(!denied.formatted&&denied.text.equals(raw)&&reviews==1,"word-group repairs still require independent approval");
         for(String invalid:new String[]{"true","{\"approve\":\"true\"}","{\"approve\":true,\"text\":\"extra\"}","```json\n{\"approve\":true}\n```"}){
             review=invalid;yes(run(audio,cfg,true).text.equals(raw),"invalid review cannot approve a rewrite");
         }
@@ -71,7 +79,9 @@ public final class ContextualCorrectionChecks {
             {"Danke.","Danke für deine Hilfe."},
             {"Wir treffen uns im Mai.","Wir treffen uns im März."},
             {"Das Auto ist blau, ach nee, rot.","Das Auto ist rot und fährt schnell."},
-            {"Hallo Anna.","Hallo Anna, alles klar?"}
+            {"Hallo Anna.","Hallo Anna, alles klar?"},
+            {"Sägeeiter Frau Muster, ich brauche keine Milch.","Sehr geehrte Frau Muster, ich brauche Milch."},
+            {"Sägeeiter Frau Muster, ich brauche 2 Kopien.","Sehr geehrte Frau Muster, ich brauche 3 Kopien."}
         }){
             raw=pair[0];candidate=pair[1];yes(!ContextualCorrection.eligible(raw,candidate),"unsafe proposal blocked locally");
             OpenAiClient.Result result=run(audio,cfg,true);yes(result.text.equals(raw)&&reviews==0,"unsafe proposal never reaches approving model");
@@ -79,6 +89,9 @@ public final class ContextualCorrectionChecks {
         raw="Das macht keinen Zinn.";candidate="Das macht keinen Sinn.";
         ProviderConfig protectedConfig=new ProviderConfig(cfg.accounts,cfg.speechOrder,cfg.textOrder,Arrays.asList("Zinn"));
         yes(run(audio,protectedConfig,true).text.equals(raw)&&reviews==0,"explicit vocabulary stays protected");
+        raw="Diese Figur heißt Sägeeiter.";candidate="Diese Figur heißt Sehr geehrte.";
+        protectedConfig=new ProviderConfig(cfg.accounts,cfg.speechOrder,cfg.textOrder,Arrays.asList("Sägeeiter"));
+        yes(run(audio,protectedConfig,true).text.equals(raw)&&reviews==0,"word-group matching cannot overwrite a personal name");
         yes(run(audio,cfg,false).text.equals(raw)&&formats==0&&reviews==0,"literal mode sends no text request");
         cancelReview=true;
         try{run(audio,cfg,true);throw new AssertionError("cancel ignored");}catch(OpenAiClient.Failure expected){yes(expected.getMessage().contains("Abgebrochen"),"cancelled repair never inserts");}

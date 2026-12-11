@@ -39,6 +39,20 @@ final class FormattingGuard {
         java.util.regex.Matcher m=NEGATION.matcher(text);int count=0;
         while(m.find())count++;return count;
     }
+    static final class Comparison {
+        final java.util.List<String> before,after;
+        Comparison(java.util.List<String> before,java.util.List<String> after){this.before=before;this.after=after;}
+    }
+    /** Use the same spoken-layout accounting for formatting and recognition repair. */
+    static Comparison comparison(String original,String formatted){
+        String comparable=original.matches("(?isu).*\\b(?:erstens|zweitens|drittens)\\b.*")
+            ?formatted.replaceAll("(?m)^\\s*[0-9]+[.)]\\s+"," "):formatted;
+        java.util.List<String> before=words(original),after=words(comparable);
+        if(LIST_LINE.matcher(formatted).find()){
+            before.removeIf(word->word.equals("und"));after.removeIf(word->word.equals("und"));
+        }
+        return new Comparison(before,after);
+    }
     static boolean unsafeRewrite(String original,String formatted){
         // Formatting is not creative rewriting. A conservative rejection retains the original;
         // it is not a claim that word overlap can establish semantic equivalence or ASR accuracy.
@@ -47,13 +61,9 @@ final class FormattingGuard {
         // A deduplicated stutter ("nicht nicht") is also rejected; the original is then kept.
         if(!correction&&negations(original)!=negations(formatted))return true;
         // Generated list indices replace spoken ordinal cues; ordinary leading numbers stay protected.
-        String comparable=original.matches("(?isu).*\\b(?:erstens|zweitens|drittens)\\b.*")
-            ?formatted.replaceAll("(?m)^\\s*[0-9]+[.)]\\s+"," "):formatted;
-        java.util.List<String> before=words(original),after=words(comparable);
+        Comparison comparison=comparison(original,formatted);
+        java.util.List<String> before=comparison.before,after=comparison.after;
         if(after.size()>Math.max(before.size()+12,before.size()*2))return true;
-        if(LIST_LINE.matcher(formatted).find()){
-            before.removeIf(word->word.equals("und"));after.removeIf(word->word.equals("und"));
-        }
         // Every output word needs a source, including short dictations and corrections.
         // Reordering and narrow grammatical/spelling edits are allowed, invented clauses are not.
         if(!DictationEdits.accountsFor(before,after,correction,false))return true;
